@@ -54,12 +54,14 @@ here.
    call whose outcome was unknown was charged at its full reserve.
 8. **Cut-short runs.** Only a stop caused by the evaluation's own budget or limit is never the arm's
    loss. A stop at the product's own bound, its configured turn or token limits or its own design,
-   is the product failing to finish: the run still has no reading, but it is not excused. Where the
-   records can't tell whose bound stopped a run, I say so. Two historical rulings excused such
-   stops: E1's frozen rule, "A draft E1 cut short has no reading and is never a loss for its model",
-   applied to Discepta-GPT's stops at Discepta's own 120,000-token bound; and the proxy rehearsal's
-   ruling that its stop was "a defect of the harness, never Discepta's loss", at a 150,000-token
-   bound whose owner the records don't settle. FINDINGS.md reports both under this rule.
+   still has no reading, but I report it as the product failing to finish, not as no one's loss.
+   Where the records can't tell whose bound stopped a run, I say so. Two historical rulings called
+   a cut-short run never a loss. E1's frozen rule, "A draft E1 cut short has no reading and is never
+   a loss for its model", applied to Discepta-GPT's stops at a 120,000-token bound that was
+   Discepta's own by my inference, which our planning agent hasn't confirmed (FINDINGS.md,
+   chapter 2, gives the basis). The proxy rehearsal's ruling called its stop "a defect of the
+   harness, never Discepta's loss", at a 150,000-token bound whose owner the records don't settle.
+   FINDINGS.md reports both under this rule.
 9. **Amendments, before and after data.** Every amendment is dated with who decided. Amendments
    written after the data are labelled as such, and the frozen reading stays beside them as the
    reference.

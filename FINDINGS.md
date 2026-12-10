@@ -53,7 +53,7 @@ Quoted words are the records' own; each study has an entry under its name in STU
 the arm under the frozen rule. "a trade": each arm is better on a different measure. "inconclusive":
 the rule found no direction, because the rater families disagreed or the counts fell between its
 bars. "no reading": nothing is read from the measure, because an arm or draft is missing, a timer
-record is broken, a run was cut short, or no reading reached a direction. "undetermined": the
+record is broken, a run was cut short, or the readings found no direction. "undetermined": the
 rater's data can't compare the arms. "a pass": no shortfall beyond an allowance for equal arms,
 which "doesn't show that the skill is as good". "better": wins beyond "a noise allowance modelled on
 equal arms". "regression flagged": worse than the baseline beyond the rule's allowance. "no worse
@@ -275,12 +275,15 @@ GPT rater it was "undetermined", because it "rated different documents per arm".
   GPT-to-Opus comparison may favour GPT", and Discepta-Opus ran outside the product's own worker,
   which refuses that route.
 - **The fresh contract,** the one case outside the development families, gave no Discepta-GPT
-  reading: both runs failed to finish within Discepta's own 120,000-token prompt bound, in their
-  repair step, because "Review and repair share one conversation". That is the product's failure,
-  not the evaluation's cap. Run 1 "had settled all 29 of its findings and had a recommended draft";
-  run 2 "had settled 16 of 29". The frozen rule gives a draft cut short no reading and calls it
-  "never a loss for its model"; I keep the "no reading", not the excuse (METHODS.md). "So the clean
-  case has no Discepta-against-chat comparison on GPT".
+  reading: both runs stopped at a 120,000-token prompt bound in their repair step, because "Review
+  and repair share one conversation". The bound was Discepta's own by my inference, which our
+  planning agent hasn't confirmed: Discepta-GPT ran in the product's own worker, whose loop runs
+  "under a declared bound", and 120,000 prompt tokens per request is the bound M0 declared for
+  that loop. Run 1 "had settled all 29 of its findings and had a recommended draft"; run 2 "had
+  settled 16 of 29". The frozen rule gives a draft cut short no reading and calls it "never a loss
+  for its model". The runs have no reading under that rule, and I report them as the product
+  failing to finish, not as no one's loss (METHODS.md). "So the clean case has no
+  Discepta-against-chat comparison on GPT".
 - **Variation:** "Two drafts per arm show some variation, but E1 cannot separate changes between
   drafts from rater noise."
 
@@ -800,9 +803,10 @@ safeguard diagnosis. The incidents' detail and figures are in STUDIES.md, under 
 4. **V4's economics were red before the funded run (a forecast).** The forecast for one review's
    initial calls alone was 1.82 times the approved allowance for a whole initial review plus ten
    improvements (my arithmetic): "The available planning evidence is economically RED."
-5. **A product's own bound can stop its run.** On E1's fresh contract, both Discepta-GPT runs failed
-   to finish within Discepta's own 120,000-token prompt bound, because "Review and repair share one
-   conversation" (chapter 2). In the proxy rehearsal, the page author's request passed a
+5. **A prompt bound can end a run before it finishes.** On E1's fresh contract, both Discepta-GPT
+   runs stopped at a 120,000-token prompt bound, because "Review and repair share one
+   conversation"; by my inference it was Discepta's own bound, which our planning agent hasn't
+   confirmed (chapter 2 gives the basis). In the proxy rehearsal, the page author's request passed a
    150,000-token bound whose owner the records don't settle (chapter 9).
 6. **The harness can lose runs.** In E1, the host reaped a chat run under memory pressure, and three
    runs were voided on scratch files the chat named: "The void rule fell on the only arm with a file
@@ -829,10 +833,10 @@ safeguard diagnosis. The incidents' detail and figures are in STUDIES.md, under 
   budget stop cannot produce economics GREEN.", and funded the diagnostic with a finite ceiling of
   $30, 120 model submissions and six hours. The commercial status stayed red.
 - **Later stops:** E1 and the proxy rehearsal recorded cut-short runs as "no reading", never a
-  loss. Under the rule in METHODS.md, that excuse holds only where the evaluation's own budget or
-  limit stopped the run. The restart wrapper was corrected, and Unit 7 ran with a monitor against
-  credit draws. The records used here show no change to Discepta's 120,000-token bound or to review
-  and repair sharing one conversation.
+  loss. Under the rule in METHODS.md, "never a loss" holds only where the evaluation's own budget
+  or limit stopped the run. The restart wrapper was corrected, and Unit 7 ran with a monitor against
+  credit draws. The records used here show no change to the 120,000-token bound or to review and
+  repair sharing one conversation.
 
 ### What's still uncertain
 

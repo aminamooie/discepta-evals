@@ -832,10 +832,13 @@ Where a record names no basis, the entry says so.
   - the model question: "no reading" on every deciding measure;
   - the fresh contract gave no Discepta-GPT reading: "Both Discepta-GPT runs hit the 120,000-token
     prompt bound in their repair step." "A draft E1 cut short has no reading and is never a loss
-    for its model." The bound was Discepta's own, and "Review and repair share one conversation",
-    so the product failed to finish within its own bound. Run 1 "had settled all 29 of its findings
-    and had a recommended draft"; run 2 "had settled 16 of 29". Under the cut-short rule in
-    METHODS.md the "no reading" stands, but "never a loss" does not;
+    for its model." Both stopped there because "Review and repair share one conversation". The
+    bound was Discepta's own by my inference, which our planning agent hasn't confirmed:
+    Discepta-GPT ran in the product's own worker, whose loop runs "under a declared bound", and
+    120,000 prompt tokens per request is the bound M0 declared for that loop. Run 1 "had settled
+    all 29 of its findings and had a recommended draft"; run 2 "had settled 16 of 29". The runs
+    have no reading under the frozen rule, and I report them as the product failing to finish, not
+    as no one's loss (METHODS.md);
   - harm: of the 6 edits that at least one rater family called harmful, 4 were Discepta-Opus's and 2
     the chats'; Discepta-GPT had none.
 - **Cost:** on the Anthropic API, $32.5967 (worst case $127.10, the reserve included); on Azure,
@@ -851,8 +854,8 @@ Where a record names no basis, the entry says so.
     chat named in a temporary folder, and one was interrupted from outside, under memory pressure.
     "The void rule fell on the only arm with a file tool."
   - Discepta-Opus's configuration lists a 183,600-token prompt bound, against Discepta-GPT's
-    120,000. The records used don't give the basis, so the fresh contract's stop may reflect the
-    bound rather than the model.
+    120,000. The records used don't say why the two bounds differ, so the fresh contract's stop may
+    reflect the bound rather than the model.
 - **Source record:** E1-RESULTS.txt (run-1's copy); run-1-results-memo.md;
   MATTER_PROGRESS_LEDGER_V1.md.
 
@@ -1016,10 +1019,10 @@ lessons; the detail is here.
   $10.681330, excludes "P5, fresh grounding, continuation, Improvements and recovery", and is 1.82
   times the approved $5.859732 (my arithmetic). It used calibrated per-item output figures, lower
   than the product catalog's, so it isn't a worst case (entry 7).
-- **Bounds.** E1's Discepta-GPT repair reached 97,766 and 118,569 billed tokens before Discepta's own
-  120,000-token bound (entry 28). In the proxy rehearsal, the page author's next request (about
-  229,442 tokens) passed a 150,000-token bound; the page was 64,354 characters, and one view of it
-  added 28,752 tokens (entry 26).
+- **Bounds.** E1's Discepta-GPT repair reached 97,766 and 118,569 billed tokens before a
+  120,000-token bound, Discepta's own by my inference (entry 28). In the proxy rehearsal, the page
+  author's next request (about 229,442 tokens) passed a 150,000-token bound; the page was 64,354
+  characters, and one view of it added 28,752 tokens (entry 26).
 - **E1's harness.** The host reaped a chat run's background task under memory pressure; three runs
   were voided on scratch files the chat named in `/tmp`; a restart gate "counted finished cases",
   so the wrapper was corrected and the driver was to be fixed after E1; and "One Claude rating hit
