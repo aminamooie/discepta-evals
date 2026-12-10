@@ -4,12 +4,12 @@
 
 Population: bench-v3 line B (2026-11-03): three development documents of 3.6k to 5.1k words, with 22 planted problems repairable from the text; one run per arm.
 
-Basis: fixed and harmful changes by both Claude raters; introduced problems per Claude rater, in the record's order (the record calls them material for plain Opus at max, plain Opus at high and Discepta delivered; the 6 and 8 for Discepta's draft come from a sentence that does not say material); line B's registered landing is undetermined under the two-family rule (the GPT rater's format failure blocked the verdict) and a trade under the Claude pair; NA = not in the lines used; the 20-site basis leaves out the key audit's two contested sites; the 18-site basis also leaves out two sites that both of the audit's reviewers put in its class I (interpretive: a reasonable reading supports the key's repair); the record's matched pair is plain Opus at high against Discepta delivered; harmful share = harmful changes over applied changes.
+Basis: fixed and harmful changes by both Claude raters; introduced problems per Claude rater, in the record's order (the record's results table calls them material for every arm); line B's registered landing is undetermined under the two-family rule (the GPT rater's format failure blocked the verdict) and a trade under the Claude pair; the 20-site basis leaves out the key audit's two contested sites; the 18-site basis also leaves out two sites that both of the audit's reviewers put in its class I (interpretive: a reasonable reading supports the key's repair); the record's matched pair is plain Opus at high against Discepta delivered; harmful share = harmful changes over applied changes.
 
 | arm | fixed_of_22 | fixed_of_20_contested_out | fixed_of_18_audit_classes_applied | harmful_changes | applied_changes | harmful_share | introduced_problems_claude_rater_a | introduced_problems_claude_rater_b |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
 | plain Opus at max | 19 | 17 | 16 | 4 | 66 | 6.1% | 14 | 13 |
 | Discepta's draft (Opus inside; before its screen) | 18 | 16 | 16 | 2 | 58 | 3.4% | 6 | 8 |
-| plain GPT (from the Opus list) | 18 | 16 | 15 | 10 | 77 | 13.0% | NA | NA |
+| plain GPT (from the Opus list) | 18 | 16 | 15 | 10 | 77 | 13.0% | 15 | 13 |
 | plain Opus at high | 17 | 16 | 16 | 1 | 50 | 2.0% | 5 | 4 |
 | Discepta delivered (Opus inside) | 16 | 14 | 14 | 0 | 47 | 0% | 0 | 0 |

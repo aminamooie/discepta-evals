@@ -12,9 +12,9 @@ azure,Stage B development runs,19,33.8608,19.7461,NA,0,60,2026-11-04,2026-11-04,
 azure,Stage D sealed runs,46,85.3778,47.2836,NA,0,140,2026-11-09,2026-11-09,Stage D sealed runs including one deal set's second start (0.61 USD conservative; set aside unread)
 azure,matter-era journeys,1577,133.3969,22.5678,25.0511,1577,35,2026-11-10,2026-12-05,matter-era journeys including E1 run-1 on Azure
 azure,M0 loop arm,258,34.0609,5.9807,6.6306,258,35,2026-11-10,2026-11-10,M0's loop arm
-azure,grounding,32,0.4800,0.4800,NA,0,5,2026-11-10,2026-11-12,G0's grounding; 0.48 USD equals 32 search reservations at 0.015 USD (my arithmetic); G0's record names 16 (0.24 USD) and the rest isn't explained
+azure,grounding,32,0.4800,0.4800,NA,0,5,2026-11-10,2026-11-12,G0's grounding; 0.48 USD equals 32 search reservations at 0.015 USD (my arithmetic); by their ledger labels G0's own runs made 16 (0.24 USD; the number G0's record names) and its smoke runs 14 (0.21 USD) and a later grounding run 2 (0.03 USD on 2026-11-12) (my attribution)
 azure,re-test wording test,510,53.1970,8.8877,10.1036,510,21,2026-12-04,2026-12-04,the re-test wording test (not covered in the findings)
-azure,Push back lens,30,1.6477,1.3824,1.6477,30,5,2026-12-09,2026-12-09,Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher: 0.0093 USD is one live reply when the line opened and about 0.0123 USD isn't explained
+azure,Push back lens,30,1.6477,1.3824,1.6477,30,5,2026-12-09,2026-12-09,Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher: 0.0093 USD is one live reply when the line opened and the rest is exactly 0.01235 USD (my arithmetic): one more Push back reply by its ledger label; the records used don't say what it was for
 azure,unused diagnostic line 1,0,0,0,NA,0,16,NA,NA,no entries
 azure,unused diagnostic line 2,0,0,0,NA,0,NA,NA,NA,no entries
 azure,unused diagnostic line 3,0,0,0,NA,0,3,NA,NA,no entries

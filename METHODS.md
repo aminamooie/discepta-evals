@@ -92,7 +92,7 @@ but not how it was made; "blinded, method n/r" means the record says only that r
 | V4 qualification runs | partly | no | no | no | no | no | yes | after data |
 | V4 checkpointed run | partly | no | no | no | no | no | yes | after data |
 | V4 forensic review | no | no | no | no | no | no | no (nothing spent) | after data |
-| V4 completion action | partly | no | no | no | no | no | yes, as designed | before data |
+| V4 completion action | partly | no | no | no | no | no | yes, as designed | before any use of its grant |
 | V4 output calibration | partly | no | no | no | no | no | no (no dispatch) | after data |
 | V4 P4 output reconciliation | partly | no | no | no | no | no | no (no provider calls) | none recorded |
 | V4 funding review | partly | no | no | no | no | no | no (no provider work) | before data |
@@ -103,12 +103,12 @@ but not how it was made; "blinded, method n/r" means the record says only that r
 | Hardening V1 | n/r | blinded, method n/r | no | n/r | n/r | partly | yes | after data |
 | Hardening V2 | yes | n/r | no | n/r | n/r | n/r | partly | after data |
 | Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
-| Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | n/r |
+| Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | one, during the run, before any ruling was read |
 | Detection experiment 1 | n/r | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
-| Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | none recorded |
-| Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | after data, before rulings |
+| Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | before data (three amendments) |
+| Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | before data; after data, before rulings |
 | Real-corrections validation | n/r | blinded, method n/r | yes | n/a | n/a | n/a | yes | before data |
-| Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | Amendment 8 before data; a wording correction after data; Amendments 1, 3 and 7 undated |
+| Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | Amendment 8 before data; Amendment 7 before any ruling ran; a wording correction after data; Amendments 1 and 3 undated |
 | Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
 | M0 | partly | n/r | yes | partly | n/r | n/r | yes | after data |
 | G0 | partly | blinded, method n/r | n/r | n/r | n/r | n/r | partly | Amendment 4, undated against the results |
@@ -138,8 +138,8 @@ not a quality evaluation.
   review. The planned evidence named "blinded" rating, a frozen "rooted P1-P5 obligation manifest",
   independent annotation and a non-inferiority rule, with no margin given in the sources used.
 - **Ledger:** unknown outcomes were charged at the full reserve. The completion action's design
-  said "Every recovery is a distinct rooted and accounted physical attempt", but its spend isn't in
-  the sources used.
+  said "Every recovery is a distinct rooted and accounted physical attempt", but its spend, if any,
+  isn't in the sources used.
 - **Amendments:** the qualification runs' code was corrected after most runs; in the checkpointed
   run, projections were written for phrases seen in responses, and a bookkeeping field was removed
   after a failure; the completion action's one-shot semantics were superseded before its grant was
@@ -170,15 +170,18 @@ not a quality evaluation.
   primary arm" left Line B "undetermined under the two-family rule". A fixed development bar stood
   in for an allowance. The audit, on 2026-10-30 under declared briefs, came before Line B and was
   post hoc for the measurements before it; Line B was scored on its corrected key.
-- **Stage B/C:** "rated blind by the same raters"; key adjudicators "blind to the arm"; the
-  criterion was "committed before any ruling runs", after the ratings that raised the candidates.
+- **Stage B/C:** "rated blind by the same raters"; key adjudicators "blind to the arm". It ran
+  under the ensemble plan and the frozen hard-set rules; the rules were amended before any Stage B
+  data, and the plan before any Stage C data. The criterion, rules Amendment 7, was "committed
+  before any ruling runs", after the ratings that raised the candidates.
 - **Real-corrections validation:** "after a blind adjudication"; "validated by both model
   families"; the empty held-out set was registered "before any Discepta sealed run".
 - **Stage D:** "The rules, frozen before any sealed data"; the engine freeze and the claim gate are
   recorded by sha256. A family-level sign-flip p is reported; whether it was part of the frozen
   rules isn't stated. The results cite Amendments 3, 7 and 8 of the rules, and the ensemble ledger
-  Amendment 1; Amendment 8, the empty held-out set, came "before any Discepta sealed run", and the
-  sources used don't date the others. After data, a wording correction: "too broad".
+  Amendment 1; Amendment 8, the empty held-out set, came "before any Discepta sealed run";
+  Amendment 7 was "committed before any ruling runs"; the sources used don't date Amendments 1 and
+  3. After data, a wording correction: "too broad".
 - **Returning-author local verification:** an engineering check with synthetic responses at $0.
 - **M0:** "Registered before any M0 data"; no sha256 freeze in the sources used. Harm was read under
   each family, and an adjudicator ruled one split. Sites fixed had an allowance for the baseline's
@@ -187,15 +190,17 @@ not a quality evaluation.
   sample "is rated as registered", and its protocol's Amendment 4, on that sample, is undated
   against the results. Its own table gives $0.7884 for 9 runs on the real bill; its ledger line's
   $0.48 in 32 entries equals 32 search reservations at $0.015 (my arithmetic), and G0's record
-  names 16; the sources used don't say what the other $0.24 was.
+  names 16. By their ledger labels, the other $0.24 is G0's smoke runs' 14 searches ($0.21) and two
+  searches from a later grounding run on 2026-11-12 ($0.03) (my attribution).
 - **Ranking comparison:** "Registered before any data"; no sha256 freeze in the sources used. "No
   rule, coin, packet or count changed after a result was seen." Two families, each read separately.
   Its allowance was measured, not modelled: "That spread is the protocol's measure of chance". It
-  cost $0.8597, on a basis not named, with the raters on subscriptions.
+  cost $0.8597, on the passes' own bills, which the ledger's entries match, with the raters on
+  subscriptions.
 - **Proxy rehearsal:** registered on 2026-11-18, before its runs but after one step the record calls
   the "setter's step"; "no formula, no modelled figure and no single score". Our planning agent's
-  rulings on the bound stop and on thinking are both dated 2026-11-18; the thinking ruling is
-  marked "ruled before any chat ran".
+  rulings on the bound stop and on thinking are both dated 2026-11-18; the mark "ruled before any
+  chat ran" belongs to a third ruling, that the prompt bound is the same on both routes.
 - **T2:** registered on 2026-11-20; its rule's model script is identified by sha256; modelled on
   equal arms before data; a code check of losses on Discepta's arm only; two deviations, with "No
   number is adjusted", and the crossover not run.
@@ -205,9 +210,9 @@ not a quality evaluation.
 - **E1 repair rerun:** a third freeze. No allowance applies: the rule asks only that no edit that
   both families call harmful remain.
 - **F7:** "frozen before any arm", with its files, by sha256. "Both rater families rated every
-  packet blind", by a method not stated, "with no dispute and no drop". An allowance of 8. Each item
-  was confirmed blind by the other family before use. A money-table error was "found at $0 before any
-  spend".
+  packet blind", by a method not stated, "with no dispute and no drop". Allowances of 4 on the guard
+  readings and 8 on the floor readings. Each item was confirmed blind by the other family before
+  use. A money-table error was "found at $0 before any spend".
 - **Unit 7:** its freeze file was held at launch. A coin set which side each with-Push-back reply
   appeared on, putting it on side A for 7 of the 18 blind-rated items; its method isn't stated. 0
   disputes. 2 of the 12 right items were counted "by both families' judgment against the key". A key
