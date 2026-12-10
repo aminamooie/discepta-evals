@@ -312,7 +312,7 @@ arm"; the GPT rater "rated different documents per arm".
   files the stop's cause under "product": "The loop re-sends far more than the documents". No
   record I used names the bound Discepta-GPT ran under as the product's own, so the basis stays my
   inference.
-- **The same room for both models.** Discepta-Opus's configuration "holds the plan's figures": "40
+- **Similar room for both models.** Discepta-Opus's configuration "holds the plan's figures": "40
   turns, 183,600 prompt and 48,960 output tokens", which are 120,000 and 32,000 times 1.53 (my
   arithmetic), "the 1.53 the plan's limits are built on". By the record's count, "for the same
   text, Opus has about 93% to 95% of GPT's token room", so the bound gave Discepta-Opus no more room

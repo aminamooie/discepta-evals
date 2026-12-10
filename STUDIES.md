@@ -1119,9 +1119,9 @@ lessons; the detail is here.
   list count $38.82, against a bill of $43.43 (my arithmetic). "A run is bound to one count when it
   opens": the loop's 14 M0 runs cost "\$6.63 on the real bill", against "\$34.06" on the cautious
   count.
-- **The ledger isn't the whole bill:** Azure's cost report for 2026-11-10 read $426.16, against the
-  ledger's $393.93, a difference the record puts down to other use in hours when the ledger had no
-  run.
+- **The ledger isn't the whole bill:** Azure's cost report for 2026-11-10 read higher than the
+  ledger, which the record puts down to other use in hours when the ledger had no run; the settled
+  report was "at or above the ledger on each" token count, so the real-bill count stood.
 - **A reconciliation:** before the Matter lines opened, the Azure ledger stood at "\$384.9503 of
   $555 in 581 entries, nothing held", and my sum of the nine lines through Stage D gives the same.
 - **Envelopes:** the Azure envelope rose from $305 to $555 on 2026-11-04 with new money I approved,
