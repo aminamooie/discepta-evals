@@ -1,0 +1,6 @@
+# Population: Unit 7 run-1 (2026-12-09): F7's 28 items on 4 documents; scripted authors with and without Push back; one run per item.
+# Basis: m = untied items; needed = the wins the record's rule requires for m untied items, a bar modelled on equal arms; the GPT raters share the lens's model family, so the Claude reading is the guard; the design lets the with-Push-back arm win only on the 16 wrong items.
+reading,wins,losses,ties,m,needed,dropped,disputed,documents,result
+key (both families judge any judged result),16,0,12,16,12,0,0,4,better
+blind GPT raters (GPT-6.1 Sol),16,0,12,16,12,0,0,4,better
+blind Claude raters (Opus 5.5),18,0,10,18,13,0,0,4,better

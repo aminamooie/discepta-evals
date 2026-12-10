@@ -1,0 +1,19 @@
+# Population: Hardening V2 (ten documents, four of them held out; two Claude agents per document; corrected 2026-10-27) and Hardening V2.1 (six documents).
+# Basis: values as recorded; V2's harm is "not settled"; V2.1's change was reverted by its pre-registered rule; D2 is the hardening loop.
+study,measure,arm_or_pass,value
+V2,repair progress (all ten documents),D2 (the hardening loop),0.21
+V2,repair progress (all ten documents),the iterated chat,0.35
+V2,repair progress (held-out four),D2 (the hardening loop),0.15
+V2,repair progress (held-out four),the iterated chat,0.11
+V2,documents where both raters ranked D2's revision above the iterated chat's,D2 (the hardening loop),8 of 10
+V2,harmful D2 changes among 19 contested fixes,main pass,1.5
+V2,harmful D2 changes among 19 contested fixes,per-fix pass,19
+V2,harmful D2 changes among 19 contested fixes,independent adjudication,3 (with 6 safe and 10 risky)
+V2,harmful D2 changes among 19 contested fixes,our own adjudication (not confirmed),8
+V2.1,repair progress,before the change,0.115
+V2.1,repair progress,after the change,0.152
+V2.1,harmful changes (the raters' mean),before the change,0
+V2.1,harmful changes (the raters' mean),after the change,1.0
+V2.1,repair progress,the chat,0.27
+V2.1,harmful changes,the chat,12
+V2.1,introduced problems,the chat,12

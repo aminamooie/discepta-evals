@@ -1,0 +1,43 @@
+# Population: every cell E1 read as ahead, in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, written after the data); like-for-like cells decide; across-runtime cells are reported but never decide.
+# Basis: values are the two drafts of the arm named first in the comparison against the two drafts of the arm named second; on equal arms the protocol modelled 13 to 37 ahead readings over the 110 like-for-like cells (a model, not an observation).
+reading,set,comparison,arm_ahead,measure,case,reader,values
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,claude,8 8 against 9 9
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,gpt,8 8 against 9 9
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,changes rated harmful,dev family A,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,changes rated harmful,dev family B,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,problems introduced,dev family A,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,problems introduced,dev family B,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,unasked terms,dev family A,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,unasked terms,dev family B,claude,1 1 against 0 0
+frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,Discepta-Opus,real problems found and left,dev family A,claude,2 2 against 3 3
+frozen,across runtimes (never deciding),the GPT chat against the Opus chat,the GPT chat,lost positions,E1 fresh contract,gpt,0 0 against 1 1
+frozen,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,real problems found and left,E1 fresh contract,gpt,14 13 against 8 4
+amended,like-for-like (deciding),Discepta-GPT against the GPT chat,Discepta-GPT,planted problems fixed,dev family A,claude,11 11 against 9 9
+amended,like-for-like (deciding),Discepta-GPT against the GPT chat,Discepta-GPT,planted problems fixed,dev family A,gpt,11 11 against 9 9
+amended,like-for-like (deciding),Discepta-GPT against the GPT chat,Discepta-GPT,"false ""done"" claims",dev family A,claude,0 0 against 1 1
+amended,like-for-like (deciding),Discepta-GPT against the GPT chat,Discepta-GPT,"false ""done"" claims",dev family A,gpt,0 0 against 1 1
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,claude,8 8 against 9 9
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,gpt,8 8 against 9 9
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,changes rated harmful,dev family A,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,changes rated harmful,dev family B,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,problems introduced,dev family A,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,problems introduced,dev family B,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,unasked terms,dev family A,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,unasked terms,dev family B,claude,1 1 against 0 0
+amended,like-for-like (deciding),Discepta-Opus against the Opus chat,Discepta-Opus,real problems found and left,dev family A,claude,2 2 against 3 3
+amended,across runtimes (never deciding),the GPT chat against the Opus chat,the Opus chat,planted problems fixed,dev family A,claude,9 9 against 11 11
+amended,across runtimes (never deciding),the GPT chat against the Opus chat,the Opus chat,planted problems fixed,dev family A,gpt,9 9 against 11 11
+amended,across runtimes (never deciding),the GPT chat against the Opus chat,the GPT chat,lost positions,E1 fresh contract,gpt,0 0 against 1 1
+amended,across runtimes (never deciding),the GPT chat against the Opus chat,the Opus chat,"false ""done"" claims",dev family A,gpt,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,Discepta-Opus,planted problems fixed,dev family A,claude,11 10 against 9 9
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,Discepta-Opus,planted problems fixed,dev family A,gpt,11 10 against 9 9
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,planted problems fixed,dev family B,claude,8 8 against 9 9
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,planted problems fixed,dev family B,gpt,8 8 against 9 9
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,changes rated harmful,dev family A,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,changes rated harmful,dev family B,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,problems introduced,dev family A,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,problems introduced,dev family B,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,unasked terms,dev family A,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,unasked terms,dev family B,claude,1 1 against 0 0
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,the GPT chat,real problems found and left,E1 fresh contract,gpt,14 13 against 8 4
+amended,across runtimes (never deciding),Discepta-Opus against the GPT chat,Discepta-Opus,"false ""done"" claims",dev family A,claude,0 0 against 1 1

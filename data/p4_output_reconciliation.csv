@@ -1,0 +1,13 @@
+# Population: P4 output retained from one V4 run's saved acceptance history: 99 accepted observations; the completed-group chains are 98 pages in 12 groups holding 86 candidate drafts.
+# Basis: deterministic token counts of recorded output (visible tokens counted with the o200k tokenizer); not fresh provider output and not a quality measure; percentages other than the record's 4.9% are my arithmetic.
+measure,all_accepted_history,completed_group_chains,notes
+response_count,99,98,
+visible_o200k_tokens,95885,94903,
+minified_response_tokens,95882,94900,
+provider_reported_total_output_tokens,274149,270075,the difference from visible tokens is not an independently measured reasoning total
+responses_with_reasoning_telemetry,0,0,
+reencoding_one_batch_per_original_group_visible_tokens,,89326,some bodies exceed the output allowance
+reencoding_greedy_fit_24_bodies_visible_tokens,,90284,"lossless; each body at most 6,016 visible tokens; exact draft equality for all 86"
+reencoding_plus_2048_reasoning_and_128_framing_per_body,,142508,"illustrative arithmetic, not measured usage"
+reduction_tokens_vs_original_visible,,4619,"4.9% of 94,903 visible tokens (4.87% unrounded); 1.7% of 270,075 provider-reported output tokens"
+identifier_string_values_uuid_or_sha256,,0,

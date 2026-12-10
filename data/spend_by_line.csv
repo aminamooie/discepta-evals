@@ -1,0 +1,28 @@
+# Population: every entry in the two spend ledgers, Azure (2,988 entries, 2026-10-26 to 2026-12-09) and the Anthropic API (704 entries, 2026-11-18 to 2026-12-09), grouped by ledger line; the line names here are my neutral descriptions of the ledgers' own line names.
+# Basis: conservative, list and real-bill sums in USD, by script over every entry; a real bill exists only where the entry carries one (NA = not recorded); caps from each ledger's lines table; the Anthropic API list total is 0.0001 above the sum of its rounded line figures (rounding).
+ledger,line,entries,conservative_usd,list_usd,real_bill_usd,entries_with_real_bill,cap_usd,first_date,last_date,study_or_note
+azure,earliest entries (no line name),361,181.1378,89.9881,NA,0,NA,2026-10-26,2026-10-29,not tied to a study (before line names)
+azure,screen repeat,42,2.8961,2.0393,NA,0,4.5,2026-10-30,2026-10-30,the screen repeat
+azure,detection experiment 1,10,1.1283,1.0693,NA,0,8,2026-10-31,2026-10-31,detection experiment 1
+azure,effort test,11,3.1117,3.0862,NA,0,15,2026-11-01,2026-11-01,not covered in the findings
+azure,rated set (line B era),34,12.3140,6.1226,NA,0,20,2026-11-02,2026-11-02,a rated set of the line B era
+azure,line B with Opus inside,42,28.7935,15.7638,NA,0,40,2026-11-02,2026-11-03,line B with Opus inside
+azure,real-corrections validation,16,36.3303,25.8562,NA,0,48,2026-11-04,2026-11-04,the real-corrections validation
+azure,Stage B development runs,19,33.8608,19.7461,NA,0,60,2026-11-04,2026-11-04,Stage B development runs
+azure,Stage D sealed runs,46,85.3778,47.2836,NA,0,140,2026-11-09,2026-11-09,Stage D sealed runs including a failed first attempt
+azure,matter-era journeys,1577,133.3969,22.5678,25.0511,1577,35,2026-11-10,2026-12-05,matter-era journeys including E1 run-1 on Azure
+azure,M0 loop arm,258,34.0609,5.9807,6.6306,258,35,2026-11-10,2026-11-10,M0's loop arm
+azure,grounding,32,0.4800,0.4800,NA,0,5,2026-11-10,2026-11-12,tied to G0 by line name only
+azure,re-test wording test,510,53.1970,8.8877,10.1036,510,21,2026-12-04,2026-12-04,the re-test wording test (not covered in the findings)
+azure,Push back lens,30,1.6477,1.3824,1.6477,30,5,2026-12-09,2026-12-09,Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher
+azure,unused diagnostic line 1,0,0,0,NA,0,16,NA,NA,no entries
+azure,unused diagnostic line 2,0,0,0,NA,0,NA,NA,NA,no entries
+azure,unused diagnostic line 3,0,0,0,NA,0,3,NA,NA,no entries
+azure,unused diagnostic line 4,0,0,0,NA,0,13.32,NA,NA,no entries
+azure,TOTAL,2988,607.7328,250.2538,43.4330,2375,envelope 495 (was 305 then 555),2026-10-26,2026-12-09,
+anthropic-api,proxy rehearsal,282,62.7477,33.8358,39.8200,282,80,2026-11-18,2026-11-20,the proxy rehearsal
+anthropic-api,T2 Claude raters,11,1.9276,1.4683,1.5522,11,33,2026-11-29,2026-11-29,T2's Claude raters
+anthropic-api,E1 Claude roles,275,78.3440,33.4155,37.0950,275,141.1,2026-12-04,2026-12-07,E1: run-1 + amendment 2 + repair rerun
+anthropic-api,F7 Claude roles,116,21.0732,17.3992,21.0732,116,75,2026-12-08,2026-12-08,F7
+anthropic-api,Unit 7 Claude ratings,20,3.2403,2.6258,3.2403,20,20,2026-12-09,2026-12-09,Unit 7's Claude ratings
+anthropic-api,TOTAL,704,167.3328,88.7445,102.7807,704,envelope 183 (was 80),2026-11-18,2026-12-09,
