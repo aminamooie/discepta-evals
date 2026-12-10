@@ -7,10 +7,14 @@ from dataclasses import fields
 
 import pytest
 
-from demo.blinding import blind, coin, unblind
+from demo.blinding import blind, coin, unblind, unblind_harm
 from demo.ledger import EVEN, Ledger, LedgerOpenError, Missing, Rating
 from demo.settings import DEFAULT
-from demo.synthetic import generate, item_ids
+from demo.synthetic import Item, generate, item_ids
+
+
+def rateable() -> list[Item]:
+    return [item for item in generate(DEFAULT) if item.rateable]
 
 
 def test_the_coin_is_a_hash_of_the_salt_and_the_item_id() -> None:
@@ -37,8 +41,13 @@ def test_the_demo_split_is_within_binomial_bounds() -> None:
     assert 10 <= ones <= 30
 
 
+def test_a_run_cut_short_leaves_nothing_to_blind() -> None:
+    with pytest.raises(ValueError, match="cut short"):
+        blind(generate(DEFAULT), DEFAULT.arm_names, DEFAULT.salt)
+
+
 def test_packets_carry_no_arm_names_and_the_key_maps_back() -> None:
-    items = generate(DEFAULT)
+    items = rateable()
     packets, key = blind(items, DEFAULT.arm_names, DEFAULT.salt)
     for item, packet in zip(items, packets, strict=True):
         assert [field.name for field in fields(packet)] == ["item_id", "document", "a", "b"]
@@ -68,15 +77,39 @@ def test_a_slot_cannot_be_filled_twice() -> None:
 
 
 def test_unblinding_turns_labels_into_arms_after_the_ledger_closes() -> None:
-    items = generate(DEFAULT)[:3]
-    packets, key = blind(items, DEFAULT.arm_names, DEFAULT.salt)
+    packets, key = blind(rateable()[:3], DEFAULT.arm_names, DEFAULT.salt)
+    first, _, last = (packet.item_id for packet in packets)
     ledger = Ledger([packet.item_id for packet in packets], ("x", "y"))
     for packet in packets:
         ledger.record(Rating(packet.item_id, "x", "A", (True, True)))
-        if packet.item_id == "item-03":
+        if packet.item_id == last:
             ledger.record(Missing(packet.item_id, "y", "no answer"))
         else:
             ledger.record(Rating(packet.item_id, "y", EVEN, (True, True)))
     verdicts = unblind(ledger.close(), key)
-    assert verdicts["item-01"] == (key.arm_for("item-01", "A"), EVEN)
-    assert verdicts["item-03"] == (key.arm_for("item-03", "A"), None)
+    assert verdicts[first] == (key.arm_for(first, "A"), EVEN)
+    assert verdicts[last] == (key.arm_for(last, "A"), None)
+
+
+def test_harm_calls_are_put_in_arm_terms_after_the_ledger_closes() -> None:
+    item = next(item for item in rateable() if all(item.outputs))
+    packets, key = blind([item], DEFAULT.arm_names, DEFAULT.salt)
+    (packet,) = packets
+    ledger = Ledger([item.item_id], ("x", "y"))
+    ledger.record(Rating(item.item_id, "x", "A", (True, True), harmful=((1,), ())))
+    ledger.record(Rating(item.item_id, "y", "A", (True, True), harmful=((1,), (1,))))
+    calls = unblind_harm(ledger.close(), key, packets)
+    assert [call.arm for call in calls] == list(DEFAULT.arm_names)
+    by_arm = {call.arm: call for call in calls}
+    shown_a = by_arm[key.arm_for(item.item_id, "A")]
+    shown_b = by_arm[key.arm_for(item.item_id, "B")]
+    assert (shown_a.called_by, shown_a.quote, shown_a.by_every_family) == (
+        (True, True),
+        packet.a[0].quote,
+        True,
+    )
+    assert (shown_b.called_by, shown_b.quote, shown_b.by_every_family) == (
+        (False, True),
+        packet.b[0].quote,
+        False,
+    )

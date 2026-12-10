@@ -1,9 +1,9 @@
 """Rate and read a frozen manifest, then write the tables and the report.
 
-The steps run in a fixed order: the freeze gate, blinding, ratings, closing the
-ledger, unblinding, the dispute rule, the reading. Every table is a CSV file in
-the output folder; ``tools/regenerate.py`` turns the registered ones into
-Markdown.
+The steps run in a fixed order: the freeze gate, the runs cut short, blinding,
+ratings, closing the ledger, unblinding, each family's reading, agreement
+across families, the harm gate. Every table is a CSV file in the output
+folder; ``tools/regenerate.py`` turns the registered ones into Markdown.
 """
 
 from __future__ import annotations
@@ -14,11 +14,12 @@ from fractions import Fraction
 from pathlib import Path
 
 from demo.blinding import coin, coin_digest
+from demo.disputes import CUT_SHORT, DISPUTE, Outcome
 from demo.freeze import Frozen, ManifestError, load_frozen
 from demo.judging import Judged, judge
 from demo.ledger import Missing, Rating
 from demo.raters import script_says_quotes_found
-from demo.reading import DISPUTE, INCONCLUSIVE, allowance_table
+from demo.reading import BETTER, HOLDS, FamilyReading, HarmGate, allowance_table
 
 REPORT = "report.txt"
 
@@ -50,18 +51,24 @@ Table = tuple[str, list[str], list[list[object]]]
 def tables(frozen: Frozen, judged: Judged) -> list[Table]:
     settings = frozen.settings
     first, second = settings.family_names
+    baseline, candidate = settings.arm_names
     key = judged.key
     ledger = judged.ledger
     return [
         (
             "allowance.csv",
-            ["decided_items", "wins_needed"],
+            ["decisive_items", "wins_needed"],
             [[n, "none" if need is None else need] for n, need in frozen.allowance],
         ),
         (
             "false_alarms.csv",
             ["rule", "runs", "false_alarms", "rate", "nominal"],
             _false_alarm_rows(frozen),
+        ),
+        (
+            "cut_short.csv",
+            ["item", "arm", "reason"],
+            [[stop.item_id, stop.arm, stop.reason] for stop in judged.cut_short],
         ),
         (
             "blinding.csv",
@@ -79,29 +86,29 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
         ),
         (
             "ratings.csv",
-            ["item", "family", "status", "prefers", "quotes_found_A", "quotes_found_B", "reason"],
+            [
+                "item",
+                "family",
+                "status",
+                "prefers",
+                "quotes_found_A",
+                "quotes_found_B",
+                "harmful_A",
+                "harmful_B",
+                "reason",
+            ],
             [_rating_row(entry) for entry in ledger.ordered()],
         ),
         (
             "outcomes.csv",
-            ["item", first, second, "status", "counted_as", "note"],
-            [
-                [
-                    o.item_id,
-                    _verdict(o.verdicts[0]),
-                    _verdict(o.verdicts[1]),
-                    o.status,
-                    o.counted_as or "",
-                    o.note,
-                ]
-                for o in judged.outcomes
-            ],
+            ["item", first, second, "status", "note"],
+            [[o.item_id, *_verdict_cells(o), o.status, o.note] for o in judged.outcomes],
         ),
         (
             "disputes.csv",
             ["item", first, second, "kind"],
             [
-                [o.item_id, _verdict(o.verdicts[0]), _verdict(o.verdicts[1]), o.note]
+                [o.item_id, *_verdict_cells(o), o.note]
                 for o in judged.outcomes
                 if o.status == DISPUTE
             ],
@@ -110,6 +117,38 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
             "missing.csv",
             ["item", "family", "reason"],
             [[m.item_id, m.family, m.reason] for m in ledger.missing],
+        ),
+        (
+            "family_readings.csv",
+            [
+                "family",
+                "decisive_items",
+                f"{baseline}_wins",
+                f"{candidate}_wins",
+                "even",
+                "missing",
+                "wins_needed",
+                "two_sided_p",
+                "reading",
+                "reason",
+            ],
+            [_family_row(reading) for reading in judged.reading.families],
+        ),
+        (
+            "harm.csv",
+            ["item", "arm", "edit", "quote", first, second, "both"],
+            [
+                [
+                    call.item_id,
+                    call.arm,
+                    call.place,
+                    call.quote,
+                    _yes(call.called_by[0]),
+                    _yes(call.called_by[1]),
+                    _yes(call.by_every_family),
+                ]
+                for call in judged.harm
+            ],
         ),
         (
             "script_check.csv",
@@ -133,7 +172,7 @@ def _false_alarm_rows(frozen: Frozen) -> list[list[object]]:
     nominal = frozen.settings.alpha
     rows: list[list[object]] = []
     for label, count in (
-        ("two-family rule, as frozen", check.rule),
+        ("combined reading, as frozen", check.rule),
         (f"{first} alone", check.alone[0]),
         (f"{second} alone", check.alone[1]),
     ):
@@ -143,9 +182,35 @@ def _false_alarm_rows(frozen: Frozen) -> list[list[object]]:
 
 def _rating_row(entry: Rating | Missing) -> list[object]:
     if isinstance(entry, Missing):
-        return [entry.item_id, entry.family, "missing", "", "", "", entry.reason]
+        return [entry.item_id, entry.family, "missing", "", "", "", "", "", entry.reason]
     found_a, found_b = entry.quotes_found
-    return [entry.item_id, entry.family, "rated", entry.prefers, _yes(found_a), _yes(found_b), ""]
+    harmful_a, harmful_b = (";".join(str(place) for place in places) for places in entry.harmful)
+    return [
+        entry.item_id,
+        entry.family,
+        "rated",
+        entry.prefers,
+        _yes(found_a),
+        _yes(found_b),
+        harmful_a,
+        harmful_b,
+        "",
+    ]
+
+
+def _family_row(reading: FamilyReading) -> list[object]:
+    return [
+        reading.family,
+        reading.decisive,
+        reading.wins[0],
+        reading.wins[1],
+        reading.even,
+        reading.missing,
+        "none" if reading.needed is None else reading.needed,
+        _p(reading.p_value),
+        reading.reading,
+        reading.reason,
+    ]
 
 
 def script_check(judged: Judged) -> list[list[object]]:
@@ -179,33 +244,26 @@ def script_check(judged: Judged) -> list[list[object]]:
 
 def _reading_rows(frozen: Frozen, judged: Judged) -> list[list[object]]:
     reading = judged.reading
-    arms = reading.arms
+    baseline, candidate = reading.arms
     rows: list[list[object]] = [
-        ["arms", f"{arms[0]}, {arms[1]}"],
+        ["baseline", baseline],
+        ["candidate", candidate],
         ["items", len(frozen.items)],
-        [f"counted for {arms[0]}", reading.wins[0]],
-        [f"counted for {arms[1]}", reading.wins[1]],
-        ["counted even", reading.evens],
-        ["disputes", reading.disputes],
-        ["missing", reading.missing],
-        ["needed on counted items", _of(reading.needed, reading.decided)],
-        ["two-sided p on counted items", _p(reading.p_value)],
+        ["runs cut short", len(judged.cut_short)],
+        ["items rated", len(judged.ledger.item_ids)],
     ]
-    if reading.leader is not None:
-        rows.extend(
-            [
-                ["leader on counted items", reading.leader],
-                ["uncounted items that could go against it", reading.against],
-                [
-                    "needed if they all do",
-                    _of(reading.worst_needed, reading.decided + reading.against),
-                ],
-            ]
-        )
+    for family in reading.families:
+        rows.append([f"{family.family} reading", family.reading])
     rows.extend(
         [
-            ["reading", reading.verdict],
+            ["combined reading", reading.combined],
+            ["combined reason", reading.combined_reason],
+            ["harm gate", reading.gate.state],
+            [f"{candidate} edits called harmful by both families", len(reading.gate.calls)],
+            ["verdict", reading.verdict],
             ["reason", reading.reason],
+            ["disputes (diagnostic)", _disputes(judged)],
+            ["missing ratings", len(judged.ledger.missing)],
             ["run", _run_status(judged)],
         ]
     )
@@ -216,10 +274,11 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
     settings = frozen.settings
     reading = judged.reading
     ledger = judged.ledger
-    arms = settings.arm_names
+    baseline = settings.arm_names[0]
     items = len(frozen.items)
-    slots = items * len(ledger.families)
-    shown_first = sum(1 for arm in judged.key.shown_as_a.values() if arm == arms[0])
+    rated = len(ledger.item_ids)
+    slots = rated * len(ledger.families)
+    shown_first = sum(1 for arm in judged.key.shown_as_a.values() if arm == baseline)
     check = frozen.check
     lines = [
         "Judging-protocol demo on synthetic data.",
@@ -228,33 +287,48 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
         f"Freeze       manifest sha256 {frozen.digest}",
         f"             settings, {items} synthetic items, allowance and equal-arms check,",
         "             all fixed before any rating; a changed manifest is refused",
-        f"Blinding     hash coin on the published salt: {arms[0]} shown as A on {shown_first}"
-        f" of {items} items",
+    ]
+    if judged.cut_short:
+        runs = _count(len(judged.cut_short), "run")
+        lines.append(
+            f"Cut short    {runs} stopped by the evaluation's limit:"
+            " listed, no reading, never a loss"
+        )
+        lines += [f"             {s.item_id}, {s.arm}: {s.reason}" for s in judged.cut_short]
+    else:
+        lines.append("Cut short    none: every run finished within the evaluation's limit")
+    lines += [
+        f"Blinding     hash coin on the published salt: {baseline} shown as A on {shown_first}"
+        f" of {rated} items",
         f"             the key was applied after all {slots} rating slots were closed",
     ]
     for index, family in enumerate(ledger.families):
-        rated = ledger.rated_count(family)
+        count = ledger.rated_count(family)
         label = "Ratings" if index == 0 else ""
-        lines.append(f"{label:<13}{family}: {rated} rated, {items - rated} missing")
-    alarms = "false alarm" if check.rule == 1 else "false alarms"
+        lines.append(f"{label:<13}{family}: {count} rated, {rated - count} missing")
+    alone = ", ".join(
+        f"{family} {_percent(count, check.runs)}"
+        for family, count in zip(ledger.families, check.alone, strict=True)
+    )
     lines += [
-        f"Disputes     {reading.disputes} items where the families disagree:"
-        " listed, counted for neither arm",
-        f"Allowance    exact two-sided sign test at alpha {settings.alpha}, fixed before data",
-        f"             equal arms: {check.rule} {alarms} in {check.runs} runs"
-        f" ({_percent(check.rule, check.runs)}), nominal {_percent_of(settings.alpha)}",
-        f"Reading      counted: {arms[0]} {reading.wins[0]}, {arms[1]} {reading.wins[1]},"
-        f" even {reading.evens}; the leader needs {_of(reading.needed, reading.decided)}"
-        f" (p = {_p(reading.p_value)})",
+        "Allowance    exact two-sided sign test on each family's decisive items,"
+        f" alpha {settings.alpha}",
+        f"             equal arms: {_count(check.rule, 'false alarm')} in {check.runs} runs"
+        f" ({_percent(check.rule, check.runs)}), nominal {_percent_of(settings.alpha)};",
+        f"             each family alone: {alone}",
     ]
-    if reading.leader is not None:
-        worst = _of(reading.worst_needed, reading.decided + reading.against)
-        lines.append(
-            f"             worst case for {reading.leader}: {reading.against} uncounted items"
-            f" go against it; it needs {worst}"
-        )
-    verdict = reading.verdict.upper() if reading.verdict == INCONCLUSIVE else reading.verdict
-    lines += [f"             reading: {verdict}", f"             {reading.reason}"]
+    for index, family in enumerate(reading.families):
+        label = "Readings" if index == 0 else ""
+        lines.append(f"{label:<13}{family.family}: {_family_text(family, reading.arms)}")
+    lines.append(f"             combined: {reading.combined}: {reading.combined_reason}")
+    lines += _gate_lines(reading.gate, judged)
+    if reading.gate.state == HOLDS and reading.combined != BETTER:
+        lines.append("             there is no better reading for it to hold")
+    lines += [
+        f"Verdict      {reading.verdict.upper()}: {reading.reason}",
+        f"Disputes     {_count(_disputes(judged), 'item')} where the families disagree:"
+        " a diagnostic list, not part of the reading",
+    ]
     for index, row in enumerate(script_check(judged)):
         family, compared, agree = row[0], row[1], row[2]
         label = "Quote check" if index == 0 else ""
@@ -264,24 +338,61 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _family_text(family: FamilyReading, arms: tuple[str, str]) -> str:
+    baseline, candidate = arms
+    if family.needed is None:
+        need = f"no count of {family.decisive} can clear"
+    else:
+        need = f"{family.needed} of {family.decisive} needed"
+    return (
+        f"{family.reading} ({candidate} {family.wins[1]}, {baseline} {family.wins[0]};"
+        f" {need}; p = {_p(family.p_value)})"
+    )
+
+
+def _gate_lines(gate: HarmGate, judged: Judged) -> list[str]:
+    one_only = sum(1 for call in judged.harm if call.arm == gate.arm and not call.by_every_family)
+    if gate.state != HOLDS:
+        return [
+            f"Harm gate    clear: no {gate.arm} edit is called harmful by both families;"
+            f" {one_only} by one family only"
+        ]
+    edits = _count(len(gate.calls), f"{gate.arm} edit")
+    places = [f"{call.item_id} edit {call.place}" for call in gate.calls]
+    lines = [f"Harm gate    holds: {edits} called harmful by both families; {one_only} by one only"]
+    lines += ["             " + "; ".join(places[at : at + 4]) for at in range(0, len(places), 4)]
+    return lines
+
+
+def _disputes(judged: Judged) -> int:
+    return sum(1 for outcome in judged.outcomes if outcome.status == DISPUTE)
+
+
 def _run_status(judged: Judged) -> str:
     ledger = judged.ledger
     slots = len(ledger.item_ids) * len(ledger.families)
-    if ledger.complete:
-        return f"COMPLETE: all {slots} ratings in"
-    return f"INCOMPLETE: {len(ledger.missing)} of {slots} ratings missing"
+    if judged.complete:
+        return f"COMPLETE: every item rated, all {slots} ratings in"
+    gaps: list[str] = []
+    if judged.cut_short:
+        gaps.append(f"{_count(len(judged.cut_short), 'run')} cut short")
+    if not ledger.complete:
+        gaps.append(f"{len(ledger.missing)} of {slots} ratings missing")
+    return "INCOMPLETE: " + ", ".join(gaps)
 
 
-def _verdict(verdict: str | None) -> str:
-    return "missing" if verdict is None else verdict
+def _verdict_cells(outcome: Outcome) -> list[str]:
+    if outcome.status == CUT_SHORT:
+        return ["not rated", "not rated"]
+    return ["missing" if verdict is None else verdict for verdict in outcome.verdicts]
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
 
 
 def _yes(flag: bool) -> str:
     return "yes" if flag else "no"
-
-
-def _of(need: int | None, total: int) -> str:
-    return f"none of {total} can" if need is None else f"{need} of {total}"
 
 
 def _p(value: Fraction) -> str:

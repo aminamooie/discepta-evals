@@ -1,4 +1,9 @@
-"""The judging steps in their fixed order: blind, rate, close, unblind, combine, read.
+"""The judging steps in their fixed order.
+
+First the runs the evaluation's limit cut short are listed: their items have
+no reading and count for neither arm. Then the rest are blinded and rated, the
+ledger is closed, the key is applied, and the reading is formed: each family's
+reading, agreement across families, the harm gate.
 
 The demo run and the equal-arms check both go through ``judge``, so the false
 alarms are measured on exactly the rule the run applies.
@@ -10,23 +15,52 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 
-from demo.blinding import Key, Packet, blind, unblind
+from demo.blinding import HarmCall, Key, Packet, blind, unblind, unblind_harm
+from demo.disputes import Outcome, compare, not_rated
 from demo.ledger import ClosedLedger, Ledger, Missing, Rating
 from demo.raters import RatingError, rate
-from demo.reading import Outcome, Reading, combine, read
+from demo.reading import Reading, read
 from demo.settings import RaterFamily, Settings
-from demo.synthetic import Item
+from demo.synthetic import Item, run_cost
 
 Rater = Callable[[Packet, RaterFamily], Rating]
 
 
 @dataclass(frozen=True)
+class CutShort:
+    """An arm's run that the evaluation's limit stopped: no reading, and never a loss."""
+
+    item_id: str
+    arm: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class Judged:
+    cut_short: tuple[CutShort, ...]
     packets: tuple[Packet, ...]
     key: Key
     ledger: ClosedLedger
-    outcomes: tuple[Outcome, ...]
+    harm: tuple[HarmCall, ...]  # every edit some family calls harmful
+    outcomes: tuple[Outcome, ...]  # every item, for the list of disputes
     reading: Reading
+
+    @property
+    def complete(self) -> bool:
+        """Every item rated by every family: no run cut short, no rating missing."""
+        return not self.cut_short and self.ledger.complete
+
+
+def cut_short_runs(items: Sequence[Item], settings: Settings) -> tuple[CutShort, ...]:
+    """Every run the evaluation's limit stopped, with what it needed."""
+    stopped: list[CutShort] = []
+    for item in items:
+        for arm, output in zip(settings.arms, item.outputs, strict=True):
+            if output is None:
+                needs = run_cost(arm, item.passages)
+                reason = f"needs {needs:g} budget units; the limit is {settings.run_limit:g} a run"
+                stopped.append(CutShort(item.item_id, arm.name, reason))
+    return tuple(stopped)
 
 
 def collect(
@@ -44,9 +78,22 @@ def collect(
 
 
 def judge(items: Sequence[Item], settings: Settings, rater: Rater = rate) -> Judged:
-    packets, key = blind(items, settings.arm_names, settings.salt)
+    stopped = cut_short_runs(items, settings)
+    packets, key = blind(
+        [item for item in items if item.rateable], settings.arm_names, settings.salt
+    )
     ledger = collect(packets, settings.families, rater)
     verdicts = unblind(ledger, key)
-    outcomes = tuple(combine(item_id, verdicts[item_id]) for item_id in ledger.item_ids)
-    reading = read(outcomes, settings.arm_names, Fraction(settings.alpha))
-    return Judged(packets=packets, key=key, ledger=ledger, outcomes=outcomes, reading=reading)
+    harm = unblind_harm(ledger, key, packets)
+    outcomes = tuple(
+        compare(item.item_id, verdicts[item.item_id]) if item.rateable else not_rated(item.item_id)
+        for item in items
+    )
+    reading = read(
+        [verdicts[item_id] for item_id in ledger.item_ids],
+        settings.family_names,
+        settings.arm_names,
+        harm,
+        Fraction(settings.alpha),
+    )
+    return Judged(stopped, packets, key, ledger, harm, outcomes, reading)

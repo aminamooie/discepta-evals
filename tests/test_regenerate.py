@@ -40,7 +40,8 @@ def test_check_catches_a_changed_csv(root: Path, capsys: pytest.CaptureFixture[s
 def test_check_catches_drift_in_a_figure(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     source = root / "demo" / "output" / "false_alarms.csv"
     lines = source.read_text(encoding="utf-8").splitlines()
-    lines[1] = lines[1].replace(",0.0010,", ",0.0020,")
+    head, rate, nominal = lines[1].rsplit(",", 2)
+    lines[1] = f"{head},{float(rate) + 0.01:.4f},{nominal}"
     source.write_text("\n".join(lines) + "\n", encoding="utf-8")
     assert run_check(root) == 1
     assert "tables/demo_false_alarms.svg: differs from its data" in capsys.readouterr().err

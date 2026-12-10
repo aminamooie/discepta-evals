@@ -42,8 +42,11 @@ def test_run_prints_the_report_and_writes_every_table(
     assert cli.main(["run", "--out", str(tmp_path)]) == 0
     printed = capsys.readouterr().out
     assert "reproduces no historical result" in printed
-    assert "Run          INCOMPLETE" in printed
-    for name in ("reading.csv", "disputes.csv", "missing.csv", "false_alarms.csv", "report.txt"):
+    for family in DEFAULT.family_names:
+        assert f"{family}: " in printed
+    for heading in ("Cut short", "Readings", "Harm gate", "Verdict", "Run          INCOMPLETE"):
+        assert heading in printed, heading
+    for name in ("reading.csv", "family_readings.csv", "harm.csv", "cut_short.csv", "report.txt"):
         assert (tmp_path / name).exists(), name
 
 

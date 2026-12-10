@@ -1,82 +1,39 @@
-"""The dispute rule, the noise allowance and the reading.
+"""The decision rule the studies registered, in three steps, and its noise allowance.
 
-Dispute rule, per item, once the key is applied:
+1. Each family's reading. A family's verdicts are tested on their own, with an
+   exact two-sided sign test on its decisive items: those where it prefers one
+   output. Items it calls even are set aside, as the sign test does with ties,
+   and so are items it has no rating for: a rating that never arrived counts
+   for neither arm. The family reads the candidate "better" or "worse" only
+   when the winning count reaches the number the test needs at the frozen
+   level, the noise allowance; otherwise its reading is "inconclusive".
+2. Agreement. The combined reading is "better" or "worse" only when every
+   family's reading says so. When the families disagree on direction, or one
+   of them stays within the allowance, the combined reading is "inconclusive".
+3. The harm gate. Harm is a gate, not a weight: if every family calls the same
+   candidate edit harmful, a "better" reading is held, whatever the counts.
 
-- both families rated the item and agree, on an arm or on neither: the item is
-  counted with that verdict;
-- both rated it and disagree: the item is a dispute. It is listed with both
-  verdicts and counted for neither arm, because one family's verdict is never
-  taken as fact;
-- a rating is missing: the item is listed as missing and counted for neither.
-
-Noise allowance, fixed before any data: an exact two-sided sign test on the
-counted items that have a preference. Counted "even" items are set aside, as
-the sign test does with ties. An arm clears the allowance only if its count
-reaches the number the test needs at the frozen level.
-
-Reading: a difference is claimed only if it still clears the allowance when
-every uncounted item takes its least favourable value for the leading arm:
-on a dispute, the verdict of the family less favourable to it; on a missing
-rating, the other arm, since the rating could have said anything. So a claim
-never depends on which family is right about a disputed item. Anything else is
-"inconclusive", and the uncounted items are named for re-checking.
+The items where the families disagree are listed by ``demo.disputes`` as a
+diagnostic; they play no part here.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
 from math import comb
 
-from demo.blinding import Verdicts
+from demo.blinding import HarmCall, Verdicts
 from demo.ledger import EVEN
 
-COUNTED = "counted"
-DISPUTE = "dispute"
-MISSING = "missing"
+BETTER = "better"
+WORSE = "worse"
 INCONCLUSIVE = "inconclusive"
-ONE_SIDED = "one family prefers an arm, the other neither"
-OPPOSITE = "the families prefer opposite arms"
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """One item after the dispute rule."""
-
-    item_id: str
-    verdicts: Verdicts
-    status: str  # counted, dispute or missing
-    counted_as: str | None  # an arm name or "even" when counted
-    note: str
-
-
-def combine(item_id: str, verdicts: Verdicts) -> Outcome:
-    """Apply the dispute rule to the two families' verdicts on one item."""
-    first, second = verdicts
-    if first is None and second is None:
-        return Outcome(item_id, verdicts, MISSING, None, "both ratings missing")
-    if first is None or second is None:
-        return Outcome(item_id, verdicts, MISSING, None, "one rating missing")
-    if first == second:
-        return Outcome(item_id, verdicts, COUNTED, first, "")
-    if EVEN in verdicts:
-        return Outcome(item_id, verdicts, DISPUTE, None, ONE_SIDED)
-    return Outcome(item_id, verdicts, DISPUTE, None, OPPOSITE)
-
-
-def goes_against(outcome: Outcome, leader: str) -> bool:
-    """Whether an uncounted item's least favourable value is a win for the other arm.
-
-    Only a dispute between the leader and "even" cannot go against the leader:
-    both families agree there that the other arm is not better.
-    """
-    if outcome.status == COUNTED:
-        return False
-    if outcome.status == MISSING:
-        return True
-    return set(outcome.verdicts) != {leader, EVEN}
+HELD = "held"
+CLEAR = "clear"
+HOLDS = "holds"
 
 
 def _tail(n: int, k: int) -> int:
@@ -85,7 +42,7 @@ def _tail(n: int, k: int) -> int:
 
 
 def two_sided_p(wins: int, n: int) -> Fraction:
-    """Exact two-sided sign-test p-value for ``wins`` out of ``n`` decided items."""
+    """Exact two-sided sign-test p-value for ``wins`` out of ``n`` decisive items."""
     if n == 0:
         return Fraction(1)
     extreme = max(wins, n - wins)
@@ -102,72 +59,130 @@ def needed(n: int, alpha: Fraction) -> int | None:
 
 
 def allowance_table(n_max: int, alpha: Fraction) -> list[tuple[int, int | None]]:
-    """The needed count for every possible number of decided items, fixed before data."""
+    """The needed count for every possible number of decisive items, fixed before data."""
     return [(n, needed(n, alpha)) for n in range(1, n_max + 1)]
 
 
 @dataclass(frozen=True)
-class Reading:
-    arms: tuple[str, str]
-    wins: tuple[int, int]  # counted items each arm won
-    evens: int  # counted items with no preference
-    disputes: int
-    missing: int
-    needed: int | None  # wins needed out of the decided counted items
-    p_value: Fraction  # sign test on the counted items
-    leader: str | None  # the arm with more counted wins, when it clears the allowance
-    against: int  # uncounted items whose least favourable value goes to the other arm
-    worst_needed: int | None  # wins the leader needs once those items go against it
-    verdict: str  # "<arm> ahead" or "inconclusive"
+class FamilyReading:
+    """One family's own reading of the candidate against the baseline."""
+
+    family: str
+    wins: tuple[int, int]  # decisive items won by the baseline and by the candidate
+    even: int  # rated items where it prefers neither output
+    missing: int  # rated items with no rating from this family
+    needed: int | None  # wins needed out of the decisive items; None when no count can do
+    p_value: Fraction  # sign test on the decisive items
+    reading: str  # better, worse or inconclusive
     reason: str
 
     @property
-    def decided(self) -> int:
+    def decisive(self) -> int:
         return self.wins[0] + self.wins[1]
 
-    @property
-    def uncounted(self) -> int:
-        return self.disputes + self.missing
 
-
-def read(outcomes: Sequence[Outcome], arms: tuple[str, str], alpha: Fraction) -> Reading:
-    """Form the reading from the outcomes of the dispute rule."""
-    wins = (
-        sum(1 for outcome in outcomes if outcome.counted_as == arms[0]),
-        sum(1 for outcome in outcomes if outcome.counted_as == arms[1]),
-    )
-    decided = wins[0] + wins[1]
-    need = needed(decided, alpha)
-    base = Reading(
-        arms=arms,
-        wins=wins,
-        evens=sum(1 for outcome in outcomes if outcome.counted_as == EVEN),
-        disputes=sum(1 for outcome in outcomes if outcome.status == DISPUTE),
-        missing=sum(1 for outcome in outcomes if outcome.status == MISSING),
-        needed=need,
-        p_value=two_sided_p(max(wins), decided),
-        leader=None,
-        against=0,
-        worst_needed=None,
-        verdict=INCONCLUSIVE,
-        reason="",
-    )
+def read_family(
+    family: str, verdicts: Sequence[str | None], arms: tuple[str, str], alpha: Fraction
+) -> FamilyReading:
+    """One family's reading from its own verdicts, one per rated item, in arm terms."""
+    baseline, candidate = arms
+    wins = (verdicts.count(baseline), verdicts.count(candidate))
+    decisive = wins[0] + wins[1]
+    need = needed(decisive, alpha)
     if need is None:
-        reason = f"no count out of {decided} decided items can clear the allowance"
-        return replace(base, reason=reason)
-    lead = 0 if wins[0] >= wins[1] else 1
-    if wins[lead] < need:
-        reason = f"within the allowance: {wins[lead]} of {decided}, where {need} are needed"
-        return replace(base, reason=reason)
-    leader = arms[lead]
-    against = sum(1 for outcome in outcomes if goes_against(outcome, leader))
-    worst_needed = needed(decided + against, alpha)
-    base = replace(base, leader=leader, against=against, worst_needed=worst_needed)
-    if worst_needed is None or wins[lead] < worst_needed:
+        reading = INCONCLUSIVE
+        reason = f"no count out of {decisive} decisive items can clear the allowance"
+    elif wins[1] >= need:
+        reading = BETTER
+        reason = f"{candidate} wins {wins[1]} of {decisive} decisive items; {need} needed"
+    elif wins[0] >= need:
+        reading = WORSE
+        reason = f"{baseline} wins {wins[0]} of {decisive} decisive items; {need} needed"
+    else:
+        reading = INCONCLUSIVE
+        reason = f"within the allowance: {max(wins)} of {decisive} decisive items; {need} needed"
+    return FamilyReading(
+        family=family,
+        wins=wins,
+        even=verdicts.count(EVEN),
+        missing=verdicts.count(None),
+        needed=need,
+        p_value=two_sided_p(max(wins), decisive),
+        reading=reading,
+        reason=reason,
+    )
+
+
+def agree(readings: Sequence[FamilyReading]) -> tuple[str, str]:
+    """The combined reading, and why: better or worse only when every family says so."""
+    said = {reading.reading for reading in readings}
+    if said == {BETTER}:
+        return BETTER, "every family's reading says better"
+    if said == {WORSE}:
+        return WORSE, "every family's reading says worse"
+    if {BETTER, WORSE} <= said:
+        return INCONCLUSIVE, "the families disagree on direction"
+    if said == {INCONCLUSIVE}:
+        return INCONCLUSIVE, "no family's reading clears the allowance"
+    return INCONCLUSIVE, "not every family's reading clears the allowance"
+
+
+@dataclass(frozen=True)
+class HarmGate:
+    """The candidate's edits that every family calls harmful. Any one of them holds a
+    better reading."""
+
+    arm: str
+    calls: tuple[HarmCall, ...]
+
+    @property
+    def state(self) -> str:
+        return HOLDS if self.calls else CLEAR
+
+
+def harm_gate(calls: Sequence[HarmCall], arm: str) -> HarmGate:
+    return HarmGate(arm, tuple(call for call in calls if call.arm == arm and call.by_every_family))
+
+
+@dataclass(frozen=True)
+class Reading:
+    """Each family's reading, the combined reading, the harm gate, and the verdict."""
+
+    arms: tuple[str, str]
+    families: tuple[FamilyReading, ...]
+    combined: str  # better, worse or inconclusive
+    combined_reason: str
+    gate: HarmGate
+    verdict: str  # better, worse, inconclusive, or held when the gate holds a better reading
+    reason: str
+
+
+def read(
+    verdicts: Sequence[Verdicts],
+    families: tuple[str, str],
+    arms: tuple[str, str],
+    calls: Sequence[HarmCall],
+    alpha: Fraction,
+) -> Reading:
+    """Each family's reading, then agreement across families, then the harm gate.
+
+    ``verdicts`` holds one pair per rated item; ``calls`` holds every edit some
+    family calls harmful.
+    """
+    readings = tuple(
+        read_family(name, [pair[index] for pair in verdicts], arms, alpha)
+        for index, name in enumerate(families)
+    )
+    combined, combined_reason = agree(readings)
+    gate = harm_gate(calls, arms[1])
+    verdict, reason = combined, combined_reason
+    if combined == BETTER and gate.state == HOLDS:
+        edits = "edit" if len(gate.calls) == 1 else "edits"
+        verdict = HELD
         reason = (
-            f"{leader} leads on counted items only; the {base.uncounted} disputed or"
-            " missing items could reverse it"
+            f"better on the counts, held by the harm gate: {len(gate.calls)} {arms[1]} {edits}"
+            " called harmful by both families"
         )
-        return replace(base, reason=reason)
-    reason = "it holds whichever family is right on each disputed or missing item"
-    return replace(base, verdict=f"{leader} ahead", reason=reason)
+    elif combined == BETTER:
+        reason = f"{combined_reason}, and the harm gate is clear"
+    return Reading(arms, readings, combined, combined_reason, gate, verdict, reason)

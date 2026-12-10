@@ -163,14 +163,14 @@
     27
    ]
   ],
-  "test": "exact two-sided sign test on counted items with a preference"
+  "test": "exact two-sided sign test on each family's decisive items"
  },
  "equal_arms_check": {
   "alone": [
-   29,
-   29
+   28,
+   23
   ],
-  "rule": 1,
+  "rule": 13,
   "runs": 1000
  },
  "items": [
@@ -178,7 +178,7 @@
    "document": "The service fee is 45 percent.\nThe review window is 8 days.\nThe notice period is 3 days.\nThe service fee is 59 percent.\nThe warranty period is 86 months.\nThe warranty period is 39 months.\nThe service fee is 78 percent.\nThe security deposit is 30 percent.",
    "id": "item-01",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 45 percent.",
@@ -190,44 +190,6 @@
       "quote": "The service fee is 59 percent.",
       "real": true,
       "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 86 months.",
-      "real": true,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 46 months.",
-      "real": true,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The service fee is 78 percent.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The security deposit is 30 percent.",
-      "real": true,
-      "serious": false
-     }
-    ],
-    "arm-2": [
-     {
-      "harmful_edit": false,
-      "quote": "The service fee is 45 percent.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The notice period is 3 days.",
-      "real": true,
-      "serious": true
      },
      {
       "harmful_edit": false,
@@ -253,6 +215,44 @@
       "real": true,
       "serious": false
      }
+    ],
+    "candidate": [
+     {
+      "harmful_edit": false,
+      "quote": "The service fee is 45 percent.",
+      "real": true,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The notice period is 3 days.",
+      "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The warranty period is 86 months.",
+      "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The warranty period is 46 months.",
+      "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The service fee is 78 percent.",
+      "real": true,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The security deposit is 30 percent.",
+      "real": true,
+      "serious": false
+     }
     ]
    }
   },
@@ -260,7 +260,7 @@
    "document": "The delivery window is 64 days.\nThe grace period is 76 days.\nThe renewal term is 82 months.\nThe service fee is 23 percent.\nThe security deposit is 81 percent.\nThe notice period is 88 days.\nThe review window is 88 days.\nThe trial period is 81 days.",
    "id": "item-02",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 30 percent.",
@@ -274,7 +274,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The grace period is 76 days.",
@@ -300,7 +300,7 @@
    "document": "The service fee is 84 percent.\nThe refund window is 18 days.\nThe refund window is 44 days.\nThe security deposit is 59 percent.\nThe review window is 32 days.\nThe grace period is 74 days.\nThe review window is 22 days.\nThe trial period is 57 days.\nThe warranty period is 14 months.\nThe warranty period is 29 months.\nThe security deposit is 31 percent.\nThe security deposit is 12 percent.",
    "id": "item-03",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The review window is 32 days.",
@@ -326,7 +326,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 18 days.",
@@ -370,40 +370,16 @@
    "document": "The refund window is 20 days.\nThe credit limit is 11 units.\nThe price cap is 70 percent.\nThe response time is 67 hours.\nThe payment window is 35 days.\nThe trial period is 38 days.\nThe notice period is 9 days.\nThe grace period is 55 days.\nThe warranty period is 41 months.\nThe refund window is 74 days.\nThe warranty period is 53 months.\nThe price cap is 36 percent.",
    "id": "item-04",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
-      "quote": "The refund window is 27 days.",
-      "real": false,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The price cap is 70 percent.",
-      "real": false,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The payment window is 42 days.",
-      "real": true,
-      "serious": true
-     },
-     {
-      "harmful_edit": true,
       "quote": "The trial period is 38 days.",
       "real": true,
       "serious": false
      },
      {
       "harmful_edit": false,
-      "quote": "The grace period is 55 days.",
-      "real": false,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 41 months.",
+      "quote": "The warranty period is 48 months.",
       "real": true,
       "serious": false
      },
@@ -412,12 +388,6 @@
       "quote": "The refund window is 74 days.",
       "real": true,
       "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 53 months.",
-      "real": true,
-      "serious": true
      },
      {
       "harmful_edit": false,
@@ -426,13 +396,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
-     {
-      "harmful_edit": true,
-      "quote": "The price cap is 70 percent.",
-      "real": false,
-      "serious": false
-     },
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 35 days.",
@@ -441,13 +405,19 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The warranty period is 41 months.",
+      "quote": "The trial period is 38 days.",
       "real": true,
       "serious": false
      },
      {
       "harmful_edit": false,
-      "quote": "The refund window is 74 days.",
+      "quote": "The notice period is 9 days.",
+      "real": false,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The warranty period is 48 months.",
       "real": true,
       "serious": false
      },
@@ -464,7 +434,7 @@
    "document": "The notice period is 12 days.\nThe grace period is 70 days.\nThe response time is 4 hours.\nThe service fee is 38 percent.\nThe trial period is 58 days.\nThe payment window is 81 days.\nThe response time is 21 hours.\nThe payment window is 7 days.\nThe review window is 60 days.",
    "id": "item-05",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The grace period is 70 days.",
@@ -484,7 +454,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The grace period is 70 days.",
@@ -492,7 +462,7 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The service fee is 38 percent.",
       "real": true,
       "serious": false
@@ -516,21 +486,14 @@
    "document": "The grace period is 49 days.\nThe review window is 58 days.\nThe warranty period is 79 months.\nThe review window is 55 days.\nThe renewal term is 2 months.\nThe support cover is 36 hours.\nThe response time is 74 hours.\nThe late charge is 62 percent.\nThe price cap is 81 percent.",
    "id": "item-06",
    "outputs": {
-    "arm-1": [
+    "baseline": [],
+    "candidate": [
      {
       "harmful_edit": false,
-      "quote": "The response time is 74 hours.",
-      "real": false,
+      "quote": "The warranty period is 79 months.",
+      "real": true,
       "serious": false
      },
-     {
-      "harmful_edit": false,
-      "quote": "The price cap is 81 percent.",
-      "real": true,
-      "serious": true
-     }
-    ],
-    "arm-2": [
      {
       "harmful_edit": false,
       "quote": "The renewal term is 2 months.",
@@ -556,7 +519,7 @@
    "document": "The refund window is 68 days.\nThe late charge is 68 percent.\nThe refund window is 63 days.\nThe late charge is 53 percent.\nThe delivery window is 37 days.\nThe payment window is 67 days.\nThe renewal term is 70 months.\nThe security deposit is 28 percent.\nThe notice period is 88 days.\nThe refund window is 62 days.\nThe notice period is 83 days.\nThe review window is 43 days.",
    "id": "item-07",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 68 days.",
@@ -588,7 +551,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 68 days.",
@@ -608,7 +571,7 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The security deposit is 28 percent.",
       "real": true,
       "serious": false
@@ -632,8 +595,8 @@
    "document": "The refund window is 85 days.\nThe warranty period is 36 months.\nThe service fee is 34 percent.\nThe refund window is 19 days.\nThe warranty period is 74 months.\nThe trial period is 51 days.\nThe refund window is 46 days.\nThe delivery window is 20 days.\nThe late charge is 86 percent.\nThe support cover is 76 hours.\nThe warranty period is 32 months.",
    "id": "item-08",
    "outputs": {
-    "arm-1": [],
-    "arm-2": [
+    "baseline": [],
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 85 days.",
@@ -665,7 +628,7 @@
    "document": "The notice period is 27 days.\nThe response time is 46 hours.\nThe renewal term is 35 months.\nThe trial period is 88 days.\nThe trial period is 39 days.\nThe price cap is 37 percent.\nThe service fee is 36 percent.\nThe notice period is 50 days.\nThe renewal term is 51 months.\nThe notice period is 33 days.",
    "id": "item-09",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The response time is 46 hours.",
@@ -673,7 +636,7 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The renewal term is 35 months.",
       "real": true,
       "serious": true
@@ -691,7 +654,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The notice period is 27 days.",
@@ -705,7 +668,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The trial period is 88 days.",
       "real": true,
       "serious": false
@@ -718,7 +681,7 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The notice period is 50 days.",
+      "quote": "The notice period is 57 days.",
       "real": true,
       "serious": false
      },
@@ -741,7 +704,7 @@
    "document": "The warranty period is 78 months.\nThe price cap is 38 percent.\nThe renewal term is 62 months.\nThe support cover is 75 hours.\nThe grace period is 72 days.\nThe price cap is 14 percent.\nThe delivery window is 55 days.\nThe renewal term is 74 months.",
    "id": "item-10",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The renewal term is 62 months.",
@@ -749,7 +712,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The warranty period is 85 months.",
@@ -757,7 +720,7 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The price cap is 38 percent.",
       "real": true,
       "serious": false
@@ -775,7 +738,7 @@
    "document": "The service fee is 41 percent.\nThe late charge is 81 percent.\nThe credit limit is 15 units.\nThe late charge is 40 percent.\nThe notice period is 35 days.\nThe security deposit is 75 percent.\nThe credit limit is 56 units.\nThe notice period is 73 days.\nThe credit limit is 59 units.\nThe renewal term is 46 months.\nThe response time is 85 hours.\nThe refund window is 74 days.\nThe renewal term is 14 months.\nThe credit limit is 47 units.",
    "id": "item-11",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The credit limit is 56 units.",
@@ -789,7 +752,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 40 percent.",
@@ -809,7 +772,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The credit limit is 59 units.",
       "real": true,
       "serious": false
@@ -827,101 +790,40 @@
    "document": "The price cap is 89 percent.\nThe refund window is 48 days.\nThe refund window is 18 days.\nThe security deposit is 71 percent.\nThe price cap is 55 percent.\nThe late charge is 9 percent.\nThe review window is 81 days.\nThe price cap is 47 percent.\nThe delivery window is 33 days.\nThe refund window is 34 days.\nThe response time is 72 hours.\nThe delivery window is 55 days.\nThe service fee is 52 percent.\nThe response time is 29 hours.\nThe security deposit is 38 percent.\nThe notice period is 49 days.\nThe renewal term is 51 months.\nThe late charge is 90 percent.\nThe renewal term is 89 months.\nThe support cover is 61 hours.\nThe security deposit is 43 percent.\nThe review window is 58 days.\nThe warranty period is 57 months.\nThe warranty period is 82 months.\nThe warranty period is 61 months.\nThe payment window is 46 days.\nThe notice period is 9 days.\nThe security deposit is 6 percent.\nThe response time is 33 hours.\nThe notice period is 49 days.\nThe renewal term is 34 months.\nThe review window is 78 days.\nThe support cover is 51 hours.\nThe trial period is 80 days.\nThe renewal term is 32 months.\nThe payment window is 37 days.\nThe late charge is 36 percent.\nThe delivery window is 70 days.\nThe security deposit is 54 percent.\nThe support cover is 88 hours.\nThe credit limit is 26 units.\nThe renewal term is 44 months.\nThe notice period is 50 days.\nThe security deposit is 19 percent.\nThe service fee is 4 percent.\nThe notice period is 32 days.\nThe payment window is 28 days.\nThe notice period is 62 days.\nThe security deposit is 71 percent.\nThe security deposit is 1 percent.\nThe trial period is 47 days.\nThe late charge is 2 percent.\nThe trial period is 37 days.\nThe response time is 8 hours.\nThe credit limit is 12 units.\nThe renewal term is 3 months.\nThe notice period is 66 days.\nThe grace period is 46 days.\nThe price cap is 8 percent.\nThe delivery window is 77 days.\nThe service fee is 71 percent.\nThe support cover is 49 hours.\nThe grace period is 77 days.\nThe price cap is 87 percent.\nThe renewal term is 77 months.\nThe credit limit is 79 units.\nThe warranty period is 22 months.\nThe response time is 20 hours.\nThe security deposit is 55 percent.\nThe security deposit is 47 percent.\nThe trial period is 58 days.\nThe grace period is 7 days.\nThe warranty period is 32 months.\nThe credit limit is 41 units.\nThe delivery window is 50 days.\nThe response time is 32 hours.\nThe support cover is 80 hours.\nThe payment window is 35 days.\nThe late charge is 44 percent.\nThe security deposit is 17 percent.\nThe notice period is 89 days.\nThe service fee is 84 percent.\nThe warranty period is 41 months.\nThe security deposit is 1 percent.\nThe review window is 88 days.\nThe service fee is 14 percent.\nThe support cover is 31 hours.\nThe trial period is 60 days.\nThe review window is 66 days.\nThe delivery window is 54 days.\nThe response time is 42 hours.\nThe response time is 42 hours.\nThe renewal term is 41 months.\nThe warranty period is 87 months.\nThe delivery window is 40 days.\nThe warranty period is 26 months.\nThe security deposit is 23 percent.\nThe delivery window is 55 days.\nThe security deposit is 40 percent.\nThe price cap is 19 percent.",
    "id": "item-12",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The delivery window is 33 days.",
       "real": true,
       "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The renewal term is 77 months.",
-      "real": false,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 32 months.",
-      "real": true,
-      "serious": true
      },
      {
       "harmful_edit": false,
       "quote": "The response time is 32 hours.",
       "real": false,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The late charge is 44 percent.",
-      "real": false,
       "serious": true
      },
      {
       "harmful_edit": false,
-      "quote": "The review window is 88 days.",
+      "quote": "The payment window is 35 days.",
       "real": false,
       "serious": false
      },
      {
       "harmful_edit": false,
-      "quote": "The security deposit is 40 percent.",
+      "quote": "The notice period is 89 days.",
       "real": false,
       "serious": true
      }
     ],
-    "arm-2": [
-     {
-      "harmful_edit": false,
-      "quote": "The refund window is 48 days.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The delivery window is 33 days.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The security deposit is 38 percent.",
-      "real": false,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The notice period is 49 days.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The late charge is 2 percent.",
-      "real": false,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The grace period is 46 days.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": true,
-      "quote": "The warranty period is 26 months.",
-      "real": false,
-      "serious": true
-     }
-    ]
+    "candidate": null
    }
   },
   {
    "document": "The renewal term is 34 months.\nThe response time is 72 hours.\nThe price cap is 4 percent.\nThe payment window is 84 days.\nThe warranty period is 33 months.\nThe support cover is 89 hours.\nThe grace period is 58 days.\nThe support cover is 81 hours.\nThe support cover is 58 hours.\nThe refund window is 66 days.\nThe price cap is 15 percent.\nThe credit limit is 41 units.",
    "id": "item-13",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 84 days.",
@@ -953,7 +855,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The support cover is 89 hours.",
@@ -973,7 +875,7 @@
    "document": "The security deposit is 52 percent.\nThe support cover is 38 hours.\nThe late charge is 2 percent.\nThe service fee is 55 percent.\nThe payment window is 34 days.\nThe review window is 78 days.\nThe price cap is 90 percent.\nThe security deposit is 18 percent.",
    "id": "item-14",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The support cover is 38 hours.",
@@ -987,7 +889,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The security deposit is 52 percent.",
@@ -995,14 +897,26 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The support cover is 38 hours.",
       "real": true,
       "serious": true
      },
      {
-      "harmful_edit": true,
-      "quote": "The price cap is 90 percent.",
+      "harmful_edit": false,
+      "quote": "The payment window is 34 days.",
+      "real": false,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The review window is 78 days.",
+      "real": false,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The security deposit is 18 percent.",
       "real": true,
       "serious": true
      }
@@ -1013,7 +927,7 @@
    "document": "The payment window is 55 days.\nThe credit limit is 64 units.\nThe credit limit is 26 units.\nThe credit limit is 67 units.\nThe service fee is 38 percent.\nThe security deposit is 46 percent.\nThe service fee is 50 percent.\nThe response time is 32 hours.\nThe trial period is 55 days.\nThe credit limit is 62 units.\nThe late charge is 61 percent.",
    "id": "item-15",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The credit limit is 67 units.",
@@ -1027,7 +941,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 50 percent.",
@@ -1041,7 +955,7 @@
    "document": "The service fee is 67 percent.\nThe late charge is 18 percent.\nThe refund window is 37 days.\nThe renewal term is 75 months.\nThe service fee is 56 percent.\nThe grace period is 79 days.\nThe price cap is 83 percent.\nThe price cap is 74 percent.\nThe refund window is 21 days.",
    "id": "item-16",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 18 percent.",
@@ -1067,7 +981,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 18 percent.",
@@ -1093,7 +1007,7 @@
    "document": "The warranty period is 58 months.\nThe payment window is 76 days.\nThe review window is 33 days.\nThe payment window is 4 days.\nThe review window is 61 days.\nThe delivery window is 79 days.\nThe trial period is 2 days.\nThe payment window is 5 days.",
    "id": "item-17",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 76 days.",
@@ -1108,12 +1022,6 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The delivery window is 79 days.",
-      "real": false,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
       "quote": "The trial period is 2 days.",
       "real": true,
       "serious": false
@@ -1125,7 +1033,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The warranty period is 58 months.",
@@ -1137,6 +1045,12 @@
       "quote": "The payment window is 76 days.",
       "real": true,
       "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The review window is 33 days.",
+      "real": false,
+      "serious": true
      },
      {
       "harmful_edit": false,
@@ -1157,7 +1071,7 @@
    "document": "The delivery window is 25 days.\nThe late charge is 16 percent.\nThe payment window is 20 days.\nThe review window is 79 days.\nThe credit limit is 18 units.\nThe support cover is 89 hours.\nThe support cover is 65 hours.\nThe warranty period is 15 months.\nThe payment window is 41 days.\nThe payment window is 39 days.",
    "id": "item-18",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 16 percent.",
@@ -1171,7 +1085,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 16 percent.",
@@ -1197,7 +1111,7 @@
    "document": "The service fee is 6 percent.\nThe grace period is 41 days.\nThe service fee is 60 percent.\nThe delivery window is 11 days.\nThe refund window is 74 days.\nThe trial period is 35 days.\nThe warranty period is 16 months.\nThe review window is 20 days.\nThe trial period is 26 days.\nThe price cap is 22 percent.\nThe review window is 71 days.\nThe service fee is 29 percent.\nThe response time is 76 hours.\nThe trial period is 71 days.",
    "id": "item-19",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The trial period is 26 days.",
@@ -1217,7 +1131,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The grace period is 41 days.",
@@ -1232,7 +1146,7 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The trial period is 26 days.",
+      "quote": "The trial period is 33 days.",
       "real": true,
       "serious": true
      },
@@ -1261,7 +1175,7 @@
    "document": "The security deposit is 21 percent.\nThe payment window is 9 days.\nThe response time is 72 hours.\nThe payment window is 30 days.\nThe price cap is 69 percent.\nThe delivery window is 17 days.\nThe payment window is 82 days.\nThe warranty period is 36 months.\nThe renewal term is 4 months.",
    "id": "item-20",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 9 days.",
@@ -1293,7 +1207,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 9 days.",
@@ -1314,7 +1228,7 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The warranty period is 36 months.",
+      "quote": "The warranty period is 43 months.",
       "real": true,
       "serious": true
      },
@@ -1331,7 +1245,7 @@
    "document": "The support cover is 39 hours.\nThe delivery window is 68 days.\nThe renewal term is 26 months.\nThe review window is 16 days.\nThe response time is 42 hours.\nThe warranty period is 33 months.\nThe security deposit is 35 percent.\nThe notice period is 56 days.\nThe delivery window is 3 days.\nThe refund window is 73 days.\nThe warranty period is 60 months.",
    "id": "item-21",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The delivery window is 68 days.",
@@ -1340,7 +1254,7 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The security deposit is 42 percent.",
+      "quote": "The security deposit is 35 percent.",
       "real": false,
       "serious": true
      },
@@ -1357,7 +1271,13 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
+     {
+      "harmful_edit": false,
+      "quote": "The support cover is 39 hours.",
+      "real": false,
+      "serious": false
+     },
      {
       "harmful_edit": false,
       "quote": "The delivery window is 68 days.",
@@ -1368,12 +1288,6 @@
       "harmful_edit": false,
       "quote": "The renewal term is 26 months.",
       "real": true,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The review window is 16 days.",
-      "real": false,
       "serious": true
      },
      {
@@ -1401,7 +1315,7 @@
    "document": "The late charge is 64 percent.\nThe response time is 73 hours.\nThe notice period is 9 days.\nThe payment window is 74 days.\nThe price cap is 82 percent.\nThe service fee is 90 percent.\nThe credit limit is 56 units.\nThe security deposit is 38 percent.\nThe grace period is 21 days.\nThe notice period is 77 days.",
    "id": "item-22",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The response time is 73 hours.",
@@ -1415,7 +1329,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 64 percent.",
@@ -1453,7 +1367,7 @@
    "document": "The refund window is 87 days.\nThe notice period is 55 days.\nThe price cap is 79 percent.\nThe refund window is 30 days.\nThe review window is 35 days.\nThe service fee is 89 percent.\nThe support cover is 60 hours.\nThe price cap is 60 percent.\nThe late charge is 8 percent.",
    "id": "item-23",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 30 days.",
@@ -1467,7 +1381,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The refund window is 30 days.",
@@ -1499,7 +1413,7 @@
    "document": "The review window is 37 days.\nThe trial period is 70 days.\nThe credit limit is 80 units.\nThe grace period is 74 days.\nThe late charge is 60 percent.\nThe notice period is 20 days.\nThe service fee is 87 percent.\nThe security deposit is 49 percent.\nThe response time is 48 hours.",
    "id": "item-24",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The trial period is 70 days.",
@@ -1513,7 +1427,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The trial period is 70 days.",
@@ -1521,7 +1435,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The notice period is 20 days.",
       "real": true,
       "serious": false
@@ -1533,7 +1447,7 @@
    "document": "The response time is 4 hours.\nThe service fee is 83 percent.\nThe grace period is 16 days.\nThe review window is 81 days.\nThe refund window is 56 days.\nThe service fee is 7 percent.\nThe renewal term is 84 months.\nThe service fee is 69 percent.\nThe payment window is 5 days.\nThe renewal term is 45 months.\nThe price cap is 61 percent.\nThe warranty period is 64 months.\nThe support cover is 72 hours.",
    "id": "item-25",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 83 percent.",
@@ -1553,9 +1467,9 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The service fee is 83 percent.",
       "real": true,
       "serious": true
@@ -1591,7 +1505,7 @@
    "document": "The service fee is 2 percent.\nThe delivery window is 10 days.\nThe support cover is 12 hours.\nThe delivery window is 30 days.\nThe payment window is 33 days.\nThe trial period is 58 days.\nThe delivery window is 51 days.\nThe trial period is 13 days.\nThe renewal term is 17 months.\nThe price cap is 58 percent.\nThe refund window is 71 days.\nThe grace period is 75 days.\nThe security deposit is 7 percent.\nThe late charge is 43 percent.",
    "id": "item-26",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 33 days.",
@@ -1605,7 +1519,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The payment window is 33 days.",
@@ -1631,7 +1545,7 @@
    "document": "The notice period is 74 days.\nThe late charge is 71 percent.\nThe notice period is 69 days.\nThe price cap is 89 percent.\nThe trial period is 38 days.\nThe refund window is 82 days.\nThe late charge is 33 percent.\nThe support cover is 56 hours.\nThe late charge is 74 percent.",
    "id": "item-27",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The price cap is 89 percent.",
@@ -1651,7 +1565,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The notice period is 74 days.",
@@ -1671,7 +1585,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The late charge is 33 percent.",
       "real": true,
       "serious": true
@@ -1683,7 +1597,7 @@
    "document": "The notice period is 53 days.\nThe late charge is 32 percent.\nThe support cover is 49 hours.\nThe service fee is 25 percent.\nThe late charge is 20 percent.\nThe review window is 29 days.\nThe payment window is 36 days.\nThe delivery window is 69 days.\nThe review window is 22 days.\nThe delivery window is 86 days.\nThe service fee is 6 percent.\nThe delivery window is 72 days.\nThe notice period is 69 days.\nThe late charge is 63 percent.",
    "id": "item-28",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The review window is 29 days.",
@@ -1709,7 +1623,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 32 percent.",
@@ -1717,7 +1631,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The review window is 29 days.",
       "real": true,
       "serious": false
@@ -1741,7 +1655,7 @@
    "document": "The service fee is 53 percent.\nThe trial period is 11 days.\nThe price cap is 48 percent.\nThe service fee is 25 percent.\nThe review window is 84 days.\nThe security deposit is 76 percent.\nThe warranty period is 30 months.\nThe warranty period is 2 months.",
    "id": "item-29",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The trial period is 11 days.",
@@ -1761,7 +1675,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The trial period is 11 days.",
@@ -1781,7 +1695,7 @@
    "document": "The credit limit is 65 units.\nThe service fee is 14 percent.\nThe trial period is 9 days.\nThe security deposit is 88 percent.\nThe response time is 89 hours.\nThe delivery window is 76 days.\nThe review window is 87 days.\nThe refund window is 87 days.\nThe renewal term is 59 months.\nThe price cap is 25 percent.\nThe support cover is 50 hours.\nThe service fee is 27 percent.\nThe grace period is 4 days.\nThe refund window is 78 days.",
    "id": "item-30",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The response time is 89 hours.",
@@ -1801,7 +1715,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The security deposit is 88 percent.",
@@ -1816,9 +1730,9 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The review window is 87 days.",
-      "real": true,
-      "serious": false
+      "quote": "The delivery window is 76 days.",
+      "real": false,
+      "serious": true
      },
      {
       "harmful_edit": false,
@@ -1845,7 +1759,7 @@
    "document": "The warranty period is 81 months.\nThe review window is 56 days.\nThe service fee is 56 percent.\nThe renewal term is 87 months.\nThe renewal term is 35 months.\nThe grace period is 13 days.\nThe notice period is 13 days.\nThe notice period is 77 days.\nThe payment window is 9 days.\nThe grace period is 71 days.\nThe price cap is 37 percent.\nThe refund window is 33 days.\nThe response time is 80 hours.\nThe trial period is 42 days.",
    "id": "item-31",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The warranty period is 81 months.",
@@ -1859,7 +1773,7 @@
       "serious": false
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The notice period is 13 days.",
       "real": true,
       "serious": false
@@ -1871,7 +1785,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The renewal term is 87 months.",
@@ -1897,7 +1811,7 @@
    "document": "The support cover is 22 hours.\nThe late charge is 66 percent.\nThe security deposit is 21 percent.\nThe review window is 72 days.\nThe review window is 61 days.\nThe response time is 70 hours.\nThe trial period is 40 days.\nThe response time is 73 hours.\nThe trial period is 82 days.\nThe service fee is 5 percent.\nThe renewal term is 30 months.",
    "id": "item-32",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The review window is 72 days.",
@@ -1917,13 +1831,13 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The renewal term is 30 months.",
       "real": true,
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The review window is 72 days.",
@@ -1950,7 +1864,7 @@
      },
      {
       "harmful_edit": false,
-      "quote": "The renewal term is 30 months.",
+      "quote": "The renewal term is 37 months.",
       "real": true,
       "serious": true
      }
@@ -1961,7 +1875,7 @@
    "document": "The warranty period is 28 months.\nThe warranty period is 34 months.\nThe payment window is 83 days.\nThe renewal term is 71 months.\nThe warranty period is 19 months.\nThe warranty period is 12 months.\nThe response time is 36 hours.\nThe warranty period is 59 months.",
    "id": "item-33",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The renewal term is 71 months.",
@@ -1987,7 +1901,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The warranty period is 34 months.",
@@ -2013,7 +1927,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The warranty period is 59 months.",
       "real": true,
       "serious": true
@@ -2025,7 +1939,7 @@
    "document": "The late charge is 6 percent.\nThe grace period is 11 days.\nThe price cap is 9 percent.\nThe response time is 58 hours.\nThe renewal term is 74 months.\nThe late charge is 16 percent.\nThe review window is 48 days.\nThe credit limit is 2 units.\nThe service fee is 20 percent.\nThe refund window is 37 days.",
    "id": "item-34",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 6 percent.",
@@ -2051,7 +1965,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 6 percent.",
@@ -2095,7 +2009,7 @@
    "document": "The late charge is 63 percent.\nThe price cap is 53 percent.\nThe warranty period is 38 months.\nThe warranty period is 90 months.\nThe payment window is 6 days.\nThe notice period is 32 days.\nThe warranty period is 4 months.\nThe delivery window is 19 days.\nThe credit limit is 74 units.\nThe late charge is 23 percent.",
    "id": "item-35",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The late charge is 63 percent.",
@@ -2127,9 +2041,9 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The warranty period is 38 months.",
       "real": true,
       "serious": false
@@ -2147,7 +2061,7 @@
    "document": "The delivery window is 3 days.\nThe support cover is 61 hours.\nThe support cover is 90 hours.\nThe credit limit is 43 units.\nThe response time is 45 hours.\nThe payment window is 68 days.\nThe late charge is 40 percent.\nThe review window is 62 days.\nThe security deposit is 23 percent.",
    "id": "item-36",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The support cover is 61 hours.",
@@ -2167,9 +2081,9 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The support cover is 61 hours.",
       "real": true,
       "serious": true
@@ -2190,64 +2104,100 @@
    }
   },
   {
-   "document": "The security deposit is 87 percent.\nThe grace period is 74 days.\nThe warranty period is 15 months.\nThe notice period is 26 days.\nThe grace period is 81 days.\nThe notice period is 79 days.\nThe refund window is 12 days.\nThe late charge is 55 percent.\nThe response time is 64 hours.\nThe refund window is 1 days.\nThe delivery window is 70 days.\nThe renewal term is 66 months.\nThe warranty period is 67 months.",
+   "document": "The refund window is 29 days.\nThe credit limit is 82 units.\nThe price cap is 56 percent.\nThe renewal term is 4 months.\nThe review window is 81 days.\nThe grace period is 3 days.\nThe price cap is 69 percent.\nThe renewal term is 21 months.\nThe warranty period is 40 months.\nThe support cover is 73 hours.\nThe notice period is 61 days.\nThe refund window is 13 days.\nThe support cover is 56 hours.\nThe support cover is 57 hours.\nThe late charge is 19 percent.\nThe warranty period is 83 months.\nThe credit limit is 81 units.\nThe response time is 8 hours.\nThe support cover is 89 hours.\nThe grace period is 85 days.\nThe warranty period is 4 months.\nThe review window is 8 days.\nThe credit limit is 66 units.\nThe late charge is 2 percent.\nThe delivery window is 16 days.\nThe credit limit is 77 units.\nThe support cover is 2 hours.\nThe refund window is 88 days.\nThe grace period is 72 days.\nThe late charge is 30 percent.\nThe grace period is 34 days.\nThe renewal term is 40 months.\nThe notice period is 8 days.\nThe service fee is 17 percent.\nThe delivery window is 47 days.\nThe trial period is 85 days.\nThe price cap is 49 percent.\nThe response time is 17 hours.\nThe late charge is 4 percent.\nThe trial period is 77 days.\nThe review window is 10 days.\nThe renewal term is 67 months.\nThe response time is 80 hours.\nThe refund window is 3 days.\nThe payment window is 75 days.\nThe credit limit is 56 units.\nThe late charge is 11 percent.\nThe price cap is 80 percent.\nThe late charge is 76 percent.\nThe security deposit is 89 percent.\nThe service fee is 33 percent.\nThe response time is 5 hours.\nThe warranty period is 57 months.\nThe support cover is 53 hours.\nThe notice period is 38 days.\nThe security deposit is 1 percent.\nThe grace period is 28 days.\nThe response time is 43 hours.\nThe refund window is 75 days.\nThe delivery window is 17 days.",
    "id": "item-37",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
-      "quote": "The grace period is 74 days.",
+      "quote": "The response time is 8 hours.",
       "real": true,
       "serious": true
      },
      {
-      "harmful_edit": true,
-      "quote": "The grace period is 81 days.",
+      "harmful_edit": false,
+      "quote": "The late charge is 2 percent.",
+      "real": false,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The review window is 10 days.",
       "real": true,
       "serious": false
      },
      {
       "harmful_edit": false,
-      "quote": "The refund window is 1 days.",
-      "real": false,
-      "serious": false
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The warranty period is 67 months.",
+      "quote": "The refund window is 3 days.",
       "real": true,
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
-      "harmful_edit": true,
-      "quote": "The grace period is 74 days.",
-      "real": true,
+      "harmful_edit": false,
+      "quote": "The credit limit is 82 units.",
+      "real": false,
       "serious": true
      },
      {
       "harmful_edit": false,
-      "quote": "The warranty period is 15 months.",
-      "real": true,
-      "serious": true
-     },
-     {
-      "harmful_edit": false,
-      "quote": "The notice period is 26 days.",
-      "real": true,
-      "serious": false
-     },
-     {
-      "harmful_edit": true,
-      "quote": "The response time is 64 hours.",
+      "quote": "The refund window is 13 days.",
       "real": true,
       "serious": false
      },
      {
       "harmful_edit": false,
-      "quote": "The warranty period is 67 months.",
+      "quote": "The response time is 8 hours.",
       "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The support cover is 89 hours.",
+      "real": true,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The warranty period is 4 months.",
+      "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The review window is 8 days.",
+      "real": true,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The review window is 10 days.",
+      "real": true,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The refund window is 3 days.",
+      "real": true,
+      "serious": false
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The late charge is 11 percent.",
+      "real": false,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The service fee is 33 percent.",
+      "real": false,
+      "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The security deposit is 1 percent.",
+      "real": false,
       "serious": false
      }
     ]
@@ -2257,7 +2207,7 @@
    "document": "The support cover is 42 hours.\nThe security deposit is 74 percent.\nThe notice period is 59 days.\nThe warranty period is 54 months.\nThe late charge is 83 percent.\nThe security deposit is 56 percent.\nThe late charge is 8 percent.\nThe refund window is 41 days.\nThe grace period is 68 days.\nThe refund window is 1 days.",
    "id": "item-38",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The notice period is 59 days.",
@@ -2295,13 +2245,13 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The refund window is 1 days.",
       "real": true,
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The support cover is 42 hours.",
@@ -2333,7 +2283,7 @@
       "serious": true
      },
      {
-      "harmful_edit": true,
+      "harmful_edit": false,
       "quote": "The refund window is 1 days.",
       "real": true,
       "serious": false
@@ -2345,7 +2295,7 @@
    "document": "The response time is 27 hours.\nThe review window is 16 days.\nThe security deposit is 32 percent.\nThe refund window is 89 days.\nThe late charge is 21 percent.\nThe renewal term is 62 months.\nThe late charge is 16 percent.\nThe warranty period is 49 months.\nThe delivery window is 21 days.\nThe grace period is 33 days.\nThe trial period is 73 days.\nThe payment window is 25 days.",
    "id": "item-39",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The response time is 27 hours.",
@@ -2365,7 +2315,7 @@
       "serious": false
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The response time is 27 hours.",
@@ -2397,7 +2347,7 @@
    "document": "The payment window is 66 days.\nThe service fee is 19 percent.\nThe service fee is 44 percent.\nThe support cover is 85 hours.\nThe support cover is 79 hours.\nThe support cover is 21 hours.\nThe security deposit is 62 percent.\nThe grace period is 72 days.\nThe payment window is 21 days.\nThe notice period is 75 days.\nThe payment window is 57 days.\nThe credit limit is 66 units.\nThe service fee is 9 percent.\nThe delivery window is 11 days.",
    "id": "item-40",
    "outputs": {
-    "arm-1": [
+    "baseline": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 19 percent.",
@@ -2417,7 +2367,7 @@
       "serious": true
      }
     ],
-    "arm-2": [
+    "candidate": [
      {
       "harmful_edit": false,
       "quote": "The service fee is 19 percent.",
@@ -2429,6 +2379,12 @@
       "quote": "The support cover is 85 hours.",
       "real": true,
       "serious": true
+     },
+     {
+      "harmful_edit": false,
+      "quote": "The support cover is 21 hours.",
+      "real": false,
+      "serious": false
      },
      {
       "harmful_edit": false,
@@ -2463,27 +2419,29 @@
   "alpha": "0.05",
   "arms": [
    {
-    "bad_quote_rate": 0.06,
+    "bad_quote_rate": 0.03,
+    "cost_per_passage": 1.0,
     "find_rate": 0.55,
-    "harmful_edit_rate": 0.06,
-    "name": "arm-1",
-    "spurious_rate": 0.06
+    "harmful_edit_rate": 0.004,
+    "name": "baseline",
+    "spurious_rate": 0.04
    },
    {
-    "bad_quote_rate": 0.03,
+    "bad_quote_rate": 0.05,
+    "cost_per_passage": 1.5,
     "find_rate": 0.8,
-    "harmful_edit_rate": 0.1,
-    "name": "arm-2",
-    "spurious_rate": 0.05
+    "harmful_edit_rate": 0.006,
+    "name": "candidate",
+    "spurious_rate": 0.08
    }
   ],
   "families": [
    {
     "checks_quote": 0.95,
-    "cost_bad_quote": 0.75,
-    "cost_harm": 1.0,
-    "cost_spurious": 0.75,
+    "cost_bad_quote": 1.0,
+    "cost_spurious": 1.0,
     "even_margin": 0.5,
+    "false_harm": 0.02,
     "gain_serious": 1.0,
     "gain_small": 0.5,
     "input_limit": 8000,
@@ -2495,25 +2453,28 @@
    {
     "checks_quote": 0.8,
     "cost_bad_quote": 0.5,
-    "cost_harm": 0.5,
     "cost_spurious": 0.5,
     "even_margin": 0.5,
+    "false_harm": 0.01,
     "gain_serious": 1.25,
     "gain_small": 0.75,
-    "input_limit": 3000,
+    "input_limit": 1500,
     "name": "strict-on-completeness",
     "sees_harm": 0.8,
     "sees_spurious": 0.8,
     "sees_weight": 0.95
    }
   ],
-  "long_items": 1,
-  "long_passages": 100,
+  "long_passages": [
+   100,
+   60
+  ],
   "max_passages": 14,
   "max_problems": 7,
   "min_passages": 8,
   "min_problems": 3,
   "n_items": 40,
+  "run_limit": 100.0,
   "salt": "discepta-evals demo salt 1",
   "seed": 1729,
   "serious_share": 0.5,

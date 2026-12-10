@@ -19,7 +19,7 @@ from typing import cast
 from demo.reading import allowance_table
 from demo.settings import ArmProfile, RaterFamily, Settings
 from demo.simulate import FalseAlarms, equal_arms
-from demo.synthetic import Finding, Item, generate
+from demo.synthetic import Finding, Item, Output, generate
 
 MANIFEST = "manifest.json"
 DIGEST = "manifest.sha256"
@@ -54,7 +54,7 @@ def build_manifest(settings: Settings, check: FalseAlarms | None = None) -> dict
         "note": NOTE,
         "settings": asdict(settings),
         "allowance": {
-            "test": "exact two-sided sign test on counted items with a preference",
+            "test": "exact two-sided sign test on each family's decisive items",
             "alpha": settings.alpha,
             "needed": [[n, need] for n, need in allowance_table(settings.n_items, alpha)],
         },
@@ -68,13 +68,18 @@ def build_manifest(settings: Settings, check: FalseAlarms | None = None) -> dict
                 "id": item.item_id,
                 "document": item.document,
                 "outputs": {
-                    first: [asdict(finding) for finding in item.outputs[0]],
-                    second: [asdict(finding) for finding in item.outputs[1]],
+                    first: _output_record(item.outputs[0]),
+                    second: _output_record(item.outputs[1]),
                 },
             }
             for item in generate(settings)
         ],
     }
+
+
+def _output_record(output: Output | None) -> list[dict[str, object]] | None:
+    """An output's findings; null for a run the evaluation's limit cut short."""
+    return None if output is None else [asdict(finding) for finding in output]
 
 
 def manifest_bytes(manifest: dict[str, object]) -> bytes:
@@ -145,8 +150,10 @@ def _settings(raw: dict[str, object]) -> Settings:
         min_problems=_int(raw, "min_problems"),
         max_problems=_int(raw, "max_problems"),
         serious_share=_float(raw, "serious_share"),
-        long_items=_int(raw, "long_items"),
-        long_passages=_int(raw, "long_passages"),
+        long_passages=tuple(
+            _as_int(count, "long_passages") for count in _list(raw.get("long_passages"), "long")
+        ),
+        run_limit=_float(raw, "run_limit"),
         arms=(arms[0], arms[1]),
         families=(families[0], families[1]),
         salt=_str(raw, "salt"),
@@ -163,6 +170,7 @@ def _arm(raw: dict[str, object]) -> ArmProfile:
         spurious_rate=_float(raw, "spurious_rate"),
         harmful_edit_rate=_float(raw, "harmful_edit_rate"),
         bad_quote_rate=_float(raw, "bad_quote_rate"),
+        cost_per_passage=_float(raw, "cost_per_passage"),
     )
 
 
@@ -172,10 +180,10 @@ def _family(raw: dict[str, object]) -> RaterFamily:
         gain_serious=_float(raw, "gain_serious"),
         gain_small=_float(raw, "gain_small"),
         cost_spurious=_float(raw, "cost_spurious"),
-        cost_harm=_float(raw, "cost_harm"),
         cost_bad_quote=_float(raw, "cost_bad_quote"),
         sees_spurious=_float(raw, "sees_spurious"),
         sees_harm=_float(raw, "sees_harm"),
+        false_harm=_float(raw, "false_harm"),
         checks_quote=_float(raw, "checks_quote"),
         sees_weight=_float(raw, "sees_weight"),
         even_margin=_float(raw, "even_margin"),
@@ -185,11 +193,17 @@ def _family(raw: dict[str, object]) -> RaterFamily:
 
 def _item(raw: dict[str, object], arms: tuple[str, str]) -> Item:
     outputs = _obj(raw.get("outputs"), "item outputs")
-    first, second = (
-        tuple(_finding(_obj(entry, "finding")) for entry in _list(outputs.get(arm), arm))
-        for arm in arms
-    )
+    first, second = (_output(outputs, arm) for arm in arms)
     return Item(item_id=_str(raw, "id"), document=_str(raw, "document"), outputs=(first, second))
+
+
+def _output(outputs: dict[str, object], arm: str) -> Output | None:
+    if arm not in outputs:
+        raise ManifestError(f"item outputs: no entry for {arm}")
+    value = outputs[arm]
+    if value is None:
+        return None
+    return tuple(_finding(_obj(entry, "finding")) for entry in _list(value, arm))
 
 
 def _pair(row: object) -> tuple[int, int | None]:

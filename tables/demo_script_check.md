@@ -6,5 +6,5 @@ _Synthetic data, simulated by the demo. Not a historical result._
 
 | family | outputs_compared | agree | missed_bad_quote | flagged_good_quote | outputs_not_rated |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| strict-on-harm | 80 | 79 | 1 | 0 | 0 |
-| strict-on-completeness | 78 | 75 | 3 | 0 | 2 |
+| strict-on-harm | 78 | 78 | 0 | 0 | 0 |
+| strict-on-completeness | 76 | 73 | 3 | 0 | 2 |

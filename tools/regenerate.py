@@ -124,7 +124,10 @@ Entry = Table | Bars
 REGISTRY: tuple[Entry, ...] = (
     Table("data/synthetic_example.csv", "Synthetic example", "Placeholder rows, not a result."),
     Table("demo/output/reading.csv", "Demo: the reading"),
-    Table("demo/output/disputes.csv", "Demo: items where the rater families disagree"),
+    Table("demo/output/family_readings.csv", "Demo: each rater family's reading"),
+    Table("demo/output/harm.csv", "Demo: edits a rater family calls harmful"),
+    Table("demo/output/cut_short.csv", "Demo: runs cut short by the evaluation's limit"),
+    Table("demo/output/disputes.csv", "Demo: where the rater families disagree, a diagnostic"),
     Table("demo/output/missing.csv", "Demo: missing ratings and their reasons"),
     Table("demo/output/false_alarms.csv", "Demo: false alarms on equal arms"),
     Table("demo/output/script_check.csv", "Demo: rater families against the quote script"),

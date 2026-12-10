@@ -17,7 +17,7 @@ CHECKER, SKIPPER = DEFAULT.families
 # Arms that misquote often, and two families: one checks every quote, one checks none.
 SETTINGS = replace(
     DEFAULT,
-    long_items=0,
+    long_passages=(),
     arms=(replace(FIRST, bad_quote_rate=0.3), replace(SECOND, bad_quote_rate=0.3)),
     families=(replace(CHECKER, checks_quote=1.0), replace(SKIPPER, checks_quote=0.0)),
 )

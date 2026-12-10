@@ -34,6 +34,24 @@ def test_the_manifest_holds_everything_the_rule_needs_and_no_rating(frozen_dir: 
     assert {path.name for path in frozen_dir.iterdir()} == {DIGEST, MANIFEST}
 
 
+def test_a_run_cut_short_is_frozen_with_no_output(frozen_dir: Path) -> None:
+    manifest = json.loads((frozen_dir / MANIFEST).read_text(encoding="utf-8"))
+    frozen_gaps = [
+        (item["id"], arm)
+        for item in manifest["items"]
+        for arm, output in item["outputs"].items()
+        if output is None
+    ]
+    expected = [
+        (item.item_id, arm)
+        for item in generate(DEFAULT)
+        for arm, output in zip(DEFAULT.arm_names, item.outputs, strict=True)
+        if output is None
+    ]
+    assert frozen_gaps == expected
+    assert len(expected) == 1
+
+
 def test_the_same_settings_freeze_to_the_same_bytes(equal_arms_check: FalseAlarms) -> None:
     first = manifest_bytes(build_manifest(DEFAULT, equal_arms_check))
     assert first == manifest_bytes(build_manifest(DEFAULT, equal_arms_check))

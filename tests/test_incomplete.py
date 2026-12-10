@@ -1,5 +1,6 @@
-"""6. Incomplete runs: a failed rating is listed with its reason, counted as missing, and
-marks the run incomplete."""
+"""6. Incomplete runs. A run the evaluation's limit cuts short is listed, has no reading and is
+never a loss. A failed rating is listed with its reason, counts for neither arm, and marks the
+run incomplete."""
 
 from __future__ import annotations
 
@@ -10,16 +11,17 @@ from pathlib import Path
 
 from demo import study
 from demo.blinding import Packet
+from demo.disputes import CUT_SHORT
 from demo.freeze import Frozen
 from demo.judging import Judged, Rater, judge
 from demo.ledger import Rating
 from demo.raters import RatingError, rate
-from demo.reading import MISSING, allowance_table
+from demo.reading import allowance_table
 from demo.settings import DEFAULT, RaterFamily, Settings
 from demo.simulate import FalseAlarms
 from demo.synthetic import generate
 
-COMPLETE = replace(DEFAULT, long_items=0)
+COMPLETE = replace(DEFAULT, long_passages=())
 
 
 def failing_on(item_id: str, family_name: str, reason: str) -> Rater:
@@ -44,43 +46,76 @@ def report_for(settings: Settings, judged: Judged) -> str:
     return study.render_report(frozen, judged)
 
 
-def test_a_run_with_every_rating_in_is_complete() -> None:
+def rows_of(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def test_a_run_with_every_item_rated_is_complete() -> None:
     judged = judge(generate(COMPLETE), COMPLETE)
-    assert judged.ledger.complete
-    assert "Run          COMPLETE: all 80 ratings in" in report_for(COMPLETE, judged)
+    assert judged.complete
+    report = report_for(COMPLETE, judged)
+    assert "Run          COMPLETE: every item rated, all 80 ratings in" in report
+    assert "Cut short    none" in report
+
+
+def test_a_cut_short_run_is_listed_and_has_no_reading() -> None:
+    judged = judge(generate(DEFAULT), DEFAULT)
+    (stopped,) = judged.cut_short
+    assert stopped.arm == "candidate"
+    assert stopped.reason == "needs 150 budget units; the limit is 100 a run"
+    assert stopped.item_id not in judged.ledger.item_ids
+    by_item = {outcome.item_id: outcome for outcome in judged.outcomes}
+    assert len(by_item) == DEFAULT.n_items
+    assert by_item[stopped.item_id].status == CUT_SHORT
+    assert not judged.complete
+
+
+def test_a_cut_short_run_is_never_a_loss() -> None:
+    items = generate(DEFAULT)
+    judged = judge(items, DEFAULT)
+    (stopped,) = judged.cut_short
+    others = [item for item in items if item.item_id != stopped.item_id]
+    # The reading is exactly the one the other items give: the item counts for neither arm.
+    assert judge(others, DEFAULT).reading == judged.reading
+    for family in judged.reading.families:
+        assert family.decisive + family.even + family.missing == len(others)
+
+
+def test_only_runs_that_need_more_than_the_limit_are_cut_short() -> None:
+    roomy = replace(DEFAULT, run_limit=150.0)
+    assert not judge(generate(roomy), roomy).cut_short
 
 
 def test_a_failed_rating_is_listed_with_its_reason_and_marks_the_run_incomplete() -> None:
     rater = failing_on("item-05", "strict-on-harm", "the rater returned no verdict")
     judged = judge(generate(COMPLETE), COMPLETE, rater)
     report = report_for(COMPLETE, judged)
-    assert not judged.ledger.complete
-    assert "INCOMPLETE: 1 of 80 ratings missing" in report
+    assert not judged.complete
+    assert "Run          INCOMPLETE: 1 of 80 ratings missing" in report
     assert "item-05, strict-on-harm: the rater returned no verdict" in report
 
 
-def test_a_missing_rating_is_counted_as_missing_not_dropped() -> None:
+def test_a_failed_rating_counts_for_neither_arm() -> None:
+    full = judge(generate(COMPLETE), COMPLETE)
     rater = failing_on("item-05", "strict-on-harm", "the rater returned no verdict")
-    judged = judge(generate(COMPLETE), COMPLETE, rater)
-    by_item = {outcome.item_id: outcome for outcome in judged.outcomes}
-    assert len(by_item) == COMPLETE.n_items
-    assert by_item["item-05"].status == MISSING
-    reading = judged.reading
-    counted = reading.decided + reading.evens
-    assert counted + reading.disputes + reading.missing == COMPLETE.n_items
-    assert reading.missing == 1
+    failed = judge(generate(COMPLETE), COMPLETE, rater)
+    verdict = next(o.verdicts[0] for o in full.outcomes if o.item_id == "item-05")
+    before, after = full.reading.families[0], failed.reading.families[0]
+    assert after.wins == (
+        before.wins[0] - (verdict == "baseline"),
+        before.wins[1] - (verdict == "candidate"),
+    )
+    assert (after.missing, after.even) == (1, before.even - (verdict == "even"))
 
 
-def test_the_demo_lists_its_failed_rating_in_the_tables_and_the_report(frozen_dir: Path) -> None:
+def test_the_demo_lists_its_cut_short_run_and_its_failed_rating(frozen_dir: Path) -> None:
     report = study.run(frozen_dir)
-    with (frozen_dir / "missing.csv").open(encoding="utf-8", newline="") as handle:
-        missing = list(csv.DictReader(handle))
-    assert len(missing) == DEFAULT.long_items == 1
-    row = missing[0]
-    assert "over the rater's limit" in row["reason"]
-    assert f"{row['item']}, {row['family']}: {row['reason']}" in report
-    assert "INCOMPLETE" in report
-    with (frozen_dir / "reading.csv").open(encoding="utf-8", newline="") as handle:
-        reading = {line["measure"]: line["value"] for line in csv.DictReader(handle)}
-    assert reading["missing"] == "1"
-    assert reading["run"].startswith("INCOMPLETE")
+    (stopped,) = rows_of(frozen_dir / "cut_short.csv")
+    assert f"{stopped['item']}, {stopped['arm']}: {stopped['reason']}" in report
+    (missing,) = rows_of(frozen_dir / "missing.csv")
+    assert "over the rater's limit" in missing["reason"]
+    assert f"{missing['item']}, {missing['family']}: {missing['reason']}" in report
+    reading = {row["measure"]: row["value"] for row in rows_of(frozen_dir / "reading.csv")}
+    assert (reading["runs cut short"], reading["missing ratings"]) == ("1", "1")
+    assert reading["run"] == "INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"

@@ -6,4 +6,4 @@ _Synthetic data, simulated by the demo. Not a historical result._
 
 | item | family | reason |
 | --- | --- | --- |
-| item-12 | strict-on-completeness | packet of 3574 characters is over the rater's limit of 3000 |
+| item-37 | strict-on-completeness | packet of 2277 characters is over the rater's limit of 1500 |

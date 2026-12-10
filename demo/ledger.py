@@ -19,12 +19,15 @@ PREFERENCES = (A, B, EVEN)
 
 @dataclass(frozen=True)
 class Rating:
-    """A blind rating: which label the family prefers, and its answer on the quotes."""
+    """A blind rating: which label the family prefers, its answer on the quotes, and
+    the edits it calls harmful, which go to the harm gate and not into the preference."""
 
     item_id: str
     family: str
     prefers: str  # "A", "B" or "even"
     quotes_found: tuple[bool, bool]  # for A and for B: every quote is in the document
+    # For A and for B: the places of the edits it calls harmful, counted from 1.
+    harmful: tuple[tuple[int, ...], tuple[int, ...]] = ((), ())
 
 
 @dataclass(frozen=True)

@@ -1,16 +1,17 @@
 measure,value
-arms,"arm-1, arm-2"
+baseline,baseline
+candidate,candidate
 items,40
-counted for arm-1,5
-counted for arm-2,18
-counted even,1
-disputes,15
-missing,1
-needed on counted items,17 of 23
-two-sided p on counted items,0.0106
-leader on counted items,arm-2
-uncounted items that could go against it,10
-needed if they all do,23 of 33
-reading,inconclusive
-reason,arm-2 leads on counted items only; the 16 disputed or missing items could reverse it
-run,INCOMPLETE: 1 of 80 ratings missing
+runs cut short,1
+items rated,39
+strict-on-harm reading,inconclusive
+strict-on-completeness reading,better
+combined reading,inconclusive
+combined reason,not every family's reading clears the allowance
+harm gate,holds
+candidate edits called harmful by both families,1
+verdict,inconclusive
+reason,not every family's reading clears the allowance
+disputes (diagnostic),14
+missing ratings,1
+run,"INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"

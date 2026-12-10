@@ -1,21 +1,27 @@
 Judging-protocol demo on synthetic data.
 It shows the method only and reproduces no historical result.
 
-Freeze       manifest sha256 19d945f691d677317222fde499d4445f1799e5fb637e8264f395490396fe613a
+Freeze       manifest sha256 0d16d57379e797b71c79ed925eca0b882532ee91f7644bf8cc38bce37b020244
              settings, 40 synthetic items, allowance and equal-arms check,
              all fixed before any rating; a changed manifest is refused
-Blinding     hash coin on the published salt: arm-1 shown as A on 25 of 40 items
-             the key was applied after all 80 rating slots were closed
-Ratings      strict-on-harm: 40 rated, 0 missing
-             strict-on-completeness: 39 rated, 1 missing
-Disputes     15 items where the families disagree: listed, counted for neither arm
-Allowance    exact two-sided sign test at alpha 0.05, fixed before data
-             equal arms: 1 false alarm in 1000 runs (0.1%), nominal 5.0%
-Reading      counted: arm-1 5, arm-2 18, even 1; the leader needs 17 of 23 (p = 0.0106)
-             worst case for arm-2: 10 uncounted items go against it; it needs 23 of 33
-             reading: INCONCLUSIVE
-             arm-2 leads on counted items only; the 16 disputed or missing items could reverse it
-Quote check  strict-on-harm agrees with the script on 79 of 80 outputs
-             strict-on-completeness agrees with the script on 75 of 78 outputs
-Run          INCOMPLETE: 1 of 80 ratings missing
-             item-12, strict-on-completeness: packet of 3574 characters is over the rater's limit of 3000
+Cut short    1 run stopped by the evaluation's limit: listed, no reading, never a loss
+             item-12, candidate: needs 150 budget units; the limit is 100 a run
+Blinding     hash coin on the published salt: baseline shown as A on 25 of 39 items
+             the key was applied after all 78 rating slots were closed
+Ratings      strict-on-harm: 39 rated, 0 missing
+             strict-on-completeness: 38 rated, 1 missing
+Allowance    exact two-sided sign test on each family's decisive items, alpha 0.05
+             equal arms: 13 false alarms in 1000 runs (1.3%), nominal 5.0%;
+             each family alone: strict-on-harm 2.8%, strict-on-completeness 2.3%
+Readings     strict-on-harm: inconclusive (candidate 21, baseline 12; 23 of 33 needed; p = 0.1628)
+             strict-on-completeness: better (candidate 24, baseline 8; 23 of 32 needed; p = 0.0070)
+             combined: inconclusive: not every family's reading clears the allowance
+Harm gate    holds: 1 candidate edit called harmful by both families; 7 by one only
+             item-24 edit 1
+             there is no better reading for it to hold
+Verdict      INCONCLUSIVE: not every family's reading clears the allowance
+Disputes     14 items where the families disagree: a diagnostic list, not part of the reading
+Quote check  strict-on-harm agrees with the script on 78 of 78 outputs
+             strict-on-completeness agrees with the script on 73 of 76 outputs
+Run          INCOMPLETE: 1 run cut short, 1 of 78 ratings missing
+             item-37, strict-on-completeness: packet of 2277 characters is over the rater's limit of 1500

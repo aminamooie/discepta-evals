@@ -59,7 +59,7 @@ def test_false_alarms_on_equal_arms_stay_at_or_below_nominal(
         assert Fraction(alone, equal_arms_check.runs) <= ALPHA
 
 
-def test_the_two_family_rule_is_no_looser_than_either_family_alone(
+def test_the_combined_reading_is_no_looser_than_either_family_alone(
     equal_arms_check: FalseAlarms,
 ) -> None:
     assert equal_arms_check.rule <= min(equal_arms_check.alone)

@@ -7,9 +7,15 @@ whether the problem is real, whether it is serious, and whether its suggested
 edit would do harm. Some quotes are altered so that they no longer appear in
 the document, which a script can detect from the text alone.
 
+Each arm's run spends budget on every passage it reads. A run that needs more
+than the evaluation's limit is cut short and leaves no output. That limit is
+the evaluation's, not the arm's: the run has no reading and is never counted
+as a loss.
+
 Each item draws from its own seeded stream: first the document, then the
-first arm's output, then the second arm's. One seed gives one set on every
-platform and Python version.
+first arm's output, then the second arm's. An output is drawn even when its
+run is cut short, so that the limit never moves the other draws. One seed
+gives one set on every platform and Python version.
 """
 
 from __future__ import annotations
@@ -50,17 +56,37 @@ class Finding:
     harmful_edit: bool  # the suggested fix would do harm
 
 
+Output = tuple[Finding, ...]
+
+
 @dataclass(frozen=True)
 class Item:
-    """A synthetic document and one output per arm, in the order of the settings' arms."""
+    """A synthetic document and one output per arm, in the order of the settings' arms.
+
+    An output is None when the evaluation's limit cut that arm's run short.
+    """
 
     item_id: str
     document: str
-    outputs: tuple[tuple[Finding, ...], tuple[Finding, ...]]
+    outputs: tuple[Output | None, Output | None]
+
+    @property
+    def passages(self) -> int:
+        return self.document.count("\n") + 1
+
+    @property
+    def rateable(self) -> bool:
+        """Both runs finished, so there is a pair of outputs to compare."""
+        return self.outputs[0] is not None and self.outputs[1] is not None
 
 
 def item_ids(count: int) -> tuple[str, ...]:
     return tuple(f"item-{number:02d}" for number in range(1, count + 1))
+
+
+def run_cost(arm: ArmProfile, passages: int) -> float:
+    """Budget units an arm's run needs to read a document of this many passages."""
+    return arm.cost_per_passage * passages
 
 
 def generate(settings: Settings, key: Sequence[object] | None = None) -> tuple[Item, ...]:
@@ -71,16 +97,17 @@ def generate(settings: Settings, key: Sequence[object] | None = None) -> tuple[I
     """
     parts = tuple(key) if key is not None else (settings.seed,)
     ids = item_ids(settings.n_items)
-    long_ones = set(Stream(*parts, "long items").choose(settings.long_items, len(ids)))
+    places = Stream(*parts, "long items").choose(len(settings.long_passages), len(ids))
+    long_ones = dict(zip(places, settings.long_passages, strict=True))
     return tuple(
-        _item(settings, Stream(*parts, item_id), item_id, index in long_ones)
+        _item(settings, Stream(*parts, item_id), item_id, long_ones.get(index))
         for index, item_id in enumerate(ids)
     )
 
 
-def _item(settings: Settings, draws: Stream, item_id: str, long: bool) -> Item:
-    if long:
-        count = settings.long_passages
+def _item(settings: Settings, draws: Stream, item_id: str, long: int | None) -> Item:
+    if long is not None:
+        count = long
     else:
         count = draws.between(settings.min_passages, settings.max_passages)
     passages: list[str] = []
@@ -94,14 +121,23 @@ def _item(settings: Settings, draws: Stream, item_id: str, long: bool) -> Item:
     }
     first, second = settings.arms
     share = settings.serious_share
+    drawn = (
+        _output(first, draws, passages, document, problems, share),
+        _output(second, draws, passages, document, problems, share),
+    )
     return Item(
         item_id=item_id,
         document=document,
         outputs=(
-            _output(first, draws, passages, document, problems, share),
-            _output(second, draws, passages, document, problems, share),
+            _within_limit(first, count, settings.run_limit, drawn[0]),
+            _within_limit(second, count, settings.run_limit, drawn[1]),
         ),
     )
+
+
+def _within_limit(arm: ArmProfile, passages: int, limit: float, output: Output) -> Output | None:
+    """The output, or None when the run needs more than the evaluation's limit."""
+    return output if run_cost(arm, passages) <= limit else None
 
 
 def _output(
@@ -111,7 +147,7 @@ def _output(
     document: str,
     problems: dict[int, bool],
     serious_share: float,
-) -> tuple[Finding, ...]:
+) -> Output:
     """One arm's findings."""
     findings: list[Finding] = []
     for index, passage in enumerate(passages):
