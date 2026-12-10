@@ -1,0 +1,16 @@
+measure,value
+arms,"arm-1, arm-2"
+items,40
+counted for arm-1,5
+counted for arm-2,18
+counted even,1
+disputes,15
+missing,1
+needed on counted items,17 of 23
+two-sided p on counted items,0.0106
+leader on counted items,arm-2
+uncounted items that could go against it,10
+needed if they all do,23 of 33
+reading,inconclusive
+reason,arm-2 leads on counted items only; the 16 disputed or missing items could reverse it
+run,INCOMPLETE: 1 of 80 ratings missing

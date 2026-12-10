@@ -1,0 +1,4 @@
+rule,runs,false_alarms,rate,nominal
+"two-family rule, as frozen",1000,1,0.0010,0.05
+strict-on-harm alone,1000,29,0.0290,0.05
+strict-on-completeness alone,1000,29,0.0290,0.05

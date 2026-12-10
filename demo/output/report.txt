@@ -1,0 +1,21 @@
+Judging-protocol demo on synthetic data.
+It shows the method only and reproduces no historical result.
+
+Freeze       manifest sha256 19d945f691d677317222fde499d4445f1799e5fb637e8264f395490396fe613a
+             settings, 40 synthetic items, allowance and equal-arms check,
+             all fixed before any rating; a changed manifest is refused
+Blinding     hash coin on the published salt: arm-1 shown as A on 25 of 40 items
+             the key was applied after all 80 rating slots were closed
+Ratings      strict-on-harm: 40 rated, 0 missing
+             strict-on-completeness: 39 rated, 1 missing
+Disputes     15 items where the families disagree: listed, counted for neither arm
+Allowance    exact two-sided sign test at alpha 0.05, fixed before data
+             equal arms: 1 false alarm in 1000 runs (0.1%), nominal 5.0%
+Reading      counted: arm-1 5, arm-2 18, even 1; the leader needs 17 of 23 (p = 0.0106)
+             worst case for arm-2: 10 uncounted items go against it; it needs 23 of 33
+             reading: INCONCLUSIVE
+             arm-2 leads on counted items only; the 16 disputed or missing items could reverse it
+Quote check  strict-on-harm agrees with the script on 79 of 80 outputs
+             strict-on-completeness agrees with the script on 75 of 78 outputs
+Run          INCOMPLETE: 1 of 80 ratings missing
+             item-12, strict-on-completeness: packet of 3574 characters is over the rater's limit of 3000
