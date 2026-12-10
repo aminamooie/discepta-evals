@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# The README's walk-through of a refused manifest
+scratch/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
