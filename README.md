@@ -154,4 +154,4 @@ The demo's documents, outputs, raters and arms are synthetic and scripted.
 
 ## How it was built
 
-Written with AI coding agents under the author's rules, and reviewed by a second model.
+Written with AI coding agents under my rules, and reviewed by a second model.

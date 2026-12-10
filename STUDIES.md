@@ -902,8 +902,7 @@ Where a record names no basis, the entry says so.
   - modelled: "with 16 wrong objections, a skill that holds 0.30 less often fails only about half
     the time (51.7–55.5%)";
   - "it doesn't show that Push back is better".
-- **Source record:** withheld (the file name carries an internal label);
-  MATTER_PROGRESS_LEDGER_V1.md.
+- **Source record:** RESULTS-3g-PUSHBACK.md; MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 32. Unit 7: Push back's "better finished result"
 
