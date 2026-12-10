@@ -143,9 +143,9 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
   page was re-checked.
 - **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the rejected-recovery sections).
 
-### 4. V4 completion action: the authorized finish, outcome unrecorded
+### 4. V4 completion action: the authorized finish, left unfinished
 
-- **Evidence type:** an original paid action. Its outcome is not in the records used.
+- **Evidence type:** an original paid action, left unfinished.
 - **Changes after results:** none after data. Before the authorization was used, I superseded its
   whole-workflow one-shot terms; by design, after one identical rejected repair the action changes
   strategy.
@@ -167,7 +167,7 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
   evidence."
 - **Cost:** not in the records used. The authorization allowed at most $50.000000 above C's
   $49.371620, for a cumulative ceiling of $99.371620.
-- **Limits:** its outcome, spend and dates are unknown.
+- **Limits:** the records used show it only as unfinished; its spend and dates are unknown.
 - **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the sections after the authorization);
   V4_AFFORDABLE_RESCUE_APPROVED_PLAN.md; V4_RESCUE_P4_OUTPUT_RECONCILIATION_20260908.md.
 
@@ -455,7 +455,8 @@ Where a record names no basis, the entry says so.
   in this phase.
 - **Set:** 52 change sets, on development documents.
 - **Scoring:** "model-rated by the screen itself, development only; one model family".
-- **Registered result:** no registration appears in the records used. As recorded:
+- **Registered result:** Phase B was "declared 2026-10-29, before any spend", with its "Decision
+  rules, declared now". As recorded:
   - 4 of 52 sets differed on repeat (0.077), read "unstable";
   - the split "fails on contract": "On the contract, the screen does not support the split, so
     splitting would not have saved the repair.";
@@ -484,12 +485,13 @@ Where a record names no basis, the entry says so.
 
 ### 17. Line B: Discepta with Opus inside against plain agents
 
-- **Evidence type:** an original result on development documents, with two later checks: a key
-  audit, made after the scores, and a site check of the raters against a script.
-- **Changes after results:** the key audit came after the scores, and "the original scores stand as
-  recorded". Of the two narrower scoring bases: "Neither was chosen after the results."
-- **Dates:** the summary is dated 2026-11-03, and the site check ran that day. The spend lines for
-  the two rated sets are dated 2026-11-02 to 2026-11-03.
+- **Evidence type:** an original registered result on development documents, scored on a key that
+  an earlier audit had checked, with a later site check of the raters against a script.
+- **Changes after results:** none in the records used. The key audit, on 2026-10-30, came before
+  Line B; it was post hoc for the earlier measurements, whose "original scores stand as recorded".
+  Of the two narrower scoring bases: "Neither was chosen after the results."
+- **Dates:** declared 2026-11-02, "before any spend". The summary is dated 2026-11-03, and the site
+  check ran that day. The spend lines for the two rated sets are dated 2026-11-02 to 2026-11-03.
 - **Question:** does Discepta with Opus inside fix more planted problems than plain agents, within
   the development bar of "at least 18 of 22 fixed and no more than 3% harmful changes"?
 - **Arms and models:** plain Opus at max; Discepta's draft (Opus inside, before its screen); plain
@@ -497,28 +499,37 @@ Where a record names no basis, the entry says so.
   plain Opus arms had only Read". The summary names the models only as "Opus" and "GPT".
 - **Set:** "Three development documents of 3.6–5.1k words, with 22 planted problems", seeded into
   the texts. Whether the base texts are public is not in the records used.
-- **Scoring:** two Claude raters on fixes and harm, and a GPT rater that "rated different documents
-  per arm and is undetermined"; one run per arm.
-  - The key audit: two blind Claude reviewers and two blind Claude re-raters. "Both reviewers call
-    all 30 sites genuine defects. Neither calls any key repair incorrect." No key errors; two
-    contested sites; three sites widened. It cost $0. It counted 30 sites against the study's 22
-    planted problems, and the records used don't reconcile the two. It put 24 sites in its class U
-    from both reviewers; its classes are not defined in the records used.
+- **Scoring:** two Claude raters on fixes and harm, and a GPT rater whose "one-attempt format
+  failure on one packet of each primary arm" left it having "rated different documents per arm";
+  one run per arm. The rule, "fixed before any spend": "the two-family rule: any claim needs both
+  rater families; a split is reported as a split".
+  - The key audit, on 2026-10-30: two blind Claude reviewers and two blind Claude re-raters. "Both
+    reviewers call all 30 sites genuine defects. Neither calls any key repair incorrect." No key
+    errors; two contested sites; three sites widened. It cost $0. It reviewed "all 30 R sites of
+    the four documents": Line B's three hold 23 of them on the original key and 22 on the corrected
+    key, and a fourth development document holds 7 (23 + 7 = 30, my arithmetic). It put 24 sites in
+    its class U from both reviewers. Its classes, in the record's words: U, "uniquely supported: the
+    document establishes the correction, and the key's repair makes it"; I, "interpretive: a
+    reasonable reading supports the key's repair"; A, "author decision: the document shows the
+    problem but not the correction"; N, "not a defect: the seeded document is not wrong there".
   - Three scoring bases: all 22; 20, without the two contested sites; and 18, without two more that
     both reviewers put in the audit's class I.
   - The site check: a script decided each site where the text alone settles it. On line B's rating
     set it decided 52 of 110 sites, and both Claude raters agreed with it on 52, the GPT rater on 31
-    of 31. On a second rating set it decided 55 of 110: Claude 55, GPT 42 of 42. "This checks the
-    raters only on the plainly worded half of the sites".
-- **Registered result:** no registration appears in the records used. As recorded, in the arm order
-  above:
+    of 31. On the earlier Opus check's rating set it decided 55 of 110: Claude 55, GPT 42 of 42.
+    "This checks the raters only on the plainly worded half of the sites". The two sets share one
+    arm: Line B took plain Opus at max from the earlier check, "its packets copied with their two
+    Claude ratings and the GPT rating, not re-rated", so their agreements aren't all independent.
+- **Registered result:** Line B landed "undetermined under the two-family rule", with "a trade under
+  the Claude pair"; what "blocked the two-family verdict" was the GPT rater's format failure. As
+  recorded, in the arm order above:
   - fixed, of 22: 19, 18, 18, 17 and 16;
   - harmful changes: 4 of 66, 2 of 58, 10 of 77, 1 of 50 and 0 of 47;
   - introduced material problems, under both Claude raters: 0 for Discepta delivered, against 5/4
     for plain Opus at high and 14/13 at max;
   - the matched pair, Discepta delivered against plain Opus at high, reads "a trade" under the
-    Claude pair (fixed 16 against 17; harmful changes 0 of 47 against 1 of 50), and "under the GPT
-    rater undetermined". Plain Opus at max is outside the matched pair.
+    Claude pair (fixed 16 against 17; harmful changes 0 of 47 against 1 of 50); the GPT rater rated
+    "two of three documents each". Plain Opus at max is outside the matched pair.
 - **Cost:** "\$229.38 of $305 spent on the conservative ledger (\$118.07 at list)". That is the
   whole ledger to 2026-11-03, not line B alone; my arithmetic over the ledger's entries through
   that date gives the same two figures.
@@ -563,14 +574,14 @@ Where a record names no basis, the entry says so.
 ### 19. Real-corrections validation: could real corrections form a held-out set?
 
 - **Evidence type:** an original validation result.
-- **Changes after results:** Stage D's only amendment registered the empty held-out set "before any
-  Discepta sealed run and before any sealed output is scored".
+- **Changes after results:** Amendment 8 of Stage D's rules registered the empty held-out set
+  "before any Discepta sealed run and before any sealed output is scored".
 - **Dates:** 2026-11-04.
 - **Question:** can real corrective amendments (the record's "post-cutoff corrections") form a
   held-out test set?
 - **Set:** "The 10 distinct post-cutoff corrections were validated by both model families inside
-  the hardened barrier." "1 is kept". The held-out set ended empty; the records used don't say why
-  the kept one isn't in it.
+  the hardened barrier." "1 is kept". Amendment 1's split put the one kept correction in the
+  development split, which left the held-out set empty.
 - **Registered result:** no registration appears in the records used. As recorded: "Real corrective
   amendments mostly fix what the documents alone do not establish".
 - **Cost:** $36.3303 conservative, $25.8562 list.
@@ -591,10 +602,14 @@ Where a record names no basis, the entry says so.
 ### 21. Stage D: Discepta against generic agents on sealed deal families
 
 - **Evidence type:** an original registered result: "The rules, frozen before any sealed data". The
-  engine was frozen, and the only amendment came before any sealed run. The sealed line's spend
-  includes a failed first attempt, $0.61; the records used don't say why it failed.
-- **Changes after results:** a wording correction, not a rule change: "(Correction, 2026-11-10: this
-  record first said the fix scores "do not depend on any model rater", which was too broad.)"
+  engine was frozen. The results cite three amendments of the rules: Amendment 3, under which the
+  gate "decides on the corrected key"; Amendment 7, under which removing invalid sites "applies to
+  every arm alike"; and Amendment 8, which registered the empty held-out set "before any Discepta
+  sealed run and before any sealed output is scored". The ensemble ledger cites Amendment 1, whose
+  split left the held-out set empty. The records used here don't date Amendments 1, 3 and 7.
+- **Changes after results:** a wording correction, itself not a rule change: "(Correction,
+  2026-11-10: this record first said the fix scores "do not depend on any model rater", which was
+  too broad.)" Amendments 1, 3 and 7 are undated in the records used (above).
 - **Dates:** Discepta's sealed runs were complete on 2026-11-09, with spend entries that day; the
   verdict note is dated 2026-11-10.
 - **Question:** Discepta "with Bundle Intelligence against generic agents on the sealed deal
@@ -628,7 +643,11 @@ Where a record names no basis, the entry says so.
 - **Cost:** Discepta's five runs, "\$84.77 conservative and $47.09 list", and "\$9.42 list per
   sealed run". The comparators ran on subscriptions and recorded no cost; "the merge's cost was
   never measured" in Stage D, though Stage B listed it at $11.31 a run on the development families.
-  GPT high's "\$0.37 list per run in Stage B" is $0.38 in Stage B's own table.
+  GPT high's "\$0.37 list per run in Stage B" is $0.38 in Stage B's own table. The sealed spend line
+  also holds "\$0.61 conservative, $0.20 list" from one deal set's second start, which "ran on the
+  wrong Claude deployment" because of a bug of ours, "the second in the launcher". That deal set's
+  first start had failed "before any model call or spend". The second start's folder was "set
+  aside unread", and the deal set was run again.
 - **Limits:** "17 of 50 keyed sites (34%) proved invalid"; "Discepta ran once per family"; "no
   practitioner took part". The record doesn't say whether its harm counts are harmful changes or
   introduced problems. Discepta cost about 25 times GPT high's list price a run (my arithmetic).
@@ -650,8 +669,10 @@ Where a record names no basis, the entry says so.
 - **Evidence type:** an original registered result: "Registered before any M0 data". Part B's flag
   was later closed by my ruling, recorded in an amendment written after the data.
 - **Changes after results:**
-  - Amendment 3 completed the evidence after the flag; four development ratings "had been read in
-    an earlier partial look".
+  - Amendment 3, after the flag, pooled the 13 rated runs of a registered plain-agent arm on Codex
+    with the recorded baseline, as the plain agent's second sample, before that arm's ratings on
+    the five Stage D deal sets were read. Its four ratings on the development families "had been
+    read in an earlier partial look".
   - Amendment 4, 2026-11-10, was "Written after the data it reports". It put two options to me,
     close or measure again, and our agents recommended closing.
   - Amendment 5, 2026-11-11, records my ruling. Asked to choose "close" or "measure again", I
@@ -660,46 +681,59 @@ Where a record names no basis, the entry says so.
 - **Dates:** Part A ran on 2026-11-10; my ruling came on 2026-11-11.
 - **Question:** does the generic loop regress against the plain agent? "Part B can say "no
   regression detected at this resolution"."
-- **Arms and models:** the generic loop against the plain agent's runs. A second loop arm, named in
-  the ledger, "has no reading": 13 of its 14 runs passed the five checks, and one failed. The
-  records used don't name the models.
+- **Arms and models:** the generic loop, on GPT-6.1 Sol at high, against the plain agent: a recorded
+  baseline sample of 14 runs, whose model the lines used don't name, and a registered plain-agent
+  arm on Codex, also on GPT-6.1 Sol at high. The Codex arm "has no reading" as an arm: 13 of its 14
+  runs passed the five checks and are rated, and one failed. Amendment 4's table pools its 13 with
+  the recorded baseline as "Plain agent, both samples". The protocol also lists a plain-agent arm on
+  Claude, with the launcher and settings of Stage B's Opus max with tools arm; the lines used don't
+  report its runs.
 - **Set:** Part A replayed 10 declared runs and 4 development runs. Part B's loop arm has 14 runs,
-  at "2 runs per family per arm, fixed here"; they include a Stage D family, by then scored, and
-  development families.
+  at "2 runs per family per arm, fixed here"; they cover the five Stage D deal sets, by then
+  scored, and two development families (my arithmetic from 14 runs at 2 a family).
 - **Scoring:** Part A, replay checks with no model call. Part B, sites fixed, with an allowance for
   the baseline's spread (4), and harm under each rater family. Harm had no allowance for the
   baseline's own variation, though sites fixed had one; a later amendment calls that our error.
 - **Registered result:**
   - Part A passes: 10 of 10 runs, 462 quotes, 142 findings.
   - Part B: sites fixed "44.5 against the baseline's 44", read "regression flagged" on condition 3.
-    The harm that flagged it: Claude raters 1 against 1/2; GPT rater 1/2 against 0. The records
-    used don't define these fractions' units.
+    The harm that flagged it: Claude raters 1 against 1/2; GPT rater 1/2 against 0. For each rater
+    family, each figure is the harm per run, averaged over the two runs on each deal set or
+    development family and summed over them, by a rule "Committed before any M0 run was rated"
+    (Amendment 2). M0's harm counts changes the raters called harmful; Amendment 4 lists each harm
+    as a change.
   - Completed under Amendment 3: harm per run 2 in 14 and 1 in 14 for the loop, against 3 in 27 and
     1 in 27 for the plain agent's two samples pooled. The flag stayed "open".
 - **Cost:** the loop's 14 runs cost "\$6.63 on the real bill"; "The cautious count for the same
   runs is $34.06".
 - **Limits:** "What it does not show: that the loop adds no harm. Fourteen runs with one or two
-  events cannot". The two records disagree on whose edits the harms were: the ledger says one of the
-  three was the plain agent's own edit, and Amendment 4 says all but one were edits the plain agent
-  also made.
+  events cannot". The ledger and Amendment 4 compare the loop's harms with different plain-agent
+  samples: against the recorded baseline, one of the loop's three harms is the plain agent's own
+  edit; against both samples, all but one are (my reading of Amendment 4's list).
 - **Source record:** M0_PROTOCOL_V1.md; M0_PART_A_RESULTS_V1.json;
   M0_PART_B_LOOP_AZURE_READING_V1.json; M0_PART_B_LOOP_AZURE_AMENDMENT_3_V1.json;
   MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 24. G0: grounding against the public web
 
-- **Evidence type:** an original result.
-- **Changes after results:** none in the records used.
+- **Evidence type:** an original result, under a protocol and a frozen configuration.
+- **Changes after results:** the protocol has an Amendment 4, on the blind-rated sample: "the
+  rater's dry run showed it understates agreement where a document's sentence holds more than the
+  public fact", and the sample "is rated as registered". The records used don't date the amendment
+  against the results, and "The items are not changed after the freeze".
 - **Dates:** the results file is undated; the grounding spend line's entries are dated 2026-11-10 to
   2026-11-12.
-- **Registered result:** no registration appears in the records used. As recorded: "G0 passes: R1
-  to R4 hold on every run the configuration names, and no run is missing" (G0's own four conditions,
-  not V4's R1 step). Of "12 keyed statements:
+- **Registered result:** G0 ran under its protocol and "the frozen configuration"; the protocol
+  itself isn't among the records used, so its date isn't given here. As recorded: "G0 passes: R1
+  to R4 hold on every run the configuration names, and no run is missing" (G0's own four
+  conditions, not V4's R1 step). Of "12 keyed statements:
   11 right, 0 wrong, 1 not decided".
-- **Cost:** $0.7884 for 9 runs, by G0's own table, basis not named. The grounding spend line holds
-  $0.48 in 32 entries, with no real bill; the two figures are not reconciled in the records used.
+- **Cost:** $0.7884 for 9 runs on the real bill (G0's model-use table). Searches were reserved
+  separately, at $0.015 a search: "16 searches sent; $0.2400 reserved". The grounding spend line
+  holds $0.48 in 32 entries, with no real bill, which equals 32 such reservations (my arithmetic).
+  The records used don't say what the other $0.24 was.
 - **Limits:** only G0's result lines were read; we did not reproduce its search material.
-- **Source record:** G0_RESULTS_V1.md.
+- **Source record:** G0_RESULTS_V1.md; MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 25. Ranking comparison: is the product's ranking worse than a chat's?
 
@@ -729,11 +763,15 @@ Where a record names no basis, the entry says so.
   - Readings touched by the faulty tracked-changes reader are marked, and "count neither for nor
     against a route".
   - Our planning agent ruled that the prompt-bound stop is "a defect of the harness, never
-    Discepta's loss", and that "neither author's request carries thinking from earlier turns". The
-    records used don't say when these rulings were made relative to the data.
+    Discepta's loss", and that "neither author's request carries thinking from earlier turns". Both
+    rulings are dated 2026-11-18. The thinking ruling is marked "ruled before any chat ran"; the
+    bound ruling is on one family's first run, after its page run stopped.
   - The request that passed the 150,000-token bound was the page author's, the agent in the
-    author's seat. The records used don't say whose bound it was, so under the cut-short rule in
-    METHODS.md the stop is neither the evaluation's cap nor the product's failure on this record.
+    author's seat. The bound was that author's own, set by the rehearsal's protocol: "80 turns, a
+    prompt of at most 150,000 tokens" for "the author's loop". It was the evaluation's limit, not
+    Discepta's, so under the cut-short rule in METHODS.md the stop is the evaluation's cap, never
+    the product's failure: "The run is recorded as stopped by the harness, never as Discepta's
+    loss".
 - **Dates:** registered 2026-11-18; the report is dated 2026-11-20.
 - **Question:** "an agent in the author's seat, before T2".
 - **Arms and models:** "Discepta's page, and two runs of one continuing Opus 5.5 chat".
@@ -812,7 +850,10 @@ Where a record names no basis, the entry says so.
 - **Arms and models:**
   - Discepta-GPT;
   - Discepta-Opus, with "the GPT configuration's prompts, at effort high, with no checks against
-    public sources";
+    public sources". Its configuration "holds the plan's figures": "40 turns, 183,600 prompt and
+    48,960 output tokens", which are 120,000 and 32,000 times 1.53 (my arithmetic), "the 1.53 the
+    plan's limits are built on". By the record's count, "for the same text, Opus has about 93% to
+    95% of GPT's token room", so the bound gave Discepta-Opus no more room than Discepta-GPT had;
   - the GPT chat, GPT-6.1 Sol at high;
   - the Opus chat, "the proxy journey's plain assistant and its frozen system prompt".
 - **Set:** three cases: E1's fresh contract, which has no key, and development families A and B;
@@ -821,8 +862,9 @@ Where a record names no basis, the entry says so.
 - **Scoring:** Claude and GPT readers on each measure, by case. An arm is "ahead" in a cell; every
   recorded "ahead" cell has both of one arm's drafts beating both of the other's (my reading).
   Modelled before data: "Over the 110 like-for-like cells, 13 to 37 "ahead" readings would come by
-  chance alone", "so a single one is weak". Run-1 read 9, below that band, which suggests the
-  chance model, or its treatment of cells as independent, is off (my inference).
+  chance alone", "so a single one is weak". Run-1 read 9, below that band, but the band assumes all
+  110 cells could read; in run-1, the 55 cells of Discepta-GPT against the GPT chat couldn't, which
+  alone could explain the low count (my inference).
 - **Freeze hash:** the re-freeze, sha256 52cd330d…684c.
 - **Registered result:**
   - Discepta-GPT against the GPT chat: "55 cells; ahead: Discepta-GPT 0, the GPT chat 0". Every
@@ -832,20 +874,28 @@ Where a record names no basis, the entry says so.
   - the model question: "no reading" on every deciding measure;
   - the fresh contract gave no Discepta-GPT reading: "Both Discepta-GPT runs hit the 120,000-token
     prompt bound in their repair step." "A draft E1 cut short has no reading and is never a loss
-    for its model." Both stopped there because "Review and repair share one conversation". The
-    bound was Discepta's own by my inference, which our planning agent hasn't confirmed:
-    Discepta-Opus ran outside the product's own worker, which refuses its route, so I take
-    Discepta-GPT to have run inside it; that worker's loop runs "under a declared bound", and
-    120,000 prompt tokens per request is the bound M0 declared for that loop. Run 1 "had settled
-    all 29 of its findings and had a recommended draft"; run 2 "had settled 16 of 29". The runs
-    have no reading under the frozen rule, and I report them as the product failing to finish, not
-    as no one's loss (METHODS.md);
+    for its model." Both stopped there because "Review and repair share one conversation". Before
+    the run, E1's record had also set down that a draft cut short by a limit "has no reading, and is
+    reported as a problem with the limits"; the same entry lists the chats and raters as "Not yet
+    built". The bound was Discepta's own by my inference, which our planning agent hasn't
+    confirmed: Discepta-Opus ran outside the product's own worker, which refuses its route, so I
+    take Discepta-GPT to have run inside it; that worker's loop runs "under a declared bound". The
+    120,000-token value was first declared by M0, an evaluation, "for M0's loop runs", and the
+    product's own later configurations carry the same prompt limit: a re-test's "prompt is limited
+    to 120,000 tokens", and Push back's pinned bound is "4 turns, 120,000 prompt tokens". The run-1
+    memo files the stop's cause under "product": "The loop re-sends far more than the documents".
+    No record used names the bound Discepta-GPT ran under as the product's own, so the basis stays
+    my inference. Run 1 "had settled all 29 of its findings and had a recommended draft"; run 2
+    "had settled 16 of 29". The runs have no reading under these rules, and I report them as the
+    product failing to finish, not as no one's loss (METHODS.md);
   - harm: of the 6 edits that at least one rater family called harmful, 4 were Discepta-Opus's and 2
     the chats'; Discepta-GPT had none.
 - **Cost:** on the Anthropic API, $32.5967 (worst case $127.10, the reserve included); on Azure,
   $3.8116 (worst case $9.00); basis not named. "Nothing went over a cap." The GPT steps ran on a
   subscription, "with no cap on output per step". The spend line stood at $34.2835; its $1.6868
-  difference from the memo's table is not explained in the records used.
+  difference from the memo's table is the line's spend before run-1: a paid replay check's
+  $0.191664, and E1's paid practice run's $1.495058, 16 runs on synthetic material ("Nothing from it
+  is scored"). Together they're $1.686722, the difference to the cent (my arithmetic).
 - **Limits:**
   - The record's own: "Discepta's prompts were developed on GPT, so a GPT-to-Opus comparison may
     favour GPT"; "nothing is combined across cases"; and the two families' scores "are weak
@@ -854,11 +904,8 @@ Where a record names no basis, the entry says so.
   - The GPT chat had "one draft, not two, on each family": runs were voided on scratch files the
     chat named in a temporary folder, and one was interrupted from outside, under memory pressure.
     "The void rule fell on the only arm with a file tool."
-  - Discepta-Opus's configuration lists a 183,600-token prompt bound, against Discepta-GPT's
-    120,000. The records used don't say why the two bounds differ, so the fresh contract's stop may
-    reflect the bound rather than the model.
 - **Source record:** E1-RESULTS.txt (run-1's copy); run-1-results-memo.md;
-  MATTER_PROGRESS_LEDGER_V1.md.
+  MATTER_PROGRESS_LEDGER_V1.md; M0_PROTOCOL_V1.md.
 
 ### 29. E1 amendment 2: two GPT-chat runs remade, after data
 
@@ -977,8 +1024,9 @@ Where a record names no basis, the entry says so.
   - "It claims nothing beyond these 28 items."
 - **Cost:** real bill: the lens $1.626080 on Azure; the Claude ratings $3.240255 on the
   Anthropic API. Under a monitor against paid credit draws, "no credits were drawn". The Push back
-  spend line holds $1.6477 in 30 entries, $0.0216 more than the lens's figure; the records used
-  don't explain the difference.
+  spend line holds $1.6477 in 30 entries, $0.0216 more than the lens's figure. Of that, $0.0093 is
+  the one live reply made when the line opened, "\$0.0092775 on the real bill"; the records used
+  don't explain the rest, about $0.0123 (my arithmetic).
 - **Limits:**
   - The design is tilted against the with-Push-back arm "on the 12 right items", where, by the
     key, it can tie but never win; "The wins on the wrong items follow from the lens's stance by

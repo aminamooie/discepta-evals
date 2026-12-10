@@ -1,5 +1,5 @@
 # Population: M0 Part B: the generic loop (14 runs) against the plain agent (a baseline sample of 14 runs and a second sample of 13).
-# Basis: sites fixed as the reading records them, as n over d; harm in the Part B reading's own units (not defined in the lines used) and, under amendment 3, as harm per run; the reading was "regression flagged", closed by my ruling after the data, not by a rule.
+# Basis: sites fixed as the reading records them, as n over d; harm counts changes the raters called harmful: in the Part B reading, for each rater family, harm per run averaged over the two runs on each deal set or development family and summed over them (amendment 2's rule, committed before any M0 run was rated), and under amendment 3 as harm per run; the reading was "regression flagged", closed by my ruling after the data, not by a rule.
 reading,measure,rater_family,arm,n,d,note
 part B,sites fixed,NA,loop,89,2,44.5
 part B,sites fixed,NA,plain agent baseline,44,1,

@@ -48,5 +48,5 @@ Basis: recorded liability = usage at frozen rates (5 USD per million input token
 | C4 | on or after 2026-08-30 | ledger order (inferred) | P4 | 1 |  |  | 0.316625 | 0 | exact | schema asked for a redundant packet-disposition row that a local rule prohibited |  | 48,265 input / 2,510 output tokens |
 | C5 |  |  | P4 | 8 |  |  | 2.696225 | 0 | exact | a mocked topology assumption was falsified; P4 not completed |  | 390,535 input / 24,785 output tokens |
 | C6 |  |  | P4 | 4 |  |  | 1.375630 | 0 | exact | four P4 calls; the continuation was later found to rest on invalid P2/P3 authority |  | 196,742 input / 13,064 output tokens |
-| E | started before 2026-09-07 | later records (inferred) | P4 (saved history) |  |  |  |  |  | not recorded | outcome not in the records used; capped at 50 USD additional |  |  |
+| E | started before 2026-09-07 | later records (inferred) | P4 (saved history) |  |  |  |  |  | not recorded | left unfinished by 2026-09-07; capped at 50 USD additional |  |  |
 | F | 2026-09-11 | deadline minus six hours (inferred) | P4 | 48 |  |  | 12.927750 | 0.015000 | exact + conservative | a P4 truncation could not use a third recovery; three accepted P4 candidates; no dossier |  | 1,179 events |

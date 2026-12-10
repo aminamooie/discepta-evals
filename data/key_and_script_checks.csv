@@ -1,8 +1,8 @@
 # Population: the key and script checks of the October to December 2026 studies; each row covers a different set, so the rows are not to be summed.
 # Basis: counts as recorded; n/r = not recorded in the lines used.
 check,set,date,what_was_checked,result
-line B key audit (post hoc; two blind Claude reviewers and two blind Claude re-raters; cost 0 USD),three development documents,n/r,30 keyed sites (the study names 22 planted problems; the records used don't reconcile the two),0 key errors; 24 sites in the audit's class U from both reviewers (classes not defined in the records used); 2 contested; 3 widened; the original scores stand
-line B site check: both Claude raters against the script,two rated sets of 110 repair sites each,2026-11-03,sites the text alone decides (about half),107 of 107 agree (52 + 55)
+key audit before line B (post hoc for the earlier measurements; two blind Claude reviewers and two blind Claude re-raters; cost 0 USD),four development documents (line B's three and one more),2026-10-30,all 30 R sites (in line B's three documents 23 on the original key and 22 on the corrected key; in the fourth 7),0 key errors; 24 sites in the audit's class U (uniquely supported) from both reviewers; 2 contested; 3 widened; the original scores stand
+line B site check: both Claude raters against the script,line B's rating set and the earlier Opus check's (110 repair sites each; they share one arm),2026-11-03,sites the text alone decides (about half),107 of 107 agree (52 + 55; not all independent)
 line B site check: the GPT rater against the script,the same two sets,2026-11-03,decided sites the GPT rater rated,73 of 73 agree (31 + 42)
 line B site check: the one disagreement,the same two sets,2026-11-03,a decoy edited only in capitalization (outside the 107 and 73 repair sites),script and GPT rater: changed; both Claude raters: not changed; queued for a blind ruling; one site; one record in each set
 Stage B key-error rulings,development families A and B,2026-11-09,17 key-error candidates on 4 sites (script OPEN; every rater fixed),all 4 keys invalid (17 of 17 revisions repair the problem); the best plain arm changes with the key

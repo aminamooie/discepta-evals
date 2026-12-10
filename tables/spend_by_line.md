@@ -16,12 +16,12 @@ Basis: conservative, list and real-bill sums in USD, by script over every entry;
 | azure | line B with Opus inside | 42 | 28.7935 | 15.7638 | NA | 0 | 40 | 2026-11-02 | 2026-11-03 | line B with Opus inside |
 | azure | real-corrections validation | 16 | 36.3303 | 25.8562 | NA | 0 | 48 | 2026-11-04 | 2026-11-04 | the real-corrections validation |
 | azure | Stage B development runs | 19 | 33.8608 | 19.7461 | NA | 0 | 60 | 2026-11-04 | 2026-11-04 | Stage B development runs |
-| azure | Stage D sealed runs | 46 | 85.3778 | 47.2836 | NA | 0 | 140 | 2026-11-09 | 2026-11-09 | Stage D sealed runs including a failed first attempt |
+| azure | Stage D sealed runs | 46 | 85.3778 | 47.2836 | NA | 0 | 140 | 2026-11-09 | 2026-11-09 | Stage D sealed runs including one deal set's second start (0.61 USD conservative; set aside unread) |
 | azure | matter-era journeys | 1577 | 133.3969 | 22.5678 | 25.0511 | 1577 | 35 | 2026-11-10 | 2026-12-05 | matter-era journeys including E1 run-1 on Azure |
 | azure | M0 loop arm | 258 | 34.0609 | 5.9807 | 6.6306 | 258 | 35 | 2026-11-10 | 2026-11-10 | M0's loop arm |
-| azure | grounding | 32 | 0.4800 | 0.4800 | NA | 0 | 5 | 2026-11-10 | 2026-11-12 | tied to G0 by line name only |
+| azure | grounding | 32 | 0.4800 | 0.4800 | NA | 0 | 5 | 2026-11-10 | 2026-11-12 | G0's grounding; 0.48 USD equals 32 search reservations at 0.015 USD (my arithmetic); G0's record names 16 (0.24 USD) and the rest isn't explained |
 | azure | re-test wording test | 510 | 53.1970 | 8.8877 | 10.1036 | 510 | 21 | 2026-12-04 | 2026-12-04 | the re-test wording test (not covered in the findings) |
-| azure | Push back lens | 30 | 1.6477 | 1.3824 | 1.6477 | 30 | 5 | 2026-12-09 | 2026-12-09 | Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher |
+| azure | Push back lens | 30 | 1.6477 | 1.3824 | 1.6477 | 30 | 5 | 2026-12-09 | 2026-12-09 | Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher: 0.0093 USD is one live reply when the line opened and about 0.0123 USD isn't explained |
 | azure | unused diagnostic line 1 | 0 | 0 | 0 | NA | 0 | 16 | NA | NA | no entries |
 | azure | unused diagnostic line 2 | 0 | 0 | 0 | NA | 0 | NA | NA | NA | no entries |
 | azure | unused diagnostic line 3 | 0 | 0 | 0 | NA | 0 | 3 | NA | NA | no entries |
@@ -29,7 +29,7 @@ Basis: conservative, list and real-bill sums in USD, by script over every entry;
 | azure | TOTAL | 2988 | 607.7328 | 250.2538 | 43.4330 | 2375 | envelope 495 (was 305 then 555) | 2026-10-26 | 2026-12-09 |  |
 | anthropic-api | proxy rehearsal | 282 | 62.7477 | 33.8358 | 39.8200 | 282 | 80 | 2026-11-18 | 2026-11-20 | the proxy rehearsal |
 | anthropic-api | T2 Claude raters | 11 | 1.9276 | 1.4683 | 1.5522 | 11 | 33 | 2026-11-29 | 2026-11-29 | T2's Claude raters |
-| anthropic-api | E1 Claude roles | 275 | 78.3440 | 33.4155 | 37.0950 | 275 | 141.1 | 2026-12-04 | 2026-12-07 | E1: run-1 + amendment 2 + repair rerun |
+| anthropic-api | E1 Claude roles | 275 | 78.3440 | 33.4155 | 37.0950 | 275 | 141.1 | 2026-12-04 | 2026-12-07 | E1: a paid replay check and E1's practice run before run-1; then run-1 + amendment 2 + repair rerun |
 | anthropic-api | F7 Claude roles | 116 | 21.0732 | 17.3992 | 21.0732 | 116 | 75 | 2026-12-08 | 2026-12-08 | F7 |
 | anthropic-api | Unit 7 Claude ratings | 20 | 3.2403 | 2.6258 | 3.2403 | 20 | 20 | 2026-12-09 | 2026-12-09 | Unit 7's Claude ratings |
 | anthropic-api | TOTAL | 704 | 167.3328 | 88.7445 | 102.7807 | 704 | envelope 183 (was 80) | 2026-11-18 | 2026-12-09 |  |

@@ -33,8 +33,9 @@ here.
    mostly claim a difference only when both families agree. In practice, two studies also counted
    readings that rest on the Claude raters alone. E1 counted a cell "ahead" under either family: in
    its Discepta-Opus comparison, seven of the nine "ahead" cells, six of the chat's 8 and
-   Discepta-Opus's 1, are Claude-only (my count). And Line B's "a trade" is the Claude raters'
-   reading; the GPT rater was "undetermined". They didn't register a per-item dispute rule.
+   Discepta-Opus's 1, are Claude-only (my count). And Line B reported "a trade under the Claude
+   pair" beside its registered landing, "undetermined under the two-family rule". They didn't
+   register a per-item dispute rule.
    Two rules settle splits: in Stage D an Opus max adjudicator ruled on the raters' splits on harm,
    and E1's harm rule needs both families to call an edit harmful.
 4. **A noise allowance modelled on equal arms before data.** Before any data, the protocol models how
@@ -43,9 +44,10 @@ here.
    its allowance from the chats' own spread between their two runs instead of modelling it. M0 gave
    sites fixed an allowance for the baseline's spread but gave harm none.
 5. **Key audits under rules fixed before results.** A key is the set of planted sites and the
-   scripted test of each repair. Line B's audit was post hoc. Stage B and Stage D ruled on disputed
-   sites under a criterion committed before any ruling ran, with blind model adjudicators, and
-   removals applied to every arm alike.
+   scripted test of each repair. The key audit of four development documents, three of them
+   Line B's, was post hoc for the measurements before it, and came before Line B was declared.
+   Stage B and Stage D ruled on disputed sites under a criterion committed before any ruling ran,
+   with blind model adjudicators, and removals applied to every arm alike.
 6. **Rater-against-script checks.** Where the text alone decides, a script's answer is compared with
    each rater family's. Line B's site check is the main one; in Stage B, disagreements between the
    script and the raters raised the key-error candidates.
@@ -60,8 +62,9 @@ here.
    a loss for its model", applied to Discepta-GPT's stops at a 120,000-token bound that was
    Discepta's own by my inference, which our planning agent hasn't confirmed (FINDINGS.md,
    chapter 2, gives the basis). The proxy rehearsal's ruling called its stop "a defect of the
-   harness, never Discepta's loss", at a 150,000-token bound whose owner the records don't settle.
-   FINDINGS.md reports both under this rule.
+   harness, never Discepta's loss"; that agrees with this rule, because the 150,000-token bound was
+   the evaluation's, set by the rehearsal's protocol for the proxy author. FINDINGS.md reports both
+   under this rule.
 9. **Amendments, before and after data.** Every amendment is dated with who decided. Amendments
    written after the data are labelled as such, and the frozen reading stays beside them as the
    reference.
@@ -102,13 +105,13 @@ but not how it was made; "blinded, method n/r" means the record says only that r
 | Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
 | Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | n/r |
 | Detection experiment 1 | n/r | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
-| Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | after data |
+| Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | none recorded |
 | Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | after data, before rulings |
 | Real-corrections validation | n/r | blinded, method n/r | yes | n/a | n/a | n/a | yes | before data |
-| Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | before data; after data, wording only |
+| Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | Amendment 8 before data; a wording correction after data; Amendments 1, 3 and 7 undated |
 | Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
 | M0 | partly | n/r | yes | partly | n/r | n/r | yes | after data |
-| G0 | n/r | n/r | n/r | n/r | n/r | n/r | partly | n/r |
+| G0 | partly | blinded, method n/r | n/r | n/r | n/r | n/r | partly | Amendment 4, undated against the results |
 | Ranking comparison | partly | coin, method n/r | partly | partly: measured, not modelled | n/a | n/r | partly | none after data |
 | Proxy rehearsal | partly | n/r | partly | no | n/a | n/r | yes | after data |
 | T2 | partly | n/r | partly | yes | n/a | partly | yes | after data |
@@ -162,28 +165,37 @@ not a quality evaluation.
   limit of 5 per document, declared at a time the sources used don't give; scored on the key audit's
   corrected key.
 - **Line B:** the key audit's reviewers and re-raters were blind; how the fix ratings were blinded
-  isn't stated. The GPT rater "rated different documents per arm and is undetermined". A fixed
-  development bar stood in for an allowance. The audit was post hoc, under declared briefs.
+  isn't stated. Declared on 2026-11-02, before any spend, with "the two-family rule: any claim
+  needs both rater families"; the GPT rater's "one-attempt format failure on one packet of each
+  primary arm" left Line B "undetermined under the two-family rule". A fixed development bar stood
+  in for an allowance. The audit, on 2026-10-30 under declared briefs, came before Line B and was
+  post hoc for the measurements before it; Line B was scored on its corrected key.
 - **Stage B/C:** "rated blind by the same raters"; key adjudicators "blind to the arm"; the
   criterion was "committed before any ruling runs", after the ratings that raised the candidates.
 - **Real-corrections validation:** "after a blind adjudication"; "validated by both model
   families"; the empty held-out set was registered "before any Discepta sealed run".
 - **Stage D:** "The rules, frozen before any sealed data"; the engine freeze and the claim gate are
   recorded by sha256. A family-level sign-flip p is reported; whether it was part of the frozen
-  rules isn't stated. After data, only a wording correction: "too broad".
+  rules isn't stated. The results cite Amendments 3, 7 and 8 of the rules, and the ensemble ledger
+  Amendment 1; Amendment 8, the empty held-out set, came "before any Discepta sealed run", and the
+  sources used don't date the others. After data, a wording correction: "too broad".
 - **Returning-author local verification:** an engineering check with synthetic responses at $0.
 - **M0:** "Registered before any M0 data"; no sha256 freeze in the sources used. Harm was read under
   each family, and an adjudicator ruled one split. Sites fixed had an allowance for the baseline's
   spread; harm had none. Three amendments came after data.
-- **G0:** its own table gives $0.7884 for 9 runs, against its ledger line's $0.48; the gap isn't
-  explained in the sources used.
+- **G0:** a protocol and a frozen configuration, with no sha256 in the sources used; its blind-rated
+  sample "is rated as registered", and its protocol's Amendment 4, on that sample, is undated
+  against the results. Its own table gives $0.7884 for 9 runs on the real bill; its ledger line's
+  $0.48 in 32 entries equals 32 search reservations at $0.015 (my arithmetic), and G0's record
+  names 16; the sources used don't say what the other $0.24 was.
 - **Ranking comparison:** "Registered before any data"; no sha256 freeze in the sources used. "No
   rule, coin, packet or count changed after a result was seen." Two families, each read separately.
   Its allowance was measured, not modelled: "That spread is the protocol's measure of chance". It
   cost $0.8597, on a basis not named, with the raters on subscriptions.
 - **Proxy rehearsal:** registered on 2026-11-18, before its runs but after one step the record calls
   the "setter's step"; "no formula, no modelled figure and no single score". Our planning agent's
-  rulings on the bound stop and on thinking came at a time the sources used don't give.
+  rulings on the bound stop and on thinking are both dated 2026-11-18; the thinking ruling is
+  marked "ruled before any chat ran".
 - **T2:** registered on 2026-11-20; its rule's model script is identified by sha256; modelled on
   equal arms before data; a code check of losses on Discepta's arm only; two deviations, with "No
   number is adjusted", and the crossover not run.
