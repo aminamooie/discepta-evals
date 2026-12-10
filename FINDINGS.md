@@ -3,7 +3,7 @@
 <!-- Working title. The earlier title, kept for the author's final read: "From Repair Dossiers to
 Document Agents: What Our Evaluations Changed". -->
 
-<!-- The story paragraph below is a draft. The author rewrites it in his own words before release. -->
+<!-- The story paragraph below is a draft. The author rewrites it in their own words before release. -->
 
 > We built Discepta to stress-test and repair consequential documents. Across successive
 > architectures, we tested what the models contributed, what the surrounding system contributed,
@@ -127,7 +127,8 @@ STUDIES.md).
 - **Discepta:** one run per deal set, on a frozen engine, with its frozen model routes, Opus 5.5
   and GPT-6.1 Sol.
 - **The comparators,** two runs per deal set each: GPT high, the declared best plain arm; a merge of
-  Opus max and GPT high; and GPT high plus a fresh-conversation check.
+  Opus max and GPT high (the record's "two-agent merge"; the records used don't say how the two
+  were merged); and GPT high plus a fresh-conversation check.
 - **Scoring:** a script decided every fix verdict. Two Claude raters and a GPT rater rated harm, and
   an Opus max adjudicator ruled on their splits.
 - **The rules** were frozen before any sealed data, and named the consequence in advance: "'A
@@ -146,8 +147,9 @@ and "inconclusive" against GPT high plus the check.
 | GPT high plus the check | 0.893 | 28.5 | 0.5 | 0 |
 
 - No arm reached the 0.95 bar, which applies to coverage, sites fixed over 33 (Discepta's 30 is
-  0.909), not to the mean family score. Discepta's edge over GPT high came from one deal set, where
-  it fixed 6 of 8 sites to GPT high's 4.5; three deal sets tied across all four arms.
+  0.909), not to the mean family score, a measure the records used name but don't define.
+  Discepta's edge over GPT high came from one deal set, where it fixed 6 of 8 sites to GPT high's
+  4.5; three deal sets tied across all four arms.
 - Harm here is one measure, "Harm, the distinct measure", and the record doesn't say which of the
   two it counts. "all of it is in two families." Against GPT high and the check, "the two rater
   families disagree on direction"; against the merge, harm is "better under the Claude raters and
@@ -277,13 +279,14 @@ GPT rater it was "undetermined", because it "rated different documents per arm".
 - **The fresh contract,** the one case outside the development families, gave no Discepta-GPT
   reading: both runs stopped at a 120,000-token prompt bound in their repair step, because "Review
   and repair share one conversation". The bound was Discepta's own by my inference, which our
-  planning agent hasn't confirmed: Discepta-GPT ran in the product's own worker, whose loop runs
-  "under a declared bound", and 120,000 prompt tokens per request is the bound M0 declared for
-  that loop. Run 1 "had settled all 29 of its findings and had a recommended draft"; run 2 "had
-  settled 16 of 29". The frozen rule gives a draft cut short no reading and calls it "never a loss
-  for its model". The runs have no reading under that rule, and I report them as the product
-  failing to finish, not as no one's loss (METHODS.md). "So the clean case has no
-  Discepta-against-chat comparison on GPT".
+  planning agent hasn't confirmed: Discepta-Opus ran outside the product's own worker, which
+  refuses its route, so I take Discepta-GPT to have run inside it; that worker's loop runs "under a
+  declared bound", and 120,000 prompt tokens per request is the bound M0 declared for that loop.
+  Run 1 "had settled all 29 of its findings and had a recommended draft"; run 2 "had settled
+  16 of 29". The frozen rule gives a draft cut short no reading and calls it "never a loss for
+  its model". The runs have no reading under that rule, and I report them as the product failing
+  to finish, not as no one's loss (METHODS.md). "So the clean case has no Discepta-against-chat
+  comparison on GPT".
 - **Variation:** "Two drafts per arm show some variation, but E1 cannot separate changes between
   drafts from rater noise."
 
@@ -337,7 +340,8 @@ V2.1 and E1 repair rerun; see STUDIES.md):
 | E1 repair rerun (1 draft, development family B) | Change K's draft, before and after the fix | 8 of 9 under each rater family, both times | 1 called harmful by both families, then none | 1 and 1, then 0 and 0 |
 
 In Line B, each pair of introduced-problem counts is the two Claude raters', in the record's order;
-the draft's 6 and 8 come from a sentence that doesn't say "material". The record's matched pair is
+the draft's 6 and 8 come from a sentence that doesn't say "material". Hardening V2.1's "progress"
+is the record's repair progress, which the records used don't define. The record's matched pair is
 plain Opus at high against Discepta delivered (chapter 2); plain Opus at max is a comparison outside
 it. Stage D and M0 report a single harm measure, unlabelled (chapter 1).
 

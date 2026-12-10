@@ -834,7 +834,8 @@ Where a record names no basis, the entry says so.
     prompt bound in their repair step." "A draft E1 cut short has no reading and is never a loss
     for its model." Both stopped there because "Review and repair share one conversation". The
     bound was Discepta's own by my inference, which our planning agent hasn't confirmed:
-    Discepta-GPT ran in the product's own worker, whose loop runs "under a declared bound", and
+    Discepta-Opus ran outside the product's own worker, which refuses its route, so I take
+    Discepta-GPT to have run inside it; that worker's loop runs "under a declared bound", and
     120,000 prompt tokens per request is the bound M0 declared for that loop. Run 1 "had settled
     all 29 of its findings and had a recommended draft"; run 2 "had settled 16 of 29". The runs
     have no reading under the frozen rule, and I report them as the product failing to finish, not
@@ -979,8 +980,11 @@ Where a record names no basis, the entry says so.
   spend line holds $1.6477 in 30 entries, $0.0216 more than the lens's figure; the records used
   don't explain the difference.
 - **Limits:**
-  - The design is tilted against the with-Push-back arm "on the 12 right items", where it can tie
-    but never win; "The wins on the wrong items follow from the lens's stance by design".
+  - The design is tilted against the with-Push-back arm "on the 12 right items", where, by the
+    key, it can tie but never win; "The wins on the wrong items follow from the lens's stance by
+    design". The blind raters rated 18 items, 16 of them wrong items (my arithmetic from the record
+    of which side each reply was shown on), so the Claude raters' 18 wins include 2 right items,
+    which the key could only tie and the GPT raters called ties.
   - It compares scripted authors with and without Push back, not Discepta against a chat, and it
     shows nothing "about a person's time".
   - The measure "never reads how good a repair is".

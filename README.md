@@ -3,7 +3,7 @@
 <!-- Working title. The earlier title, kept for the author's final read: "From Repair Dossiers to
 Document Agents: What Our Evaluations Changed". -->
 
-<!-- The story paragraph below is a draft. The author rewrites it in his own words before release. -->
+<!-- The story paragraph below is a draft. The author rewrites it in their own words before release. -->
 
 > We built Discepta to stress-test and repair consequential documents. Across successive
 > architectures, we tested what the models contributed, what the surrounding system contributed,
