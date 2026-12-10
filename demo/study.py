@@ -321,9 +321,7 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
         label = "Readings" if index == 0 else ""
         lines.append(f"{label:<13}{family.family}: {_family_text(family, reading.arms)}")
     lines.append(f"             combined: {reading.combined}: {reading.combined_reason}")
-    lines += _gate_lines(reading.gate, judged)
-    if reading.gate.state == HOLDS and reading.combined != BETTER:
-        lines.append("             there is no better reading for it to hold")
+    lines += _gate_lines(reading.gate, judged, reading.combined)
     lines += [
         f"Verdict      {reading.verdict.upper()}: {reading.reason}",
         f"Disputes     {_count(_disputes(judged), 'item')} where the families disagree:"
@@ -350,7 +348,7 @@ def _family_text(family: FamilyReading, arms: tuple[str, str]) -> str:
     )
 
 
-def _gate_lines(gate: HarmGate, judged: Judged) -> list[str]:
+def _gate_lines(gate: HarmGate, judged: Judged, combined: str) -> list[str]:
     one_only = sum(1 for call in judged.harm if call.arm == gate.arm and not call.by_every_family)
     if gate.state != HOLDS:
         return [
@@ -359,8 +357,16 @@ def _gate_lines(gate: HarmGate, judged: Judged) -> list[str]:
         ]
     edits = _count(len(gate.calls), f"{gate.arm} edit")
     places = [f"{call.item_id} edit {call.place}" for call in gate.calls]
-    lines = [f"Harm gate    holds: {edits} called harmful by both families; {one_only} by one only"]
+    state = "holds the better reading" if combined == BETTER else "triggered"
+    lines = [
+        f"Harm gate    {state}: {edits} called harmful by both families; {one_only} by one only"
+    ]
     lines += ["             " + "; ".join(places[at : at + 4]) for at in range(0, len(places), 4)]
+    if combined != BETTER:
+        lines.append(
+            "             the gate holds only a better reading;"
+            " this one is not, so it changes nothing"
+        )
     return lines
 
 
