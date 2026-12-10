@@ -147,7 +147,7 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
 ### 4. V4 completion action: the authorized finish, never shown to run
 
 - **Evidence type:** an authorized paid action, not shown to have run.
-- **Changes after results:** none after data. Before the authorization was used, I superseded its
+- **Changes after results:** none after data. Before any use of the authorization, I superseded its
   whole-workflow one-shot terms; by design, after one identical rejected repair the action changes
   strategy.
 - **Dates:**

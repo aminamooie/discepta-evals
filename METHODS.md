@@ -142,8 +142,8 @@ not a quality evaluation.
   isn't in the sources used.
 - **Amendments:** the qualification runs' code was corrected after most runs; in the checkpointed
   run, projections were written for phrases seen in responses, and a bookkeeping field was removed
-  after a failure; the completion action's one-shot semantics were superseded before its grant was
-  used; the calibration lowered its estimates after measuring; the funding review's correction of
+  after a failure; the completion action's one-shot semantics were superseded before any use of its
+  grant; the calibration lowered its estimates after measuring; the funding review's correction of
   2026-09-09 came before any funded run; the funded diagnostic's limits were set before data, and new
   allowances proposed after data were never activated.
 
