@@ -367,8 +367,8 @@ families called harmful (chapter 8).
 ### What's still uncertain
 
 - Harm counts this small "can't show which arm is safer", and fourteen runs "with one or two events
-  cannot" show that the loop adds no harm. The rater families' disagreements on harm are in chapter
-  12.
+  cannot" show that the loop adds no harm. The rater families' disagreements on harm are in
+  chapter 12.
 
 ---
 
