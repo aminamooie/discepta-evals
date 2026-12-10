@@ -15,7 +15,7 @@ Basis: values as recorded; V2's harm is "not settled"; V2.1's change was reverte
 | V2 | documents where both raters ranked D2's revision above the iterated chat's | D2 (the hardening loop) | 8 of 10 |
 | V2 | harmful D2 changes among 19 contested fixes | main pass | 1.5 |
 | V2 | harmful D2 changes among 19 contested fixes | per-fix pass | 19 |
-| V2 | harmful D2 changes among 19 contested fixes | independent adjudication | 3 (with 6 safe and 10 risky) |
+| V2 | harmful D2 changes among 19 contested fixes | separate adjudication | 3 (with 6 safe and 10 risky) |
 | V2 | harmful D2 changes among 19 contested fixes | our own adjudication (not confirmed) | 8 |
 | V2.1 | repair progress | before the change | 0.115 |
 | V2.1 | repair progress | after the change | 0.152 |

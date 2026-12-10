@@ -8,10 +8,10 @@ Basis: counts as recorded; n/r = not recorded in the lines used.
 
 | check | set | date | what_was_checked | result |
 | --- | --- | --- | --- | --- |
-| line B key audit (post hoc; two blind Claude reviewers and two blind Claude re-raters; cost 0 USD) | three development documents | n/r | 30 keyed sites | 0 key errors; 24 sites U from both reviewers; 2 contested; 3 widened; the original scores stand |
+| line B key audit (post hoc; two blind Claude reviewers and two blind Claude re-raters; cost 0 USD) | three development documents | n/r | 30 keyed sites (the study names 22 planted problems; the records used don't reconcile the two) | 0 key errors; 24 sites in the audit's class U from both reviewers (classes not defined in the records used); 2 contested; 3 widened; the original scores stand |
 | line B site check: both Claude raters against the script | two rated sets of 110 repair sites each | 2026-11-03 | sites the text alone decides (about half) | 107 of 107 agree (52 + 55) |
 | line B site check: the GPT rater against the script | the same two sets | 2026-11-03 | decided sites the GPT rater rated | 73 of 73 agree (31 + 42) |
-| line B site check: the one disagreement | the same two sets | 2026-11-03 | a decoy edited only in capitalization | script and GPT rater: changed; both Claude raters: not changed; queued for a blind ruling; one record in each set |
+| line B site check: the one disagreement | the same two sets | 2026-11-03 | a decoy edited only in capitalization (outside the 107 and 73 repair sites) | script and GPT rater: changed; both Claude raters: not changed; queued for a blind ruling; one site; one record in each set |
 | Stage B key-error rulings | development families A and B | 2026-11-09 | 17 key-error candidates on 4 sites (script OPEN; every rater fixed) | all 4 keys invalid (17 of 17 revisions repair the problem); the best plain arm changes with the key |
-| Stage D key-error rulings | five sealed families | by 2026-11-10 | 69 candidates on 17 sites | all 17 sites invalid; 33 of 50 keyed sites remain; removal applies to every arm alike |
+| Stage D key-error rulings | five sealed deal sets | by 2026-11-10 | 69 candidates on 17 sites | all 17 sites invalid; 33 of 50 keyed sites remain; removal applies to every arm alike |
 | Unit 7 key against judgment | 28 items | 2026-12-09 | right objections fixed by the with-Push-back arm | 2 of 12 counted by both families' judgment against the key |
