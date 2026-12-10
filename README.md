@@ -1,16 +1,31 @@
-# From Repair Dossiers to Document Agents: What Our Evaluations Changed
+# What Our Evaluations Changed: Discepta, from a Staged Pipeline to One Agent Loop
 
-This repository is the evaluation record of Discepta, an AI document-repair product, written by
-its builder. The findings sections are still being written. Until they land, their placeholder
-below stays empty on purpose: nothing in this repository is yet a finding about Discepta.
+<!-- Working title. The earlier title, kept for the author's final read: "From Repair Dossiers to
+Document Agents: What Our Evaluations Changed". -->
+
+<!-- The story paragraph below is a draft. The author rewrites it in his own words before release. -->
+
+> We built Discepta to stress-test and repair consequential documents. Across successive
+> architectures, we tested what the models contributed, what the surrounding system contributed,
+> and what our evaluations could actually establish. Those results changed the product: which
+> safeguards we retained, which orchestration we simplified, how we checked the finished files, and
+> how we supported authors returning with another version.
+
+This repository is the evaluation record of Discepta, a product that stress-tests and repairs
+consequential documents with AI agents. I built Discepta and evaluated it over successive
+architectures; "we" means me and my AI agents. Many of the evaluations said "no" about my own
+product. They are published as registered, losses included.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
+| `FINDINGS.md` | The findings, in twelve chapters, each in the same order: the question, the comparison, the finding, the product decision, and what's still uncertain. |
+| `STUDIES.md` | One entry per study, oldest first: dates, set, scoring, freeze hash, registered result, cost and limits. |
+| `METHODS.md` | The evaluation methods, and a table of which study used which. |
 | `demo/` | An offline demonstration of the judging protocol on synthetic data. Standard library only. |
 | `demo/output/` | The demo's frozen manifest, its CSV tables and its report, as a fresh run writes them. |
-| `data/` | Source CSVs for the record's tables. For now, one synthetic example. |
+| `data/` | Sanitized aggregate CSVs behind the findings, each opening with its population and basis, plus one synthetic example. |
 | `tables/` | Markdown tables and SVG figures generated from `data/` and `demo/output/`. Never edited by hand. |
 | `tools/regenerate.py` | Rebuilds `tables/` and checks it for drift. |
 | `tests/` | Tests for each step of the demo and for the table build. |
@@ -18,9 +33,22 @@ below stays empty on purpose: nothing in this repository is yet a finding about 
 
 ## Findings
 
-<!-- PLACEHOLDER: the findings sections go here. -->
+The full record is in [FINDINGS.md](FINDINGS.md); each study is in [STUDIES.md](STUDIES.md); the
+methods, and which study used which, are in [METHODS.md](METHODS.md). Every rater was a model: no
+lawyer or other practitioner rated anything. Readings are quoted in their registered words, and harm
+is two measures, never blended: harmful changes, and problems a change introduced.
 
-> **Placeholder.** The findings sections are being written. Nothing here is a finding yet.
+| Headline result | Population |
+| --- | --- |
+| **V4 never finished a review.** None of 33 capped runs got past its fourth stage, no run produced a dossier, and quality was never measured: "No efficacy run has occurred." The V4 runs recorded at least $250.096710, at frozen rates with reserves; these are not invoices. | One pilot document, 2026-08-21 to 2026-09-11 |
+| **Stage D: "no advantage".** Discepta's staged engine against plain agents read "inconclusive" against GPT high and GPT high plus a check, and "no advantage" against a merge of two models. Capability work on the pipeline stopped, and the product became one agent loop. | Five sealed deal sets, 33 valid sites; Discepta one run per set |
+| **E1, like for like.** Frozen reading: Discepta-GPT against a GPT chat 0–0; Discepta-Opus against an Opus chat 1–8, the chat ahead. An amendment written after the data reads Discepta-GPT 4–0, all on one development family whose prompts were tuned on it; the frozen reading stays the reference. The model question: "no reading". | Two development families and one fresh contract, which gave no GPT reading; 55 cells per comparison; chance alone gives 13–37 "ahead" cells of 110 (modelled) |
+| **Fixes and harm, kept apart.** Plain Opus at max fixed 19 of 22 planted problems, with 4 of 66 changes harmful and 14 and 13 introduced material problems; Discepta's delivered text fixed 16, with 0 of 47 harmful and none introduced. The matched pair read "a trade"; the GPT rater, "undetermined". | Line B: three development documents, one run per arm, two Claude raters |
+| **Discepta's own screen removed two valid repairs**, along with every harmful change in its draft, and it wasn't stable: run again, it ruled 4 of 52 change sets differently. | Line B, one run; 52 repeated change sets |
+| **The answer key was wrong.** 17 of 50 keyed sites in Stage D proved invalid. Where text alone decides, the raters agreed with a script on 107 of 107 sites (Claude) and 73 of 73 (GPT). | Stage D's five sealed sets; line B's two rated sets |
+| **Returning authors: no ranking.** T2, Discepta against a chat on a returning author's contract, read "inconclusive" under both rater families; its verdict is "no reading". A proxy rehearsal's two families "support no ranking of the routes". | T2: one contract, one author (me); the rehearsal: two development families |
+| **Push back.** F7, against a plain chat: "a pass on both pairs", which shows no large shortfall, not equivalence. Unit 7, scripted authors with and without Push back: "better" in all three readings; not Discepta against a chat, and not time saved. | 28 constructed items, one run per item |
+| **A finding became a safeguard.** An edit both rater families called harmful traced to "Use recommended draft" adopting a choice the brief didn't settle. That action now leaves such choices to the author, and a rerun met the harm rule, which "doesn't make the new first pass "safe"". | One rerun draft, on one development family |
 
 ## Run the demo
 
@@ -108,6 +136,8 @@ every push.
 ## What is not here
 
 - Prompts.
+- The private records behind each study. STUDIES.md names each record by file only.
+- Document titles and parties, and account or deployment details.
 - Sealed test sets.
 - Answer keys.
 - Rater packets.
@@ -119,8 +149,8 @@ The demo's documents, outputs, raters and arms are synthetic and scripted.
 
 - Code: `demo/`, `tools/`, `tests/`, `.github/` and `pyproject.toml` are under the MIT licence, in
   [LICENSE](LICENSE).
-- Prose and tables: this README, `data/`, `tables/` and `demo/output/` are under CC BY 4.0, in
-  [LICENSE-docs](LICENSE-docs).
+- Prose and tables: this README, `FINDINGS.md`, `STUDIES.md`, `METHODS.md`, `data/`, `tables/` and
+  `demo/output/` are under CC BY 4.0, in [LICENSE-docs](LICENSE-docs).
 
 ## How it was built
 

@@ -1,0 +1,186 @@
+# Methods
+
+"We" means me and my AI agents. This file lists the evaluation methods behind
+[FINDINGS.md](FINDINGS.md) and says which study used which. Each study is described in
+[STUDIES.md](STUDIES.md), under the same name.
+
+**Not every historical study was registered in advance, rated blind, or amended only before data.**
+Many weren't. The early studies used few of these methods, and some methods appear only late. The
+V4 studies used almost none: no V4 output was ever rated, so none of the rater-side methods applied
+("No efficacy run has occurred."). The table below records what each study did, not what it should
+have done.
+
+The demo in `demo/` shows the method on synthetic data. It doesn't reproduce the historical results,
+and where its rules differ from a study's registered rule, the study's rule is the one described
+here.
+
+## The methods
+
+1. **Freezes by sha256 before any data.** A study's protocol, items, keys and code are fixed in
+   files whose sha256 is recorded before the first scored call; a run refuses to start if they no
+   longer match. Freezes by sha256 are recorded from Stage D on. Earlier studies froze at a code
+   commit, or the sources used show no freeze. Keys became frozen, scored material before E1's
+   scored runs (FINDINGS.md, chapter 5). In V4, code commits, checkpoints and spending grants carried
+   sha256 roots, but none of them was a frozen evaluation protocol. The freeze hashes that exist are
+   in STUDIES.md.
+2. **Hash-coin blinding.** A coin taken from a hash decides which arm's output a rater sees as "A".
+   No historical record used here names a hash coin. The ranking comparison names a coin, and Unit 7
+   used one to set which side each with-Push-back reply appeared on, but neither record says how the
+   coin was made. Other studies were rated "blind" by means they don't state.
+3. **Two rater families, read separately.** Claude raters and GPT raters, from Stage B on; earlier
+   studies used one family, or one rater per document. The studies read each family separately and
+   claim a difference only when both families agree. They didn't register a per-item dispute rule.
+   Two rules settle splits: in Stage D an Opus max adjudicator ruled on the raters' splits on harm,
+   and E1's harm rule needs both families to call an edit harmful.
+4. **A noise allowance modelled on equal arms before data.** Before any data, the protocol models how
+   often its own rule would read a difference between two equal arms, and claims only beyond that.
+   This appears in the ranking comparison, T2, E1, F7 and Unit 7. M0 gave sites fixed an allowance
+   but gave harm none.
+5. **Key audits under rules fixed before results.** A key is the set of planted sites and the
+   scripted test of each repair. Line B's audit was post hoc. Stage B and Stage D ruled on disputed
+   sites under a criterion committed before any ruling ran, with blind model adjudicators, and
+   removals applied to every arm alike.
+6. **Rater-against-script checks.** Where the text alone decides, a script's answer is compared with
+   each rater family's. Line B's site check is the main one; in Stage B, disagreements between the
+   script and the raters raised the key-error candidates.
+7. **The conservative spend ledger.** Every paid call is counted cautiously by default, with the list
+   price and, where recorded, the real bill beside it, and a worst case before the run. In V4, any
+   call whose outcome was unknown was charged at its full reserve. A stop caused by the evaluation's
+   own budget or bound is never counted as the arm's loss: a run cut short "has no reading and is
+   never a loss".
+8. **Amendments, before and after data.** Every amendment is dated with who decided. Amendments
+   written after the data are labelled as such, and the frozen reading stays beside them as the
+   reference.
+
+**Other registered rules.** Harm is a separate gate, not a weight in a score (E1: any edit that both
+families call harmful holds the release). And the noise allowances in E1, F7, Unit 7 and T2 were
+modelled on equal arms before data.
+
+## Which study used which
+
+Rows are the studies in STUDIES.md, oldest first. The V4 rows come from the V4 records; the others
+from the engine-v5 and Matter records.
+
+- **yes:** the record shows the method was used.
+- **partly:** part of it was used; the notes say which part.
+- **no:** the record shows it wasn't used. For V4, "planned only" counts as no.
+- **n/r:** not recorded in the sources used. This isn't a "no".
+- **n/a:** the method doesn't apply.
+
+| Study | Freeze by sha256 | Hash coin | Two families | Allowance before data | Key audit | Script check | Conservative ledger | Amendments |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| V4 qualification runs | partly | no | no | no | no | no | yes | after data |
+| V4 checkpointed run | partly | no | no | no | no | no | yes | after data |
+| V4 forensic review | no | no | no | no | no | no | no (nothing spent) | after data |
+| V4 completion action | partly | no | no | no | no | no | yes, as designed | before data |
+| V4 output calibration | partly | no | no | no | no | no | no (no dispatch) | after data |
+| V4 P4 output reconciliation | partly | no | no | no | no | no | no (no provider calls) | none recorded |
+| V4 funding review | partly | no | no | no | no | no | no (no provider work) | before data |
+| V4 funded rescue diagnostic | partly | no | no | no | no | no | yes | before and after data |
+| V4 completion correction | partly | no | no | no | no | no | no (nothing spent) | after data |
+| V4 planned evidence | no | no | no | no | no | no | no (never run) | none (never run) |
+| Quality comparison | n/r | no | no | n/r | n/r | n/r | n/r | after data |
+| Hardening V1 | n/r | partly | no | n/r | n/r | partly | yes | after data |
+| Hardening V2 | yes | n/r | no | n/r | n/r | n/r | partly | after data |
+| Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
+| Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | n/r |
+| Detection experiment 1 | n/r | partly | no | partly | partly | n/r | yes | n/r |
+| Line B | n/r | partly | partly | no | partly | yes | yes | after data |
+| Stage B/C | n/r | partly | partly | n/r | partly | yes | yes | after data, before rulings |
+| Real-corrections validation | n/r | partly | yes | n/a | n/a | n/a | yes | before data |
+| Stage D | yes | partly | yes | partly | yes | partly | yes | before data; after data, wording only |
+| Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
+| M0 | partly | n/r | yes | partly | n/r | n/r | yes | after data |
+| G0 | n/r | n/r | n/r | n/r | n/r | n/r | partly | n/r |
+| Ranking comparison | partly | partly | partly | yes | n/a | n/r | partly | none after data |
+| Proxy rehearsal | partly | n/r | partly | no | n/a | n/r | yes | after data |
+| T2 | partly | n/r | partly | yes | n/a | partly | yes | after data |
+| E1 run-1 | yes | n/r | yes | yes | partly | n/r | yes | before data; after data |
+| E1 amendment 2 | yes | n/r | yes | yes | partly | n/r | yes | after data |
+| E1 repair rerun | yes | n/r | yes | n/a | n/r | n/r | yes | after data |
+| F7 | yes | partly | yes | yes | partly | n/r | yes | none to the reading |
+| Unit 7 | yes | partly | yes | yes | partly | partly | yes | after F7's data, before its own |
+
+The safeguard diagnosis is left out: it was an operational diagnosis of the model provider's stops,
+not a quality evaluation.
+
+## Notes on the table
+
+**V4.**
+
+- **Freeze, partly:** each capped run bound a code commit, a cap root and a one-use authorization
+  root; the checkpointed run carried checkpoint, admission and grant hashes; the completion action,
+  the output calibration, the reconciliation, the funding review and the correction each carried a
+  grant, checkpoint or catalog hash. None was a frozen evaluation protocol. The funded diagnostic's
+  plan required a freeze before paid execution; its frozen package's hash isn't in the sources used.
+- **The rater-side columns** are "no" throughout: no V4 output was ever rated. The funded diagnostic
+  planned one independent reviewer plus me, and a frozen source-based checklist, but never reached
+  review. The planned evidence named "blinded" rating, a frozen "rooted P1-P5 obligation manifest",
+  independent annotation and a non-inferiority rule, with no margin given in the sources used.
+- **Ledger:** unknown outcomes were charged at the full reserve. The completion action's design
+  said "Every recovery is a distinct rooted and accounted physical attempt", but its spend isn't in
+  the sources used.
+- **Amendments:** the qualification runs' code was corrected after most runs; in the checkpointed
+  run, projections were written for phrases seen in responses, and a bookkeeping field was removed
+  after a failure; the completion action's one-shot semantics were superseded before its grant was
+  used; the calibration lowered its estimates after measuring; the funding review's correction of
+  2026-09-09 came before any funded run; the funded diagnostic's limits were set before data, and new
+  allowances proposed after data were never activated.
+
+**Engine-v5 and Matter.**
+
+- **Quality comparison:** "cost ratios and method descriptions were shown before quality was
+  scored"; "one assessor per document per round"; a source check withdrew the first headline on
+  2026-10-26.
+- **Hardening V1:** "blinded", by a method not stated; "one rater per document". "All 988 rater
+  quotes were machine-checked and found", a check of the raters' quotes, not of their fix verdicts.
+  Its scope was corrected on 2026-10-26.
+- **Hardening V2:** the protocol was frozen at a commit "before any paid evaluation run", and the
+  four held-out documents were "frozen by bytes sha256". Two Claude agents per document, so one
+  family; an independent adjudication was added "after review".
+- **Hardening V2.1:** frozen at a commit "before any paid run". The record declined a change after
+  data: "re-judging it after seeing the result would be fitting the rule to the data".
+- **Phase B screen repeat:** the screen rated itself, with "one model family".
+- **Detection experiment 1:** "two blind Claude raters"; a declared gate, a gain of 3 against a noise
+  limit of 5 per document, declared at a time the sources used don't give; scored on the key audit's
+  corrected key.
+- **Line B:** the key audit's reviewers and re-raters were blind; how the fix ratings were blinded
+  isn't stated. The GPT rater "rated different documents per arm and is undetermined". A fixed
+  development bar stood in for an allowance. The audit was post hoc, under declared briefs.
+- **Stage B/C:** "rated blind by the same raters"; key adjudicators "blind to the arm"; the
+  criterion was "committed before any ruling runs", after the ratings that raised the candidates.
+- **Real-corrections validation:** "after a blind adjudication"; "validated by both model
+  families"; the empty held set was registered "before any Discepta sealed run".
+- **Stage D:** "The rules, frozen before any sealed data"; the engine freeze and the claim gate are
+  recorded by sha256. A family-level sign-flip p is reported; whether it was part of the frozen
+  rules isn't stated. After data, only a wording correction: "too broad".
+- **Returning-author local verification:** an engineering check with synthetic responses at $0.
+- **M0:** "Registered before any M0 data"; no sha256 freeze in the sources used. Harm was read under
+  each family, and an adjudicator ruled one split. Sites fixed had an allowance for the baseline's
+  spread; harm had none. Three amendments came after data.
+- **G0:** its own table gives $0.7884 for 9 runs, against its ledger line's $0.48; the gap isn't
+  explained in the sources used.
+- **Ranking comparison:** "Registered before any data"; no sha256 freeze in the sources used. "No
+  rule, coin, packet or count changed after a result was seen." Two families, each read separately.
+  "That spread is the protocol's measure of chance". It cost $0.8597, on a basis not named, with the
+  raters on subscriptions.
+- **Proxy rehearsal:** registered on 2026-11-18, before the journeys but after the setter's step;
+  "no formula, no modelled figure and no single score". Our planning agent's rulings on the bound
+  stop and on thinking came at a time the sources used don't give.
+- **T2:** registered on 2026-11-20; its rule's model script is identified by sha256; modelled on
+  equal arms before data; a code check of losses on Discepta's arm only; two deviations, with "No
+  number is adjusted", and the crossover not run.
+- **E1 run-1:** re-frozen before any scored call, after the first freeze was found not to hold the
+  keys. Both families read every measure. After data came amendment 2 and the repair ruling.
+- **E1 amendment 2:** a new freeze manifest; itself an after-data amendment.
+- **E1 repair rerun:** a third freeze. No allowance applies: the rule asks only that no edit that
+  both families call harmful remain.
+- **F7:** "frozen before any arm", with its files, by sha256. "Both rater families rated every
+  packet blind", by a method not stated, "with no dispute and no drop". An allowance of 8. Each item
+  was confirmed blind by the other family before use. A money-table error was "found at $0 before any
+  spend".
+- **Unit 7:** its freeze file was held at launch. A coin set which side each with-Push-back reply
+  appeared on, putting it on side A for 7 of the 18 blind-rated items; its method isn't stated. 0
+  disputes. 2 of the 12 right items were counted "by both families' judgment against the key". A key
+  reading stood beside two blind rater readings. Real bills, and a guard against credit draws. The
+  criterion was amended after F7's data and before Unit 7's own.
