@@ -14,7 +14,8 @@ Document Agents: What Our Evaluations Changed". -->
 This repository is the evaluation record of Discepta, a product that stress-tests and repairs
 consequential documents with AI agents. I built Discepta and evaluated it over successive
 architectures; "we" means me and my AI agents. Many of the evaluations said "no" about my own
-product. They are published as registered, losses included.
+product. They are published as recorded, losses included; STUDIES.md says which studies were
+registered in advance.
 
 ## What's here
 
@@ -33,37 +34,43 @@ product. They are published as registered, losses included.
 
 ## Findings
 
-The full record is in [FINDINGS.md](FINDINGS.md); each study is in [STUDIES.md](STUDIES.md); the
-methods, and which study used which, are in [METHODS.md](METHODS.md). Every rater was a model: no
-lawyer or other practitioner rated anything. Readings are quoted in their registered words, and harm
-is two measures, never blended: harmful changes, and problems a change introduced.
+[FINDINGS.md](FINDINGS.md) tells the studies that changed the product. [STUDIES.md](STUDIES.md)
+has every study in the records I used, and says how they were chosen. [METHODS.md](METHODS.md) has
+the methods, and which study used which. The [glossary](FINDINGS.md#glossary) explains the study
+names, the reading words and the measures. Every rater was a model: no lawyer or other practitioner
+rated anything. Readings are quoted in the records' own words, and harm is two measures, never
+blended: harmful changes, and problems a change introduced. Each row below carries its chapter's
+main caveats; the chapters have the rest.
 
 | Headline result | Population |
 | --- | --- |
-| **V4 never finished a review.** None of 33 capped runs got past its fourth stage, no run produced a dossier, and quality was never measured: "No efficacy run has occurred." The V4 runs recorded at least $250.096710, at frozen rates with reserves; these are not invoices. | One pilot document, 2026-08-21 to 2026-09-11 |
-| **Stage D: "no advantage".** Discepta's staged engine against plain agents read "inconclusive" against GPT high and GPT high plus a check, and "no advantage" against a merge of two models. Capability work on the pipeline stopped, and the product became one agent loop. | Five sealed deal sets, 33 valid sites; Discepta one run per set |
-| **E1, like for like.** Frozen reading: Discepta-GPT against a GPT chat 0–0; Discepta-Opus against an Opus chat 1–8, the chat ahead. An amendment written after the data reads Discepta-GPT 4–0, all on one development family whose prompts were tuned on it; the frozen reading stays the reference. The model question: "no reading". | Two development families and one fresh contract, which gave no GPT reading; 55 cells per comparison; chance alone gives 13–37 "ahead" cells of 110 (modelled) |
-| **Fixes and harm, kept apart.** Plain Opus at max fixed 19 of 22 planted problems, with 4 of 66 changes harmful and 14 and 13 introduced material problems; Discepta's delivered text fixed 16, with 0 of 47 harmful and none introduced. The matched pair read "a trade"; the GPT rater, "undetermined". | Line B: three development documents, one run per arm, two Claude raters |
-| **Discepta's own screen removed two valid repairs**, along with every harmful change in its draft, and it wasn't stable: run again, it ruled 4 of 52 change sets differently. | Line B, one run; 52 repeated change sets |
-| **The answer key was wrong.** 17 of 50 keyed sites in Stage D proved invalid. Where text alone decides, the raters agreed with a script on 107 of 107 sites (Claude) and 73 of 73 (GPT). | Stage D's five sealed sets; line B's two rated sets |
-| **Returning authors: no ranking.** T2, Discepta against a chat on a returning author's contract, read "inconclusive" under both rater families; its verdict is "no reading". A proxy rehearsal's two families "support no ranking of the routes". | T2: one contract, one author (me); the rehearsal: two development families |
-| **Push back.** F7, against a plain chat: "a pass on both pairs", which shows no large shortfall, not equivalence. Unit 7, scripted authors with and without Push back: "better" in all three readings; not Discepta against a chat, and not time saved. | 28 constructed items, one run per item |
+| **V4 never documented a finished review.** None of 33 capped qualification runs got past its fourth stage, and no completed dossier is documented in the records I used; the completion action's outcome is unrecorded. Quality was never measured: "No efficacy run has occurred." My sum of recorded liabilities is at least $250.096710, at frozen rates with reserves, not invoices, and without the completion action's unrecorded spend. | The qualification runs: one pilot document; the later actions' documents unconfirmed; 2026-08-21 to 2026-09-11 |
+| **Stage D: "no advantage".** Discepta's staged engine read "inconclusive" against GPT high and against GPT high plus a check, and "no advantage" against a merge of two models. Discepta cost $9.42 list per sealed run, about 25 times GPT high's $0.37 a run in Stage B (my arithmetic); Stage B's own table gives $0.38, and the records don't reconcile the cent. Capability work on the pipeline stopped, and the product became one agent loop. | Five sealed deal sets; 33 valid sites after 17 of 50 were ruled invalid; Discepta one run per set; the held-out set of real corrections empty |
+| **M0: "regression flagged".** The new loop against the plain agent it replaced: sites fixed 44.5 against the baseline's 44, and "regression flagged" on harm, which the M0 records give as one measure without saying which of the two. Against the registered baseline sample alone, the loop's harm was 2 in 14 runs against 1 in 14 (Claude raters) and 1 in 14 against 0 in 14 (GPT rater). I closed the flag "by [my] ruling, not by a rule of this protocol", in an amendment "Written after the data it rests on". | 14 loop runs; a registered baseline sample of 14 plain-agent runs, and a second sample of 13 added after the flag |
+| **E1, like for like.** The frozen reading is the reference. Discepta-Opus against an Opus chat: 1–8, the chat ahead; seven of those nine cells, six of the chat's and Discepta-Opus's one, rest on the Claude raters alone (my count). Discepta-GPT against a GPT chat: 0–0, but every one of its cells lacks a draft, so the 0–0 is unreadable, not a tie (my count). An amendment written after the data reads Discepta-GPT 4–0, all on one development family, which was used to develop both arms' instructions. Of the 6 edits any rater family called harmful, 4 were Discepta-Opus's and 2 the chats'. On the fresh contract both Discepta-GPT runs failed to finish within Discepta's own prompt bound: no reading, and not excused. The model question: "no reading". | Two development families and one fresh contract; 55 cells per comparison; chance alone gives 13–37 "ahead" cells of 110 (modelled), and run-1 read 9, below that band |
+| **Line B: fixes and harm, kept apart.** The record's matched pair, plain Opus at high against Discepta delivered: 17 against 16 fixed, 1 of 50 against 0 of 47 changes harmful, 5/4 against 0 introduced material problems; "a trade" under the two Claude raters, "undetermined" under the GPT rater. Outside the pair, plain Opus at max fixed 19, with 4 of 66 harmful and 14/13 introduced. A plain GPT arm worked from the Opus list. No registration for Line B appears in the records I used. | Three development documents, 22 planted problems; one run per arm; two Claude raters and a GPT rater |
+| **Discepta's own screen removed two valid repairs**, along with every harmful change in its draft. Run again in a separate study, it ruled 4 of 52 change sets differently. | Line B: one run, Opus inside. The repeat: the Phase B screen repeat, GPT inside, rated by the screen itself; one model family |
+| **The answer key was wrong.** 17 of 50 keyed sites in Stage D proved invalid. Where text alone decides, both Claude raters agreed with a script on 107 of 107 repair sites, and the GPT rater on 73 of 73; on one decoy edited only in capitalization, both Claude raters disagreed with the script. | Stage D's five sealed deal sets; Line B's two rated sets |
+| **Returning authors: no ranking.** T2, Discepta against a chat on my own contract: quality "inconclusive" under both rater families, and the verdict "no reading". It leaned to the chat: under both families the chat scored better on average, and the chat took about half Discepta's active time; Discepta ran first, so the chat worked a contract I already knew. A proxy rehearsal's two families, one stopped at a prompt bound whose owner the records don't settle, "support no ranking of the routes". | T2: one contract, one author (me), Discepta and the chat on different models; the rehearsal: two development families |
+| **Push back.** F7, against a plain chat on the same model: "a pass on both pairs", which "doesn't show that the skill is as good"; modelled, "a skill that holds 0.30 less often fails only about half the time"; the GPT pair "leans toward the chat". Unit 7, scripted authors with and without Push back: "better" in all three readings, under a criterion rewritten after F7's results. By the key it can't win on the 12 right items, and its wins on the 16 wrong items "follow from the lens's stance by design". Not Discepta against a chat, and not time saved. | 28 constructed items on four documents, one run per item |
 | **A finding became a safeguard.** An edit both rater families called harmful traced to "Use recommended draft" adopting a choice the brief didn't settle. That action now leaves such choices to the author, and a rerun met the harm rule, which "doesn't make the new first pass "safe"". | One rerun draft, on one development family |
 
 ## Run the demo
 
 The demo shows the judging method on synthetic data. It does not reproduce the historical results.
-It follows the judging rules the studies registered before their data: E1, F7, Unit 7, T2 and
-Stage D. It needs Python 3.11 or newer and nothing else: no packages, no network, no model calls,
-no cost. From the repository root:
+Some of its rules follow rules that a study registered before its data, and each step below names
+the study. Others are the demo's own illustration: no record names a hash coin, and most records say
+only that rating was blind, not how (METHODS.md). It needs Python 3.11 or newer and nothing else:
+no packages, no network, no model calls, no cost. From the repository root:
 
 ```
 python3 -m demo run
 ```
 
-The run takes about ten seconds, most of it the equal-arms check. It prints a short report, the
-same text as `demo/output/report.txt`, and writes its tables to `demo/output/`. A fresh run
-reproduces the committed files byte for byte. `python3 -m demo --help` lists the commands.
+The run takes under a minute, most of it the equal-arms check. It writes its tables and a short
+report to `demo/output/`. It prints the same report, with two lines about the freeze before it and
+one line naming the output folder after it. A fresh run reproduces the committed files byte for
+byte. `python3 -m demo --help` lists the commands.
 
 Two synthetic arms are compared, a baseline and a candidate. A reading says whether the candidate
 is better or worse than the baseline, or that the evidence is inconclusive. What the run shows, in
@@ -73,14 +80,20 @@ order:
    equal-arms check go into `demo/output/manifest.json`, and its sha256 into `manifest.sha256`,
    before any rating. Rating starts only if the manifest still hashes to the frozen digest. To see a
    refusal, run `python3 -m demo freeze --out scratch`, change any byte of
-   `scratch/manifest.json`, then run `python3 -m demo rate --out scratch`.
+   `scratch/manifest.json`, then run `python3 -m demo rate --out scratch`. The demo stores the
+   digest next to the manifest, so anyone who can change one can change both: a freeze proves
+   something only if its digest was published, somewhere the raters can't change it, before any
+   rating. `python3 -m demo rate --digest <sha256>` checks the manifest against a digest published
+   elsewhere.
 2. **Runs cut short.** A run that the evaluation's own limit stops has no reading and is never a
    loss for its arm. It is listed with its reason (`cut_short.csv`), never dropped. The synthetic
-   set has one such run.
-3. **Hash-coin blinding.** For each item, a coin taken from the sha256 of the published salt and the
-   item id decides which arm is shown as "A". The salt is in the manifest, so anyone can recompute
-   every coin (`blinding.csv`). Raters see only a packet: the document and two outputs labelled A and
-   B. The key is applied once every rating slot holds a rating or a recorded failure, not before.
+   set has one such run. A stop at the product's own bound would still have no reading, but it
+   would be the product's failure, not excused (METHODS.md).
+3. **Hash-coin blinding,** the demo's illustration. For each item, a coin taken from the sha256 of
+   the published salt and the item id decides which arm is shown as "A". The salt is in the
+   manifest, so anyone can recompute every coin (`blinding.csv`). Raters see only a packet: the
+   document and two outputs labelled A and B. The key is applied once every rating slot holds a
+   rating or a recorded failure, not before.
 4. **Two rater families.** Two scripted, deterministic raters stand in for two model families. Each
    says which output it prefers, or neither, and separately calls each edit it judges harmful. One
    is stricter on harm and on findings that are not real problems; the other weighs completeness
@@ -96,7 +109,8 @@ order:
    reading.
 7. **The harm gate.** As E1 registered, harm is a gate, not a weight: if both families call the same
    candidate edit harmful, a "better" reading is held, whatever the counts (`harm.csv`). The gate
-   acts on the families' calls; no rater sees the synthetic truth.
+   acts on the families' calls. The scripted raters simulate each family's noisy perception of the
+   synthetic truth; blinding hides which arm is which, not the truth.
 8. **A noise allowance modelled before data.** Before any rating, the whole rule runs on 1,000
    synthetic sets with equal arms, and its false alarms are counted (`false_alarms.csv` and the
    figure below). E1, F7, Unit 7 and T2 each modelled their allowance on equal arms before data.

@@ -18,24 +18,30 @@ here.
 
 1. **Freezes by sha256 before any data.** A study's protocol, items, keys and code are fixed in
    files whose sha256 is recorded before the first scored call; a run refuses to start if they no
-   longer match. Freezes by sha256 are recorded from Stage D on. Earlier studies froze at a code
-   commit, or the sources used show no freeze. Keys became frozen, scored material before E1's
-   scored runs (FINDINGS.md, chapter 5). In V4, code commits, checkpoints and spending grants carried
-   sha256 roots, but none of them was a frozen evaluation protocol. The freeze hashes that exist are
-   in STUDIES.md.
+   longer match. Freezes by sha256 appear before Stage D: Hardening V2's four held-out documents
+   were "frozen by bytes sha256". Other early studies froze at a code commit, or the sources used
+   show no freeze. Keys became frozen, scored material before E1's scored runs (FINDINGS.md,
+   chapter 5). In V4, code commits, checkpoints and spending grants carried sha256 roots, but none
+   of them was a frozen evaluation protocol. The freeze hashes that exist are in STUDIES.md.
 2. **Hash-coin blinding.** A coin taken from a hash decides which arm's output a rater sees as "A".
    No historical record used here names a hash coin. The ranking comparison names a coin, and Unit 7
    used one to set which side each with-Push-back reply appeared on, but neither record says how the
-   coin was made. Other studies were rated "blind" by means they don't state.
+   coin was made. Other studies were rated "blind" by means they don't state. The hash coin is the
+   demo's illustration, not a method the studies registered.
 3. **Two rater families, read separately.** Claude raters and GPT raters, from Stage B on; earlier
    studies used one family, or one rater per document. The studies read each family separately and
-   claim a difference only when both families agree. They didn't register a per-item dispute rule.
+   mostly claim a difference only when both families agree. In practice, two studies also counted
+   readings that rest on the Claude raters alone. E1 counted a cell "ahead" under either family: in
+   its Discepta-Opus comparison, seven of the nine "ahead" cells, six of the chat's 8 and
+   Discepta-Opus's 1, are Claude-only (my count). And Line B's "a trade" is the Claude raters'
+   reading; the GPT rater was "undetermined". They didn't register a per-item dispute rule.
    Two rules settle splits: in Stage D an Opus max adjudicator ruled on the raters' splits on harm,
    and E1's harm rule needs both families to call an edit harmful.
 4. **A noise allowance modelled on equal arms before data.** Before any data, the protocol models how
    often its own rule would read a difference between two equal arms, and claims only beyond that.
-   This appears in the ranking comparison, T2, E1, F7 and Unit 7. M0 gave sites fixed an allowance
-   but gave harm none.
+   This appears in T2, E1, F7 and Unit 7. The ranking comparison, registered before data, measured
+   its allowance from the chats' own spread between their two runs instead of modelling it. M0 gave
+   sites fixed an allowance for the baseline's spread but gave harm none.
 5. **Key audits under rules fixed before results.** A key is the set of planted sites and the
    scripted test of each repair. Line B's audit was post hoc. Stage B and Stage D ruled on disputed
    sites under a criterion committed before any ruling ran, with blind model adjudicators, and
@@ -45,10 +51,16 @@ here.
    script and the raters raised the key-error candidates.
 7. **The conservative spend ledger.** Every paid call is counted cautiously by default, with the list
    price and, where recorded, the real bill beside it, and a worst case before the run. In V4, any
-   call whose outcome was unknown was charged at its full reserve. A stop caused by the evaluation's
-   own budget or bound is never counted as the arm's loss: a run cut short "has no reading and is
-   never a loss".
-8. **Amendments, before and after data.** Every amendment is dated with who decided. Amendments
+   call whose outcome was unknown was charged at its full reserve.
+8. **Cut-short runs.** Only a stop caused by the evaluation's own budget or limit is never the arm's
+   loss. A stop at the product's own bound, its configured turn or token limits or its own design,
+   is the product failing to finish: the run still has no reading, but it is not excused. Where the
+   records can't tell whose bound stopped a run, I say so. Two historical rulings excused such
+   stops: E1's frozen rule, "A draft E1 cut short has no reading and is never a loss for its model",
+   applied to Discepta-GPT's stops at Discepta's own 120,000-token bound; and the proxy rehearsal's
+   ruling that its stop was "a defect of the harness, never Discepta's loss", at a 150,000-token
+   bound whose owner the records don't settle. FINDINGS.md reports both under this rule.
+9. **Amendments, before and after data.** Every amendment is dated with who decided. Amendments
    written after the data are labelled as such, and the frozen reading stays beside them as the
    reference.
 
@@ -67,7 +79,10 @@ from the engine-v5 and Matter records.
 - **n/r:** not recorded in the sources used. This isn't a "no".
 - **n/a:** the method doesn't apply.
 
-| Study | Freeze by sha256 | Hash coin | Two families | Allowance before data | Key audit | Script check | Conservative ledger | Amendments |
+In the blinding column, no record names a hash coin. "Coin, method n/r" means a record names a coin
+but not how it was made; "blinded, method n/r" means the record says only that rating was blind.
+
+| Study | Freeze by sha256 | Blinding | Two families | Allowance before data | Key audit | Script check | Conservative ledger | Amendments |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | V4 qualification runs | partly | no | no | no | no | no | yes | after data |
 | V4 checkpointed run | partly | no | no | no | no | no | yes | after data |
@@ -80,26 +95,26 @@ from the engine-v5 and Matter records.
 | V4 completion correction | partly | no | no | no | no | no | no (nothing spent) | after data |
 | V4 planned evidence | no | no | no | no | no | no | no (never run) | none (never run) |
 | Quality comparison | n/r | no | no | n/r | n/r | n/r | n/r | after data |
-| Hardening V1 | n/r | partly | no | n/r | n/r | partly | yes | after data |
+| Hardening V1 | n/r | blinded, method n/r | no | n/r | n/r | partly | yes | after data |
 | Hardening V2 | yes | n/r | no | n/r | n/r | n/r | partly | after data |
 | Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
 | Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | n/r |
-| Detection experiment 1 | n/r | partly | no | partly | partly | n/r | yes | n/r |
-| Line B | n/r | partly | partly | no | partly | yes | yes | after data |
-| Stage B/C | n/r | partly | partly | n/r | partly | yes | yes | after data, before rulings |
-| Real-corrections validation | n/r | partly | yes | n/a | n/a | n/a | yes | before data |
-| Stage D | yes | partly | yes | partly | yes | partly | yes | before data; after data, wording only |
+| Detection experiment 1 | n/r | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
+| Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | after data |
+| Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | after data, before rulings |
+| Real-corrections validation | n/r | blinded, method n/r | yes | n/a | n/a | n/a | yes | before data |
+| Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | before data; after data, wording only |
 | Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
 | M0 | partly | n/r | yes | partly | n/r | n/r | yes | after data |
 | G0 | n/r | n/r | n/r | n/r | n/r | n/r | partly | n/r |
-| Ranking comparison | partly | partly | partly | yes | n/a | n/r | partly | none after data |
+| Ranking comparison | partly | coin, method n/r | partly | partly: measured, not modelled | n/a | n/r | partly | none after data |
 | Proxy rehearsal | partly | n/r | partly | no | n/a | n/r | yes | after data |
 | T2 | partly | n/r | partly | yes | n/a | partly | yes | after data |
 | E1 run-1 | yes | n/r | yes | yes | partly | n/r | yes | before data; after data |
 | E1 amendment 2 | yes | n/r | yes | yes | partly | n/r | yes | after data |
 | E1 repair rerun | yes | n/r | yes | n/a | n/r | n/r | yes | after data |
-| F7 | yes | partly | yes | yes | partly | n/r | yes | none to the reading |
-| Unit 7 | yes | partly | yes | yes | partly | partly | yes | after F7's data, before its own |
+| F7 | yes | blinded, method n/r | yes | yes | partly | n/r | yes | none to the reading |
+| Unit 7 | yes | coin, method n/r | yes | yes | partly | partly | yes | after F7's data, before its own |
 
 The safeguard diagnosis is left out: it was an operational diagnosis of the model provider's stops,
 not a quality evaluation.
@@ -137,7 +152,7 @@ not a quality evaluation.
   Its scope was corrected on 2026-10-26.
 - **Hardening V2:** the protocol was frozen at a commit "before any paid evaluation run", and the
   four held-out documents were "frozen by bytes sha256". Two Claude agents per document, so one
-  family; an independent adjudication was added "after review".
+  family; a separate adjudication was added "after review".
 - **Hardening V2.1:** frozen at a commit "before any paid run". The record declined a change after
   data: "re-judging it after seeing the result would be fitting the rule to the data".
 - **Phase B screen repeat:** the screen rated itself, with "one model family".
@@ -150,7 +165,7 @@ not a quality evaluation.
 - **Stage B/C:** "rated blind by the same raters"; key adjudicators "blind to the arm"; the
   criterion was "committed before any ruling runs", after the ratings that raised the candidates.
 - **Real-corrections validation:** "after a blind adjudication"; "validated by both model
-  families"; the empty held set was registered "before any Discepta sealed run".
+  families"; the empty held-out set was registered "before any Discepta sealed run".
 - **Stage D:** "The rules, frozen before any sealed data"; the engine freeze and the claim gate are
   recorded by sha256. A family-level sign-flip p is reported; whether it was part of the frozen
   rules isn't stated. After data, only a wording correction: "too broad".
@@ -162,11 +177,11 @@ not a quality evaluation.
   explained in the sources used.
 - **Ranking comparison:** "Registered before any data"; no sha256 freeze in the sources used. "No
   rule, coin, packet or count changed after a result was seen." Two families, each read separately.
-  "That spread is the protocol's measure of chance". It cost $0.8597, on a basis not named, with the
-  raters on subscriptions.
-- **Proxy rehearsal:** registered on 2026-11-18, before the journeys but after the setter's step;
-  "no formula, no modelled figure and no single score". Our planning agent's rulings on the bound
-  stop and on thinking came at a time the sources used don't give.
+  Its allowance was measured, not modelled: "That spread is the protocol's measure of chance". It
+  cost $0.8597, on a basis not named, with the raters on subscriptions.
+- **Proxy rehearsal:** registered on 2026-11-18, before its runs but after one step the record calls
+  the "setter's step"; "no formula, no modelled figure and no single score". Our planning agent's
+  rulings on the bound stop and on thinking came at a time the sources used don't give.
 - **T2:** registered on 2026-11-20; its rule's model script is identified by sha256; modelled on
   equal arms before data; a code check of losses on Discepta's arm only; two deviations, with "No
   number is adjusted", and the crossover not run.
@@ -182,5 +197,5 @@ not a quality evaluation.
 - **Unit 7:** its freeze file was held at launch. A coin set which side each with-Push-back reply
   appeared on, putting it on side A for 7 of the 18 blind-rated items; its method isn't stated. 0
   disputes. 2 of the 12 right items were counted "by both families' judgment against the key". A key
-  reading stood beside two blind rater readings. Real bills, and a guard against credit draws. The
+  reading stood beside two blind rater readings. Real bills, and a monitor against credit draws. The
   criterion was amended after F7's data and before Unit 7's own.
