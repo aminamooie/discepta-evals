@@ -586,15 +586,26 @@ Where a record names no basis, the entry says so.
 - **Dates:** 2026-11-04.
 - **Question:** can real corrective amendments (the record's "post-cutoff corrections") form a
   held-out test set?
-- **Set:** "The 10 distinct post-cutoff corrections were validated by both model families inside
-  the hardened barrier." "1 is kept". Amendment 1's split put the one kept correction in the
-  development split, which left the held-out set empty.
+- **Set:** corrective amendments filed on SEC EDGAR, the US Securities and Exchange Commission's
+  public filing system. The harvest searched for them with the terms "scrivener's error", "clerical
+  error" and "inadvertently", "filed after June 2026, after Opus 5.5's training cutoff"; "GPT's
+  cutoff is checked before use". Each item is "the set as it stood before the correction, 60K
+  tokens or less", and the target was "about 18 sets, split before any run". "The 10 distinct
+  post-cutoff corrections were validated by both model families inside the hardened barrier."
+  "1 is kept". Amendment 1's split put the one kept correction in the development split, which
+  left the held-out set empty. METHODS.md says how the filings were found, downloaded, vetted and
+  selected.
+- **Scoring:** validators from each model family "first derive the issue blind, from the set and
+  the location", and "only then do they see the amendment"; "only errors the set establishes on its
+  own are kept".
 - **Registered result:** its brief was one of the three frozen "before any Bundle Intelligence
   design note or code", and its results follow "the rules as written (none relaxed)". As recorded:
   "Real corrective amendments mostly fix what the documents alone do not establish".
 - **Cost:** $36.3303 conservative, $25.8562 list.
 - **Limits:** with the held-out set empty, "beats generic AI here" was out of Stage D's reach.
-- **Source record:** ENSEMBLE_PROGRESS_LEDGER_V1.md (the real-corrections entries).
+- **Source record:** ENSEMBLE_PROGRESS_LEDGER_V1.md (the real-corrections entries);
+  ENSEMBLE_PLAN_V1.md (the real-corrections set); HARD_SET_RULES_V1.md (§2);
+  REAL_DEFECT_VALIDATION_BRIEF_V1.md.
 
 ### 20. Safeguard diagnosis: why the provider's safeguard stopped launches
 

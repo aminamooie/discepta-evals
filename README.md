@@ -23,7 +23,7 @@ registered in advance.
 | --- | --- |
 | `FINDINGS.md` | The findings, in twelve chapters, each in the same order: the question, the comparison, the finding, the product decision, and what's still uncertain. |
 | `STUDIES.md` | One entry per study, oldest first: dates, set, scoring, freeze hash, registered result, cost and limits. |
-| `METHODS.md` | The evaluation methods, and a table of which study used which. |
+| `METHODS.md` | The evaluation methods, how document sets were built from SEC EDGAR filings, and a table of which study used which. |
 | `demo/` | An offline demonstration of the judging protocol on synthetic data. Standard library only. |
 | `demo/output/` | The demo's frozen manifest, its CSV tables and its report, as a fresh run writes them. |
 | `data/` | Sanitized aggregate CSVs behind the findings, each opening with its population and basis, plus one synthetic example. |
