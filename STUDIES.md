@@ -592,20 +592,24 @@ Where a record names no basis, the entry says so.
   cutoff is checked before use". Each item is "the set as it stood before the correction, 60K
   tokens or less", and the target was "about 18 sets, split before any run". "The 10 distinct
   post-cutoff corrections were validated by both model families inside the hardened barrier."
-  "1 is kept". Amendment 1's split put the one kept correction in the development split, which
-  left the held-out set empty. METHODS.md says how the filings were found, downloaded, vetted and
-  selected.
+  Only one of the ten candidates qualified under the document-only inclusion rules: "1 is kept".
+  Amendment 1's split put it in the development split, which left the held-out set empty.
+  METHODS.md says how the filings were found, downloaded, vetted and selected.
 - **Scoring:** validators from each model family "first derive the issue blind, from the set and
   the location", and "only then do they see the amendment"; "only errors the set establishes on its
   own are kept".
 - **Registered result:** its brief was one of the three frozen "before any Bundle Intelligence
   design note or code", and its results follow "the rules as written (none relaxed)". As recorded:
-  "Real corrective amendments mostly fix what the documents alone do not establish".
-- **Cost:** $36.3303 conservative, $25.8562 list.
+  "In 4 items both validators judged the location defective blind, but after seeing the correction
+  they classed the error RA, NOT-VISIBLE or excluded it. Real corrective amendments mostly fix what
+  the documents alone do not establish".
+- **Cost:** the validation itself isn't priced in the records used. The ledger's line for the one
+  kept correction, $36.3303 conservative and $25.8562 list, paid for four Discepta development runs
+  on that item, not for the validation.
 - **Limits:** with the held-out set empty, "beats generic AI here" was out of Stage D's reach.
-- **Source record:** ENSEMBLE_PROGRESS_LEDGER_V1.md (the real-corrections entries);
-  ENSEMBLE_PLAN_V1.md (the real-corrections set); HARD_SET_RULES_V1.md (§2);
-  REAL_DEFECT_VALIDATION_BRIEF_V1.md.
+- **Source record:** ENSEMBLE_PROGRESS_LEDGER_V1.md (the real-corrections entries, and the first
+  paid Discepta runs for the cost line); ENSEMBLE_PLAN_V1.md (the real-corrections set);
+  HARD_SET_RULES_V1.md (§2); REAL_DEFECT_VALIDATION_BRIEF_V1.md.
 
 ### 20. Safeguard diagnosis: why the provider's safeguard stopped launches
 

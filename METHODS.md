@@ -106,19 +106,24 @@ filings nor any list of them is in this repository, because some of them feed se
 - **Select.**
   - Real corrections: the target was "about 18 sets, split before any run", about 4 for development
     and about 14 held out, and only the held-out ones count toward a claim (HARD_SET_RULES_V1.md,
-    §2). "The 10 distinct post-cutoff corrections were validated by both model families"; "1 is
-    kept", "after a blind adjudication". The other 9 were excluded: AD 1, RA 1, NOT-VISIBLE 2,
-    "validators differing on a class other than R" 3, "R but not kept after adjudication" 1, and
-    "an exclude reason given by both" 1. The registered split put the kept one in the development
-    set, which left the held-out set empty (ENSEMBLE_PROGRESS_LEDGER_V1.md; STUDIES.md, entry 19).
-  - Stage D's deal sets: the harvest's census counted "71 families across 56 filers", a family being
-    one real transaction of 3–4 members. The census found almost no family that fit both the
-    original composition and the original size band. So, before any family was seeded, Amendment 5
-    of the hard-set rules widened the band to 14,000–26,000 tokens, replacing 18,000–22,000, and let
-    a schedule or exhibit inside the base filing count as a member. It named 2 development families,
-    one of them drawn at random, and pooled every other confirmed candidate in the band that shares
-    no filer or transaction with those 2 as sealed families, to be seeded and run in a drawn order
-    (HARD_SET_RULES_V1.md, Amendment 5). Stage D ran five (STUDIES.md, entry 21).
+    §2). "The 10 distinct post-cutoff corrections were validated by both model families". Only one
+    of the ten candidates qualified under the document-only inclusion rules: "1 is kept", "after a
+    blind adjudication". The other 9 were excluded: AD 1, RA 1, NOT-VISIBLE 2, "validators
+    differing on a class other than R" 3, "R but not kept after adjudication" 1, and "an exclude
+    reason given by both" 1. "In 4 items both validators judged the location defective blind, but
+    after seeing the correction they classed the error RA, NOT-VISIBLE or excluded it." The
+    registered split put the kept one in the development set, which left the held-out set empty
+    (ENSEMBLE_PROGRESS_LEDGER_V1.md; STUDIES.md, entry 19).
+  - Stage D's deal sets were in the corpus plan from the start, beside the real corrections
+    (ENSEMBLE_PROGRESS_LEDGER_V1.md; HARD_SET_RULES_V1.md, §2). The harvest's census counted
+    "71 families across 56 filers", a family being one real transaction of 3–4 members. The census
+    found almost no family that fit both the original composition and the original size band. So,
+    before any family was seeded, Amendment 5 of the hard-set rules widened the band to
+    14,000–26,000 tokens, replacing 18,000–22,000, and let a schedule or exhibit inside the base
+    filing count as a member. It named 2 development families, one of them drawn at random, and
+    pooled every other confirmed candidate in the band that shares no filer or transaction with
+    those 2 as sealed families, to be seeded and run in a drawn order (HARD_SET_RULES_V1.md,
+    Amendment 5). Stage D ran five (STUDIES.md, entry 21).
   - Under the plan, the evaluation agents get "no open internet", "because the corrections are
     public": their web tools are off, and a fetch of an sec.gov page and of an arbitrary site "must
     fail" (ENSEMBLE_PLAN_V1.md).
