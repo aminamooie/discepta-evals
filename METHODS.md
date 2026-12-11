@@ -75,7 +75,7 @@ modelled on equal arms before data.
 
 ## Document sets from SEC EDGAR
 
-The real corrections of the real-corrections validation and Stage D's deal sets were built from
+The real corrections (STUDIES.md, entry 19) and Stage D's deal sets (entry 21) were built from
 public filings on SEC EDGAR, the US Securities and Exchange Commission's filing system. Neither the
 filings nor any list of them is in this repository, because some of them feed sealed test sets.
 
@@ -84,37 +84,41 @@ filings nor any list of them is in this repository, because some of them feed se
   (ENSEMBLE_PLAN_V1.md).
 - **Download.** The fetch tool, edgar-fetch.mjs, was "the only network path" (edgar-harvest.ts).
   It "fetches each from sec.gov hosts only, sequentially at no more than 8 requests a second, with
-  the declared User-Agent, and saves the raw bytes" as untrusted data. It refuses any request that
-  isn't encrypted or isn't to those hosts, and saves nothing from a response redirected off
+  the declared User-Agent, and saves the raw bytes" as untrusted data. It refuses any unencrypted
+  request and any request to another host, and saves nothing from a response redirected off
   sec.gov. Its User-Agent names a declared organisation and contact email, as SEC's fair-access
   policy asks (edgar-fetch.mjs). The plan's ceiling was 10 requests a second (ENSEMBLE_PLAN_V1.md).
-  A second tool, at "\$0, no model calls", "never touches the network": it writes the request lists
-  and reads the saved bytes as text, and because the corrections are answer material, "stdout
-  carries counts only" (edgar-harvest.ts). No committed record states the harvest's size, so I
-  counted it from its folders on 2026-12-11 (UTC): 6,290 saved files, search and index pages among
-  them, about 1.7 GiB, and 13 request lists (my count). A later corpus-recovery fetch, on
-  2026-11-09, saved 45 of 45 leads (12.5 MB); the ledger records it as "a separately registered
-  cohort with the lowest priority", "not yet assembled or qualified"
-  (ENSEMBLE_PROGRESS_LEDGER_V1.md).
+  A second tool, at "\$0, no model calls", "never touches the network": it writes the request
+  lists and reads the saved bytes as text, and because the corrections are answer material,
+  "stdout carries counts only" (edgar-harvest.ts). No committed record states the harvest's size,
+  so I counted it from its folders on 2026-12-11 (UTC): 6,290 saved files, search and index pages
+  among them, about 1.7 GiB, and 13 request lists. A later corpus-recovery fetch, on 2026-11-09,
+  saved 45 of 45 leads (12.5 MB); the ledger records it as "a separately registered cohort with
+  the lowest priority", "not yet assembled or qualified" (ENSEMBLE_PROGRESS_LEDGER_V1.md).
 - **Vet.** Two steps: validators from each model family "first derive the issue blind, from the set
-  and the location", and "only then do they see the amendment" (ENSEMBLE_PLAN_V1.md). An item is
-  kept only when both validators put it in the validation brief's class R after the second step,
-  "with a `same` or `partly` match"; "RA, AD and NOT-VISIBLE items are recorded with their reasons
-  and excluded from recall denominators". Where one correction repeats across counterparties, one
-  item is drawn before validation and the others are excluded as "duplicate correction (cluster)"
-  (REAL_DEFECT_VALIDATION_BRIEF_V1.md and its Amendment 2).
+  and the location", and "only then do they see the amendment"; "only errors the set establishes on
+  its own are kept" (ENSEMBLE_PLAN_V1.md). An item is kept only when both validators put it in the
+  validation brief's class R after the second step, "with a `same` or `partly` match"; "RA, AD and
+  NOT-VISIBLE items are recorded with their reasons and excluded from recall denominators". Where
+  one correction repeats across counterparties, one item is drawn before validation and the others
+  are excluded as "duplicate correction (cluster)" (REAL_DEFECT_VALIDATION_BRIEF_V1.md and its
+  Amendment 2).
 - **Select.**
   - Real corrections: the target was "about 18 sets, split before any run", about 4 for development
     and about 14 held out, and only the held-out ones count toward a claim (HARD_SET_RULES_V1.md,
     §2). "The 10 distinct post-cutoff corrections were validated by both model families"; "1 is
-    kept", and the registered split put it in the development set, which left the held-out set
-    empty (ENSEMBLE_PROGRESS_LEDGER_V1.md; STUDIES.md, entry 19).
+    kept", "after a blind adjudication". The other 9 were excluded: AD 1, RA 1, NOT-VISIBLE 2,
+    "validators differing on a class other than R" 3, "R but not kept after adjudication" 1, and
+    "an exclude reason given by both" 1. The registered split put the kept one in the development
+    set, which left the held-out set empty (ENSEMBLE_PROGRESS_LEDGER_V1.md; STUDIES.md, entry 19).
   - Stage D's deal sets: the harvest's census counted "71 families across 56 filers", a family being
-    one real transaction. Before any family was seeded, Amendment 5 of the hard-set rules set a band
-    of 14,000–26,000 tokens and 3–4 members a family, took 2 development families, and pooled the
-    other confirmed candidates in the band, sharing no filer or transaction with those 2, as sealed
-    families to be seeded and run in a drawn order (HARD_SET_RULES_V1.md). Stage D ran five
-    (STUDIES.md, entry 21).
+    one real transaction of 3–4 members. The census found almost no family that fit both the
+    original composition and the original size band. So, before any family was seeded, Amendment 5
+    of the hard-set rules widened the band to 14,000–26,000 tokens, replacing 18,000–22,000, and let
+    a schedule or exhibit inside the base filing count as a member. It named 2 development families,
+    one of them drawn at random, and pooled every other confirmed candidate in the band that shares
+    no filer or transaction with those 2 as sealed families, to be seeded and run in a drawn order
+    (HARD_SET_RULES_V1.md, Amendment 5). Stage D ran five (STUDIES.md, entry 21).
   - Under the plan, the evaluation agents get "no open internet", "because the corrections are
     public": their web tools are off, and a fetch of an sec.gov page and of an arbitrary site "must
     fail" (ENSEMBLE_PLAN_V1.md).
