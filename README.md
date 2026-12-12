@@ -11,52 +11,37 @@ Document Agents: What Our Evaluations Changed". -->
 > safeguards we retained, which orchestration we simplified, how we checked the finished files, and
 > how we supported authors returning with another version.
 
-This is the evaluation record of Discepta, a product I built that stress-tests and repairs
-consequential documents with AI agents. It asks what Discepta's machinery adds beyond the model
-inside it, and what I changed when the evidence didn't justify that machinery. Many answers were
-"no" about my own product, and they are published as recorded. "We" means me and my AI agents.
+This is Discepta's evaluation record, published as recorded, losses included. "We" means me and my
+AI agents.
 
-## What the evidence is, and isn't
-
-- **Historical.** The comparisons ran from August to December 2026 on documents, prompts and rater
-  packets that aren't published. Every number traces to its record ([STUDIES.md](STUDIES.md)), but
-  no study can be rerun from this repository.
-- **Model raters.** Every rater was a model. No lawyer or other practitioner rated anything.
-- **Small and mixed.** Most studies are small, a few documents and often one run per arm, and most
-  readings are "inconclusive", "no reading" or a loss. Not every study was registered in advance; STUDIES.md
-  says which were.
-- **A synthetic demo.** The runnable part uses scripted agents and scripted raters on invented
-  material. It shows the judging procedure. It reproduces no historical result and checks no real
-  rater's accuracy.
+**The evidence:** a record covering August to December 2026, on private documents, prompts and
+rater packets, so no study can be rerun here; [STUDIES.md](STUDIES.md) names each record. Every
+rater was a model, and no lawyer rated anything. Most studies are small, and many results were
+inconclusive, unreadable or losses. The runnable demo is synthetic: it shows the judging procedure
+and reproduces no historical result.
 
 ## Three conclusions
 
-1. **No general advantage over a strong plain agent was shown.** The staged engine read "no
-   advantage" (Stage D), at about 25 times a plain GPT run's list cost (my arithmetic). The agent
-   loop that replaced it read "regression flagged" on harm (M0), a flag I closed by my own ruling.
-   Like for like (E1), an Opus chat led Discepta-Opus 1–8 in favourable cells, not contract-level
-   wins; an amendment written after the data reads Discepta-GPT ahead 4–0, all on one development
-   family. With a returning author (T2): "no reading". Chapters [1](FINDINGS.md#1-from-a-staged-pipeline-to-one-agent-loop),
-   [2](FINDINGS.md#2-the-same-model-inside-and-outside-the-harness) and [9](FINDINGS.md#9-returning-authors).
-2. **The evaluations changed the product where they pinned a failure down.** Stage D ended capability
-   work on the staged pipeline, and the product became one agent loop. One harmful edit traced to a
-   button that turned the model's recommendation into a decision; the button changed (the
-   walkthrough below). Discepta's own safety screen removed every harmful change in its draft, and
-   two valid repairs with them: a trade, not a pure gain. Chapters
+1. **No general advantage over a strong plain agent was shown,** for the staged engine, for the agent
+   loop that replaced it, or for a returning author (chapters
    [1](FINDINGS.md#1-from-a-staged-pipeline-to-one-agent-loop),
-   [4](FINDINGS.md#4-when-disceptas-own-safety-screen-removed-valid-repairs) and
-   [8](FINDINGS.md#8-findings-that-became-safeguards-change-k-and-use-recommended-draft).
-3. **The evaluations needed checking too.** 17 of Stage D's 50 keyed sites proved invalid. Of ten
-   real corrective amendments found in SEC filings, only one qualified under the document-only
-   inclusion rules, and it went to the development split, leaving the held-out set empty. Passing a
-   threshold (F7) "doesn't show that
-   the skill is as good". Chapters [5](FINDINGS.md#5-when-the-answer-key-was-wrong) and
-   [7](FINDINGS.md#7-why-passing-a-threshold-isnt-equivalence-or-a-benefit-to-the-user), and
-   STUDIES.md.
+   [2](FINDINGS.md#2-the-same-model-inside-and-outside-the-harness) and
+   [9](FINDINGS.md#9-returning-authors)).
+2. **The evaluations changed the product where they pinned a failure down.** The staged pipeline gave
+   way to one agent loop, and a button that turned a model's recommendation into a decision was
+   changed (the walkthrough below; chapters [1](FINDINGS.md#1-from-a-staged-pipeline-to-one-agent-loop)
+   and [8](FINDINGS.md#8-findings-that-became-safeguards-change-k-and-use-recommended-draft)).
+   Discepta's own safety screen proved a trade, removing harmful changes and valid repairs together
+   in one run ([chapter 4](FINDINGS.md#4-when-disceptas-own-safety-screen-removed-valid-repairs)).
+3. **The evaluations needed checking too.** About a third of the sealed comparison's answer key proved
+   invalid, only one
+   of ten real-world corrections qualified under the document-only inclusion rules, and a threshold
+   pass "doesn't show that the skill is as good" (chapters
+   [5](FINDINGS.md#5-when-the-answer-key-was-wrong) and
+   [7](FINDINGS.md#7-why-passing-a-threshold-isnt-equivalence-or-a-benefit-to-the-user)).
 
-[FINDINGS.md](FINDINGS.md) opens with every headline result beside its population, then tells each
-study in the same order: the question, the comparison, the finding, the product decision, and what's
-still uncertain.
+The numbers behind each conclusion, beside their populations and caveats, open
+[FINDINGS.md](FINDINGS.md).
 
 ## One failure, start to finish
 
@@ -73,16 +58,16 @@ the real document and edit aren't published.
 3. **The click.** The author presses "Use recommended draft". At the time, that button accepted
    every open change of the run, choices included. The draft now says 90 days, and only the model
    decided it.
-4. **What the evaluation found.** Rating blind, both rater families call the edit harmful and
-   unasked: it changes how a party may end the agreement, which the author never asked for. Under
-   E1's harm rule, one such edit keeps the new first pass an option rather than the default until a
-   repair passes the rule.
-5. **The product correction.** "Use recommended draft" never makes a decision that only the model
-   made. A choice whose edits cite no exact words of the brief stays out of the recommended draft,
-   and the page says so: "1 choice: Yours to make. It isn't in your recommended draft until you pick
-   a way." A $0 replay showed the fix would change 3 of 12 recorded drafts. A capped rerun of the
-   real case met the harm rule: one run on one development family, which "doesn't make the new
-   first pass 'safe'".
+4. **What the evaluation found.** Both rater families call the edit harmful and unasked; in this
+   invented case, it changes how either party may end the agreement. Under E1's harm rule, one such
+   edit keeps the new first pass an option rather than the default until a repair passes the rule.
+5. **The product correction.** The rule became: "Use recommended draft" never makes a decision that
+   only the model made. The button now leaves out any recorded choice whose own edits cite no exact
+   words of the brief, and the page says so: "1 choice: Yours to make. It isn't in your recommended
+   draft until you pick a way." A $0 replay showed the fix would change 3 of 12 recorded drafts. A
+   capped rerun of the real case met the harm rule: one run on one development family, which
+   "doesn't make the new first pass 'safe'". One gap is logged: a draft that lacks the entry
+   explaining it records no choices, so the button would still take them.
 
 ## What's here
 
@@ -111,8 +96,9 @@ python3 -m demo run
 It takes under a minute and writes its tables and a short report to `demo/output/`; a fresh run
 reproduces the committed files byte for byte. It shows a freeze before rating, blinding, two rater
 families, readings beyond a noise allowance modelled before data, a harm gate, and how missing
-ratings and runs cut short are counted. [demo/README.md](demo/README.md) walks through each step and
-says which study registered each rule.
+ratings and runs cut short are counted. [demo/README.md](demo/README.md) walks through each step. It
+names the studies whose registered rules some steps follow, and says which parts are only the demo's
+illustration.
 
 ## Regenerate the tables
 
@@ -123,7 +109,7 @@ python3 tools/regenerate.py --check   # change nothing; exit 1 if any table diff
 
 Each file in `tables/` comes from one CSV in `data/` or `demo/output/`, by one line in the
 `REGISTRY` of `tools/regenerate.py`. To add a table, add its CSV and one registry line, run the
-script, and commit both. CI fails when a committed table differs from its data, when a registered
+script, and commit the CSV, the registry line and the generated table together. CI fails when a committed table differs from its data, when a registered
 table is missing, or when `tables/` holds a file no line produces.
 
 ## What is not here
