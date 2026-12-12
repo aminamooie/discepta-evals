@@ -14,8 +14,9 @@ Document Agents: What Our Evaluations Changed". -->
 This is Discepta's evaluation record, published as recorded, losses included. "We" means me and my
 AI agents.
 
-**The evidence:** a record covering August to December 2026, on private documents, prompts and
-rater packets, so no study can be rerun here; [STUDIES.md](STUDIES.md) names each record. Every
+**The evidence:** a record covering August to December 2026, on documents, prompts and rater
+packets not published here, so no study can be rerun from this repository; [STUDIES.md](STUDIES.md)
+names each record. Every
 rater was a model, and no lawyer rated anything. Most studies are small, and many results were
 inconclusive, unreadable or losses. The runnable demo is synthetic: it shows the judging procedure
 and reproduces no historical result.
