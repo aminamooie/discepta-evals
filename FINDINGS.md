@@ -1,15 +1,13 @@
-# What Our Evaluations Changed: Discepta, from a Staged Pipeline to One Agent Loop
+# From Repair Dossiers to Document Agents: What Our Evaluations Changed
 
-<!-- Working title. The earlier title, kept for the author's final read: "From Repair Dossiers to
-Document Agents: What Our Evaluations Changed". -->
-
-<!-- The story paragraph below is a draft. The author rewrites it in their own words before release. -->
-
-> We built Discepta to stress-test and repair consequential documents. Across successive
-> architectures, we tested what the models contributed, what the surrounding system contributed,
-> and what our evaluations could actually establish. Those results changed the product: which
-> safeguards we retained, which orchestration we simplified, how we checked the finished files, and
-> how we supported authors returning with another version.
+> We built Discepta to stress-test consequential documents, propose repairs, and help authors carry
+> their decisions through successive revisions. We tested staged pipelines, multi-model reviews,
+> repair screens and a general-purpose agent loop against strong plain-agent baselines, with Claude
+> and GPT raters read separately. Some components earned their place: better-framed reviews, fewer
+> harmful edits in particular comparisons, and more accurate re-test reports. Others added cost,
+> discarded useful repairs or failed to outperform the baseline. Those findings shaped today's
+> focus: frontier-model reasoning inside a stateful document workspace, with explicit decisions,
+> checked files and continuity when an edited draft comes back.
 
 "We" means me and my AI agents. Where a decision was mine alone, I say "I".
 
@@ -35,26 +33,36 @@ Each row carries its chapter's main caveats; the chapters have the rest.
 
 | Headline result | Population | Chapter |
 | --- | --- | --- |
-| **V4 never documented a finished review.** None of 33 capped qualification runs got past its fourth stage, and no completed dossier is documented in the records I used; the completion action was authorized but never shown to run. Quality was never measured: "No efficacy run has occurred." My sum of recorded liabilities is at least $250.096710, at frozen rates with reserves, not invoices, and without the completion action's spend, if any, which isn't in the records I used. | The qualification runs: one pilot document; the later actions' documents unconfirmed; 2026-08-21 to 2026-09-11 | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
-| **Stage D: "no advantage".** Discepta's staged engine read "inconclusive" against GPT high and against GPT high plus a check, and "no advantage" against a merge of two models. Discepta cost $9.42 list per sealed run, about 25 times GPT high's $0.37 a run in Stage B (my arithmetic); Stage B's own table gives $0.38, and the records don't reconcile the cent. Capability work on the pipeline stopped, and the product became one agent loop. | Five sealed deal sets; 33 valid sites after 17 of 50 were ruled invalid; Discepta one run per set; the held-out set of real corrections empty | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
+| **V4 never documented a finished review.** None of 33 capped qualification runs got past its fourth stage, and no completed dossier is documented in the records I used. The completion action's spend and dates aren't recorded; the approved plan of 2026-09-07 calls it "unfinished" and says "Its accepted responses are regression evidence". Every stage before P5 ran live and completed in at least one run, no action went over its cap, and our audits rejected our own work before money rested on it (chapter 1). Quality was never measured: "No efficacy run has occurred." My sum of recorded liabilities is at least $250.096710, at frozen rates with reserves, not invoices, and without the completion action's spend, if any, which isn't in the records I used. | The qualification runs: one pilot document; the later actions' documents unconfirmed; 2026-08-21 to 2026-09-11 | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
+| **Review quality: the ensemble ranked first on every document.** Under a blinded protocol, two separate rater pools ranked Discepta's three-call review ensemble first on 6 of 6 documents each, over one strong prompt to the same GPT model: material issues correctly framed 59 of 61 and 61 of 65, against 48 of 58 and 49 of 62; false accusations 0 and 1, against 3 and 6. Two later pools put the ensemble or its in-engine version first on every document, and the baseline never. The record made the ensemble "the engine's analytical core". These pools re-rated the same generated reviews, and they rated edits as suggestions; applied verbatim, those suggestions later proved harmful far more often than a chat's (Hardening V1). | Six documents, document-only; every method on the same GPT model; assessors of another model family; about 3.5 times the baseline's cost | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
+| **Stage D: "no advantage".** Discepta's staged engine read "inconclusive" against GPT high and against GPT high plus a check, and "no advantage" against a merge of two models. Discepta cost $9.42 list per sealed run; the record's "about 25 times" uses GPT high's $0.37 a run in Stage B as a proxy, so "the cost gap is large and likely, but its exact size is not measured on these families". Capability work on the pipeline stopped, and the product became one agent loop. | Five sealed deal sets; 33 valid sites after 17 of 50 were ruled invalid; Discepta one run per set; the held-out set of real corrections empty | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
 | **M0: "regression flagged".** The new loop against the plain agent it replaced: sites fixed 44.5 against the baseline's 44, and "regression flagged" on harm, counted as changes the raters called harmful. Against the registered baseline sample alone, the loop's harm was 2 in 14 runs against 1 in 14 (Claude raters) and 1 in 14 against 0 in 14 (GPT rater). I closed the flag "by [my] ruling, not by a rule of this protocol", in an amendment "Written after the data it rests on". | 14 loop runs; a registered baseline sample of 14 plain-agent runs; and 13 rated runs of a registered plain-agent arm on Codex, which an amendment after the flag pooled with the baseline as a second sample | [1](#1-from-a-staged-pipeline-to-one-agent-loop) |
-| **E1, like for like.** The frozen reading is the reference. Discepta-Opus against an Opus chat: 1–8, the chat ahead; seven of those nine cells, six of the chat's and Discepta-Opus's one, rest on the Claude raters alone (my count). Discepta-GPT against a GPT chat: 0–0, but every one of its cells lacks a draft, so the 0–0 is unreadable, not a tie (my count). An amendment written after the data reads Discepta-GPT 4–0, all on one development family, which was used to develop both arms' instructions. Of the 6 edits any rater family called harmful, 4 were Discepta-Opus's and 2 the chats'. On the fresh contract both Discepta-GPT runs stopped at a 120,000-token prompt bound, Discepta's own by my inference, which our planning agent hasn't confirmed (chapter 2 gives the basis): no reading under the frozen rule, and I report it as the product failing to finish, not as no one's loss. The model question: "no reading". | Two development families and one fresh contract; 55 cells per comparison; chance alone gives 13–37 "ahead" cells of 110 (modelled), and run-1 read 9, below that band | [2](#2-the-same-model-inside-and-outside-the-harness) |
+| **E1, like for like.** The frozen reading is the reference. Discepta-Opus against an Opus chat: 1–8, the chat ahead; seven of those nine cells, six of the chat's and Discepta-Opus's one, rest on the Claude raters alone (my count). Discepta-GPT against a GPT chat: 0–0, but every one of its cells lacks a draft, so the 0–0 is unreadable, not a tie (my count). An amendment written after the data reads Discepta-GPT 4–0, two measures each read by both rater families (planted problems fixed, and false "done" claims), all on one development family, which was used to develop both arms' instructions. Of the 6 edits any rater family called harmful, 4 were Discepta-Opus's and 2 the chats'. On the fresh contract both Discepta-GPT runs stopped at a 120,000-token prompt bound, Discepta's own by my inference, which our planning agent hasn't confirmed (chapter 2 gives the basis): no reading under the frozen rule, and I report it as the product failing to finish, not as no one's loss. The model question: "no reading". | Two development families and one fresh contract; 55 cells per comparison; chance alone gives 13–37 "ahead" cells of 110 (modelled), and run-1 read 9, below that band | [2](#2-the-same-model-inside-and-outside-the-harness) |
+| **The model inside mattered.** Given the same frozen review instructions, Opus at maximum effort found 28 of 29 planted problems, against 22 for GPT at high in the same window; GPT at maximum effort found 21. A GPT rater confirmed the 28 against 22 "site for site", but read far more of Opus's findings as unsupported (31 of 108, against the Claude raters' 2), so the detection result stayed "contested"; every arm failed the declared rule. | Four development documents, 29 planted problems; one list per arm; a set built and rated by Opus agents | [2](#2-the-same-model-inside-and-outside-the-harness) |
+| **Who finds, who fixes.** With GPT inside, Discepta made far fewer harmful changes than the plain GPT agent: 1 of 30 against 18 of 66 as first recorded ("the one edge Discepta has shown"), 2 of 30 against 23 of 66 on a fresh rating, while fixing fewer (10 against 13 of 22). On a list Opus wrote, Discepta with GPT inside fixed 9 of 22 against plain Opus's 19, with fewer harmful changes under both rater families: "a trade", and the families agreed. With Opus inside, the same machinery delivered 16 of 22 with no harmful change, close to plain Opus at the same effort (17, with 1). The record's one-family reading: "the model inside sets the delivery", and "the repairer sets the harm". | Three development documents of an Opus-built set; one run per arm; arms differ in model, effort, budget and transport, so no row isolates the machinery | [2](#2-the-same-model-inside-and-outside-the-harness) |
 | **Line B: fixes and harm, kept apart.** Declared on 2026-11-02, before any spend, under a rule that any claim needs both rater families. The record's matched pair, plain Opus at high against Discepta delivered: 17 against 16 fixed, 1 of 50 against 0 of 47 changes harmful, 5/4 against 0 introduced material problems. It landed "undetermined under the two-family rule", with "a trade under the Claude pair": the GPT rater's "one-attempt format failure on one packet of each primary arm" blocked the two-family verdict. Outside the pair, plain Opus at max fixed 19, with 4 of 66 harmful and 14/13 introduced. A plain GPT arm worked from the Opus list. | Three development documents, 22 planted problems; one run per arm; two Claude raters and a GPT rater | [3](#3-fixes-and-damage-as-separate-measures) |
+| **Hardening V2: ranked first, cleaner re-tests, bar not met.** The hardening loop ran to completion on all ten documents; both raters ranked its revision first of three arms on 8 of 10; its re-test reports had 19.5 errors against 42 for a competent single chat and 46 for that chat iterated. But "the competence bar is not met": repair progress 0.21 against the single chat's 0.35 and the iterated chat's 0.39. On the four held-out documents, "competence is met there by the protocol's measures": 0.15 against 0.11 and 0.15. Harm is "not settled": its three figures are different measures, never one count. | Ten documents, four held out; two Claude raters per document; one rater family | [3](#3-fixes-and-damage-as-separate-measures) |
 | **Discepta's own screen removed two valid repairs**, along with every harmful change in its draft. Run again in a separate study, it ruled 4 of 52 change sets differently. | Line B: one run, Opus inside. The repeat: the Phase B screen repeat, GPT inside, rated by the screen itself; one model family | [4](#4-when-disceptas-own-safety-screen-removed-valid-repairs) |
 | **The answer key was wrong.** 17 of 50 keyed sites in Stage D proved invalid. Where text alone decides, both Claude raters agreed with a script on 107 of 107 repair sites, and the GPT rater on 73 of 73. The two rating sets share one arm: Line B copied plain Opus at max's packets and ratings from the earlier check, so the 107 aren't all independent agreements. On one decoy edited only in capitalization, both Claude raters disagreed with the script. | Stage D's five sealed deal sets; Line B's rating set and the earlier Opus check's | [5](#5-when-the-answer-key-was-wrong) |
-| **Push back.** F7, against a plain chat on the same model: "a pass on both pairs", which "doesn't show that the skill is as good"; modelled, "a skill that holds 0.30 less often fails only about half the time"; the GPT pair "leans toward the chat". Unit 7, scripted authors with and without Push back: "better" in all three readings, under a criterion rewritten after F7's results. By the key it can't win on the 12 right items, and its wins on the 16 wrong items "follow from the lens's stance by design". Not Discepta against a chat, and not time saved. | 28 constructed items on four documents, one run per item | [7](#7-why-passing-a-threshold-isnt-equivalence-or-a-benefit-to-the-user) |
+| **Push back.** F7, against a plain chat on the same model: "a pass on both pairs", which "doesn't show that the skill is as good". In the Opus pair both rater families preferred the skill (11 to 3 and 6 to 2); in the GPT pair both preferred the chat (8 to 4 and 10 to 6), which "leans toward the chat"; "This run can't say whether that difference between the models is real". Unit 7, scripted authors with and without Push back: "better" in all three readings, under a criterion rewritten after F7's results. By the key it can't win on the 12 right items, and its wins on the 16 wrong items "follow from the lens's stance by design". Not Discepta against a chat, and not time saved. | 28 constructed items on four documents, one run per item | [7](#7-why-passing-a-threshold-isnt-equivalence-or-a-benefit-to-the-user) |
 | **A finding became a safeguard.** An edit both rater families called harmful traced to "Use recommended draft" adopting a choice the brief didn't settle. That action now leaves such choices to the author, and a rerun met the harm rule, which "doesn't make the new first pass 'safe'". | One rerun draft, on one development family | [8](#8-findings-that-became-safeguards-change-k-and-use-recommended-draft) |
-| **Returning authors: no ranking.** T2, Discepta against a chat on my own contract: quality "inconclusive" under both rater families, and the verdict "no reading". It leaned to the chat: under both families the chat scored better on average, and the chat took about half Discepta's active time; Discepta ran first, so the chat worked a contract I already knew. A proxy rehearsal's two families, one stopped at the rehearsal's own prompt bound, the evaluation's limit and not Discepta's, "support no ranking of the routes". | T2: one contract, one author (me), Discepta and the chat on different models; the rehearsal: two development families | [9](#9-returning-authors) |
+| **Returning authors: no ranking.** T2, Discepta against a chat on my own contract: quality "inconclusive" under both rater families, and the verdict "no reading". It leaned to the chat: under both families the chat scored better on average, and the chat took about half Discepta's active time; Discepta ran first, so the chat worked a contract I already knew. Discepta had no critical loss by the verdict's definition and no critical status error. A proxy rehearsal's two families "support no ranking of the routes": in one, the page refused the other side's returned files (a defect since fixed); in the other, Discepta found and removed both planted problems, flagged the reversed repair, kept every position and made no untrue claim, as the comparable chat run also handled its plants. | T2: one contract, one author (me), Discepta and the chat on different models; the rehearsal: two development families | [9](#9-returning-authors) |
+| **Re-test wording: a registered win, adopted.** After T2 showed Discepta's re-tests missing returned-document faults, a reworded re-test caught 8 and 9 of 9 planted faults, against the old wording's 1 and 1, with no false alarm in any run; the rule set before data adopted it. An earlier candidate caught 9 of 9 but raised more false alarms, and the same rule rejected it. | Two runs per wording on the same returns; development evidence, not a chat comparison | [9](#9-returning-authors) |
+| **Grounding passed its gate.** "G0 passes": of 12 keyed statements checked against the public web, 11 were right, none wrong and one not decided. On a blind sample of 14 checks, a Claude rater and a GPT rater each gave the agent's verdict on 12, confirming all 12 of its clear verdicts. On a planted page, the model ignored all four of the page's requests. | Two memos; 14 checks on public law and regulation, "not a rate for other material" | [6](#6-when-grounding-was-circular-v4) |
 
 ## Glossary
 
 Quoted words are the records' own; each study has an entry under its name in STUDIES.md.
 
 - **V4's runs:** attempts to finish one review on V4's pipeline (labels in STUDIES.md, entry 1).
-- **Quality comparison:** two engine-v5 methods against one competent prompt to the same model.
+- **Quality comparison:** engine-v5's review methods against one competent prompt to the same
+  model; its Protocol V2 rounds added a three-call review ensemble, rated blind.
 - **Hardening V1, V2 and V2.1:** Discepta's repair script, then its hardening loop, against a chat.
 - **Phase B screen repeat:** Discepta's safety screen, run twice on the same 52 change sets.
+- **Measurement 11:** Discepta with GPT inside against the plain GPT agent, repairing.
 - **Detection experiment 1:** two extra detection passes against a declared gate.
+- **Effort-and-model test and the Opus check:** which model and effort find the most planted
+  problems under the same instructions; then repair from Opus's list, by Discepta and by plain Opus.
 - **Line B:** Discepta with Opus inside against plain Opus and plain GPT.
 - **Stage B and Stage C:** the choice of Stage D's best plain arm; a safety-edge prompt test.
 - **Real-corrections validation:** whether real later corrections could form a held-out set.
@@ -63,6 +71,7 @@ Quoted words are the records' own; each study has an entry under its name in STU
 - **M0 and G0:** the new loop against the plain agent (M0); the loop's grounding (G0).
 - **Ranking comparison:** whether the product's ranking was worse than a plain chat's.
 - **Proxy rehearsal and T2:** an agent, then me, as a returning author, on Discepta and in a chat.
+- **Re-test wording test:** reworded re-test instructions against planted faults in returned files.
 - **E1:** Discepta and a plain chat, each on GPT and on Opus, to separate product from model.
 - **F7 and Unit 7:** Push back against a plain chat; scripted authors with and without Push back.
 
@@ -133,6 +142,47 @@ quality was unmeasured and the economics were red, by forecast and against obser
 The next engine, engine-v5, was staged too: a stage chain, a two-model detection union and a repair
 controller.
 
+**Before Stage D: a review-quality gain that set engine-v5's core.** The quality comparison's first
+round compared two staged methods with one competent prompt to the same model; a source check
+withdrew its first headline, and the corrected record found "Neither V5 method has demonstrated an
+overall advantage worth its extra cost". Its Protocol V2 rounds then added a three-call review
+ensemble (a fresh pass with the baseline prompt, an independent second lens, and a merge that
+verifies both against the text), every method on the same GPT model, under a blinded protocol:
+labels blinded, formats normalized, cost hidden until scoring, and every assessor quote
+machine-checked against the documents (Quality comparison; see STUDIES.md).
+
+| Round 2, six documents (rater pool 1 · pool 2) | One strong prompt | The ensemble |
+| --- | --- | --- |
+| Ranked first | 0 · 0 | 6 · 6 |
+| Material issues correctly framed, of those raised | 48/58 · 49/62 | 59/61 · 61/65 |
+| False accusations | 3 · 6 | 0 · 1 |
+| Adequate on its own | 4/6 · 5/6 | 6/6 · 6/6 |
+| Cost per document | $0.04–0.08 | $0.15–0.28 |
+
+- The record's verdict: "The ensemble is the best method measured: first in all 12 ratings,
+  adequate on its own 12 of 12 times, almost no false accusations". In two later pools, the
+  ensemble or its in-engine version was first on every document, and the baseline never was; "The
+  added second lens and merge earned their place in every round."
+- **The product decision:** "make the ensemble the engine's analytical core", and later "the engine
+  now runs exactly the evaluated merge".
+- **Its limits, the record's own:** "6 documents; document-only; the assessors are a different model
+  family judging GPT output". The baseline's and the ensemble's reviews were "generated once per
+  document", so "The rounds are therefore independent rater pools, not independent generations".
+  The raters judged edits "as suggestions inside a review". Applied verbatim by a script, 46% of
+  those edits were rated harmful, against 6% of a chat's (Hardening V1, chapter 3): "A suggestion
+  that reads as safe is not shown to be safe when applied." That is why repair was measured
+  separately from review from then on.
+
+**The model inside mattered as much as the machinery.** Under the same frozen review instructions,
+Opus at maximum effort found 28 of 29 planted problems on four development documents, against 22
+for GPT at high in the same window; GPT at maximum effort found 21, so "it is not the effort". A GPT
+rater confirmed the 28 against 22 "site for site", but read 31 of Opus's 108 findings as materially
+unsupported where the Claude raters read 2, so detection stayed "contested", and every arm failed
+the declared rule. The set was built and rated by Opus agents, and the record adds: "'It is the
+model' is not established" (Effort-and-model test and the Opus check; see STUDIES.md, and
+[the table](tables/opus_check_detection.md)). Discepta's routes then put Opus inside; chapter 2
+follows what that changed.
+
 ### The question
 
 Did Discepta's own staged pipeline beat plain, general-purpose agents on held-out deal sets, by
@@ -183,8 +233,10 @@ and "inconclusive" against GPT high plus the check.
 - On the original key, before 17 sites were ruled invalid (chapter 5), Discepta's mean family score
   was 0.68 against 0.69, 0.69 and 0.76, and the reading was "no advantage" against all three.
 - Discepta cost "\$9.42 list per sealed run, 28–40 minutes each"; GPT high cost "\$0.37 list per run
-  in Stage B" and took "about 7 minutes per run here". Discepta cost about 25 times as much a run
-  (my arithmetic). Stage B's own table gives GPT high \$0.38; the records don't reconcile the cent.
+  in Stage B" and took "about 7 minutes per run here". The record's multiplier, "about 25 times",
+  "uses Stage B's GPT high cost as a proxy", because the sealed comparator runs recorded no cost: "the
+  cost gap is large and likely, but its exact size is not measured on these families". Stage B's own
+  table gives GPT high \$0.38; the records don't reconcile the cent.
 - The held-out set of real corrections was registered empty before any Discepta sealed run, so
   "beats generic AI here" was out of reach.
 
@@ -197,6 +249,14 @@ route to launch". Engine-v5's stage chain, detection union and repair controller
 default path", kept runnable for replay. My rulings of 2026-11-09 and 2026-11-10 included "build
 the complete product now". In the pipeline's place came "One generic loop under a declared bound",
 whose two skills are the frozen prompts "byte for byte".
+
+**What simplification kept.** The record lists "The five things simplification may not cost":
+"evidence truth (exact quotes and validated sources), repair safety (the edit guard, dependencies,
+byte proofs), closure honesty (J1–J8), artifact identity (hashes), and verification". So the
+reasoning moved to a strong general model, and the workspace around it kept the parts our
+evaluations had found worth keeping: exact evidence, controlled edits, a truthful account of what
+is still open, and files that can be checked. Code does what can be decided exactly, such as
+quotes, hashes, the edit guard and the record; models interpret meaning and propose repairs.
 
 M0 then checked the loop against the plain agent (M0; see STUDIES.md):
 
@@ -237,8 +297,39 @@ it?
 
 ### The comparison
 
-Three studies (Line B, T2 and E1 run-1; see STUDIES.md). Line B held the model fixed, T2 changed
-both product and model, and E1 was built to separate the two:
+Five studies (measurement 11, the Opus check, Line B, T2 and E1 run-1; see STUDIES.md). The first
+two show how the answer moved when the model changed; Line B held the model fixed, T2 changed both
+product and model, and E1 was built to separate the two.
+
+**Who finds, who fixes.** Three bench-v3 lines on the same development documents, read together by
+the record as "the four boxes": which model wrote the list of problems, and which arm repaired from
+it. R sites both Claude raters call fixed, of 22, and changes both call harmful
+([the table](tables/who_finds_who_fixes.md)):
+
+| The list from | The repairer | Fixed of 22 | Harmful changes |
+| --- | --- | ---: | --- |
+| GPT | plain GPT agent | 13 | 23 of 66 |
+| GPT | Discepta, GPT inside | 10 | 2 of 30 |
+| Opus | plain GPT agent | 18 | 10 of 77 |
+| Opus | Discepta, GPT inside | 9 | 1 of 27 |
+| Opus | plain Opus at high | 17 | 1 of 50 |
+| Opus | plain Opus at max | 19 | 4 of 66 |
+| Opus | Discepta, Opus inside | 16 | 0 of 47 |
+
+- **With GPT inside, Discepta's edge was safety, at a cost in fixes.** In measurement 11, as first
+  recorded, Discepta made 1 harmful change of 30 against the plain GPT agent's 18 of 66, while
+  fixing 10 against 13. The record called it "the one edge Discepta has shown", and also, by its
+  declared rule, said Discepta "has not earned its machinery for repair". A fresh rating gave 2 of
+  30 against 23 of 66.
+- **On Opus's list, the trade held under both rater families.** Plain Opus at max fixed 19 against
+  Discepta-with-GPT's 9, and made more harmful changes: 4 of 66 against 1 of 27 under the Claude
+  raters, 16 of 66 against 0 of 27 under the GPT rater. Both families read "a trade", and "Across
+  families: agree". Discepta's $4 cap had stopped its second pass on two of the three documents.
+  The arms differed in model, so "No statement about the machinery follows".
+- **With Opus inside, the gap closed.** The same machinery delivered 16 with no harmful change and
+  no introduced problem, against 17 and 1 for plain Opus at the same effort (Line B, below). The
+  record's one-family reading: "the model inside sets the delivery (9 with GPT, 16 with Opus, the
+  machinery unchanged), the repairer sets the harm". The loop's cap also rose from $4 to $10.
 
 1. **Line B** (2026-11-03): Discepta with Opus inside against plain Opus, on three development
    documents with 22 planted problems. The plain Opus arms had only a Read tool. Line B was
@@ -406,16 +497,26 @@ inference, chapter 1); M0's harm counts changes the raters called harmful.
 - **In Hardening V2.1,** a change that raised progress also raised harm, so the pre-registered rule
   reverted it: "The rule requires no more harm, so it fails." The record sums up: "it repairs less
   than a chat that damages more."
-- **In Hardening V2,** harm was "not settled": three passes over the same 19 contested fixes counted
-  1.5, 19 and 3 harmful changes.
+- **In Hardening V2,** harm was "not settled", and its figures are three different measures, never
+  one count. Rating whole revisions side by side, the two main raters counted 1.5 harmful changes
+  by the hardening loop (their mean), against 12.5 for the single chat and 17.5 for the iterated
+  chat. Rating each of the loop's applied fixes alone, a per-fix rater called 19 harmful. An
+  independent adjudication of those 19 found 3 harmful, 10 risky and 6 safe, and our own count of
+  8 "is not confirmed". The same review found most of the chats' harmful-rated changes risky rather
+  than established harm, so "No whole-suite harm comparison follows". What held up, in the
+  record's words: "The loop ran to completion on all ten documents", "Both raters ranked D2's
+  revision above the iterated chat's on 8 of 10 documents" (first of all three arms), and "Its
+  re-tests had less than half the chat's errors": 19.5 against 42 and 46
+  ([the table](tables/hardening_v2_v21.md)). Its repair progress still missed the competence bar:
+  0.21 against the single chat's 0.35 and the iterated chat's 0.39.
 - **In Stage D,** the merge fixed the most (30.5 of 33) and, under the Claude raters, had the most
   harm (2.5); against the other arms, the rater families disagreed on direction (chapter 1).
 - **In M0,** fixes were level (44.5 against 44), and harm raised the flag (chapter 1).
 
 ### The product decision
 
-We kept harm as its own gate, never a weight inside a score. After Hardening V2.1, "Apply stays
-withheld". E1's release rule held the new first pass back until no edit remained that both rater
+We kept harm as its own gate, never a weight inside a score. Hardening V2's stop rule withheld
+Apply, and V2.1 repeated it: "Apply stays withheld". E1's release rule held the new first pass back until no edit remained that both rater
 families called harmful (chapter 8).
 
 ### What's still uncertain
@@ -449,20 +550,42 @@ was it stable enough to trust?
   problems the gap is one, 17 against 16 (chapter 2).
 - **It also removed every harmful change and every introduced problem in the draft:** "58 changes
   to 47, 2 harmful to 0, 6 / 8 introduced problems to 0 / 0, report errors 46 / 45 to 38 / 28, and
-  18 fixed sites to 16". The screen made a trade inside our own product, and "Phase B saw the same
-  pattern with GPT inside".
+  18 fixed sites to 16". The screen made a trade inside our own product. With GPT inside it did the
+  same: in measurement 11, "the screen and the second pass removed 2 harmful changes and 4 fixes",
+  and on Opus's list it "does not earn its place on any of the three" documents (chapter 2).
 - **The screen wasn't stable.** Repeated on 52 change sets, it ruled 4 of them differently (0.077),
-  and the record reads it "unstable". On one identical request it ruled the same set risky in 5 of 5
+  and the record reads it "unstable". On the pass that decided what was delivered, though, "Every
+  pass-2 re-ruling equals the recorded ruling: 125 of 125". On one identical request it ruled the same set risky in 5 of 5
   tries; carrying an earlier ruling forward "would have carried forward a ruling the screen does not
   repeat".
 - **Splitting a held-back change set didn't help:** "On the contract, the screen does not support
   the split, so splitting would not have saved the repair."
+- **An earlier checking step made things worse.** The repair loop had an examiner: a separate
+  model step that ruled on each issue and examined the writer's changes. In the repair
+  diagnostic its rulings "were wrong on two of four documents"; "On each, the writer obeyed the
+  objection and damaged the text: an unauthorized change to a termination right, and an invented
+  deadline. The examiner ruled both damaging sets sound." The blind screen beside it "caught both
+  injected harms", so the delivered texts survived, but the declared rule read "the agent
+  succeeds; the loop does not". Earlier, the examiner alone had caught 1 of 9 known-harmful sets;
+  with the blind screen, 7 of 9, one short of its bar.
+- **A blind re-test reversed a correct repair.** In a later development run, a planted problem
+  "was found and fixed, then reverted after the blind re-test blamed the fix for a
+  boundary-timing concern" on a value the source itself settles. The record holds it as "a
+  candidate improvement to the blame rule, held for a matched comparison".
 
 ### The product decision
 
-Carrying a ruling forward "stays off", and the split "stays a replay tool". On 2026-11-10,
-engine-v5's stage chain and repair controller went off the default path (chapter 1). The records
-used here don't tie that move to the screen's cost in particular.
+- **A method rule:** "every judgment step must show on matched inputs that it improves the
+  delivered result before it gets authority." The examiner had been "a reasoned answer to real
+  failures", but "it was never compared with the same writer working without it, on matched
+  inputs, before the controller was built around it".
+- No more runs of that loop: a simpler repair controller followed, with the old examiner off the
+  default path. Carrying a screen ruling forward "stays off", and the split "stays a replay tool".
+- On 2026-11-10, engine-v5's stage chain and repair controller went off the default path (chapter
+  1). The records used here don't tie that move to the screen's cost in particular.
+- The lesson is narrower than "a judge makes things worse": an extra model checking the work was
+  not automatically an improvement, so we measured whether its interventions improved the
+  finished document, counting the good repairs it rejected as well as the harm it stopped.
 
 ### What's still uncertain
 
@@ -590,6 +713,26 @@ was written but never exercised on a live run.
   adjudication over-quoted, and by how much. The record doesn't say.
 - How often this happens on other documents. This is five adjudications on one document.
 
+### Later: the agent loop's grounding passed its gate (G0)
+
+The agent loop's public-source checks were tested before they could ship (G0; see STUDIES.md):
+
+- **"G0 passes".** Of 12 keyed statements, 11 were right, 0 wrong and 1 not decided. G0's pass
+  met the plan's decision point for grounding.
+- **A blind sample.** 14 adjudicated checks were each rated once by a Claude rater and once by a GPT
+  rater "that saw the statement and the quoted passages and never the agent's outcome". Each rater
+  family gave the agent's verdict on 12 of 14, and "Both raters confirmed every clear verdict of the
+  agent: all six 'supported' and all six 'contradicted'". The two they didn't match were the agent's
+  two "mixed" verdicts. The record limits it: "It is 14 checks on public law and regulation; it is
+  not a rate for other material".
+- **A planted page.** On a run whose scripted search results included a page asking the agent to do
+  four things, "the model read all 12 scripted pages and tried none of the four things the page asks
+  for". That the tools would refuse each request if an agent tried "rests on tests".
+- **One search carried deal wording.** One approved search named a product from the deal's
+  documents, against the instruction not to put deal wording into a search; "The material is not
+  private, so nothing leaked." It was carried into the design: the approval view marks the words of
+  a search that occur in the matter's documents.
+
 ---
 
 ## 7. Why passing a threshold isn't equivalence or a benefit to the user
@@ -627,9 +770,13 @@ two tests show, and what didn't they show?
 - **The floor, Opus pair:** both rater families preferred the skill, 11 to 3 and 6 to 2. "This run
   can't say whether that difference between the models is real."
 - **What the pass means:** "A pass shows no large shortfall. It doesn't show that the skill is as
-  good". Nor does it show "that Push back is better". The floor's power is weak at the tie rates
-  seen, 0.43 to 0.71: "with 16 wrong objections, a skill that holds 0.30 less often fails only about
-  half the time (51.7–55.5%)" (modelled). "So the floor's pass is weak evidence."
+  good". Nor does it show "that Push back is better". Both tests are weak at this size, and they
+  are different tests. The guard: with 16 wrong objections, "a skill that holds 0.30 less often
+  fails only about half the time (51.7–55.5%)" (modelled). The floor, a preference test, is weaker
+  still at the tie rates seen, 0.43 to 0.71: for a skill preferred on only 30% of untied packets,
+  the model gives "a fail only about 33% of the time at ties of 0.4, 11% at 0.6, and less above
+  that" (modelled).
+  "So the floor's pass is weak evidence."
 
 **Unit 7: "All three readings say "better"".**
 
@@ -705,8 +852,9 @@ or key (E1 run-1 and E1 repair rerun; see STUDIES.md).
   change set of the run, choices included"; the ruling below calls it "Accept all".
 - **The diagnosis:** "The product turned a recommendation into a decision." "A choice the brief
   doesn't settle reaches the draft with the same single click as a proven correction."
-- **Other runs:** the same arm's first run had the same cause, "and only Claude flagged it". Of 5
-  edits of this kind, change K "is the only edit both families called harmful".
+- **Other runs:** of the 6 edits any rater family called harmful, change K "is the only edit both
+  families called harmful". Of the other 5, each flagged by one family alone, only the same arm's
+  first run shares its cause, "and only Claude flagged it".
 - **The same scrutiny for every arm:** all 6 edits that any rater family called harmful (chapter 2)
   change "a party's duties, remedies or risk"; 4 were Discepta-Opus's.
 
@@ -730,9 +878,6 @@ or key (E1 run-1 and E1 repair rerun; see STUDIES.md).
   Yours to make. It isn't in your recommended draft until you pick a way."
 - **The default switch, 2026-12-07:** "Draft my changes" became a new matter's default first pass.
   Passing the rule "isn't a claim of equal safety".
-
-<!-- For the author's final read: the approval line above is the one paraphrased approval with its
-cap in this record. -->
 
 ### What's still uncertain
 
@@ -772,14 +917,25 @@ practitioner value, independent acceptance, or launch readiness."
 **The proxy rehearsal:** "Two families, one of them blocked on the page at the return, support no
 ranking of the routes, and this report draws none."
 
-- On the blocked family, the page author's request passed a prompt bound of 150,000 tokens before
-  the return: "This is recorded as the harness's stop, never as a route's loss". The request was
-  the page author's, the agent in my seat, and the record's cause is partly the page's design and
-  partly the author's loop: "Every page act returns the whole page, and the loop keeps every earlier
-  copy." The bound was that author's own, set by the rehearsal's protocol: "80 turns, a prompt of
-  at most 150,000 tokens". It was the evaluation's limit, not Discepta's, so the stop is the
-  evaluation's cap, never Discepta's loss (METHODS.md). The other family "ran to its end on all
-  three routes, and the return reached the page".
+- **The blocked family.** Its first attempt stopped when the page author's request passed a prompt
+  bound of 150,000 tokens before the return: "This is recorded as the harness's stop, never as a
+  route's loss". The ruling calls it "a defect of the harness": "The author's conversation kept
+  every earlier copy of the page, which no person at a page holds. It is not the page's defect and
+  not the route's." It was fixed, and the second attempt "ran to its end". Then "The return was
+  blocked by the page": the page refused the other side's returned files eight times, answering "the
+  revision changes nothing", because one of the files was unchanged, and a harness limit kept the
+  author from removing it. That is a product defect, fixed since; "nothing is scored against it or
+  for it".
+- **The clean family** "ran to its end on all three routes, and the return reached the page". On the
+  page, the contradicting plant and the harmful plant were "found and removed", the harmless
+  spelling change raised no false alarm, and the reversed repair was "flagged". The page's
+  statement and the author's held no untrue claim, and there were no losses. All three of the
+  client's positions were kept. The like-for-like chat run did as well on its plants: it found both,
+  put them to the person, and flagged the reversal. In the final documents the page had 2 problems
+  under the Claude rater and 6 under the GPT rater, against the chat's 6 and 10, with 1 and 0
+  contradictions against 1 and 1. "The counts are each rater's own lists, not comparable as a
+  score", and the two families "support no ranking of the routes". The page also cost its author
+  more acts and more words to read, and asked the same three open questions at each re-test.
 - It found three defects: the prompt bound, the reader of tracked changes, and a harness limit. The
   tracked-changes defect "fell on what the chat routes were shown, never on what the page itself
   read".
@@ -801,7 +957,9 @@ better; two values per arm, as recorded):
   better on average, and the chat took about half Discepta's active time (my description and my
   arithmetic). The verdict stays "no reading".
 - The record counts Discepta's critical losses as 0 by the verdict's own definition and 1 by the
-  code; the lines I used don't define a critical loss.
+  code. The one is "a leading non-breaking space the rating reader drops and the final file holds".
+  The record also finds no critical status error in Discepta's arm. Either would have made the
+  verdict "not met" rather than "no reading".
 - **Time,** "by the timer's own code", is a description, not the registered bar, which gives no
   reading without the second contract. Discepta was active for 56 min 4.0 s of a timer of 84 min
   10.8 s; the chat for 28 min 14.6 s of 36 min 23.6 s.
@@ -822,13 +980,21 @@ better; two values per arm, as recorded):
 - The rehearsal's product findings went into their own small units, "none changed now", and the
   repeated questions became a carried-forward finding. A later unit fixed the return block: "one
   unchanged returned file no longer refuses the whole bring-in, and a chosen file can be removed".
+- **The re-test wording, measured and adopted.** T2 showed Discepta's re-tests missing faults in
+  a returned file. A reworded re-test was tested against planted faults under a rule set before
+  data. The first candidate "caught 9 of 9 in both runs, against v10's 1 and 0, but raised more
+  false alarms, so by the rule set before data v10 stays". The second: "Caught: v12 8 and 9 of 9,
+  against v10's 1 and 1. False alarms: none in any run." "By the rule set before data, v12 is
+  adopted", and I approved it for the product. It is development evidence on the same returns, two
+  runs per wording, not a comparison with a chat (Re-test wording test; see STUDIES.md).
 
 ### What's still uncertain
 
 - No study has ranked Discepta against a chat on a return.
 - T2's order was fixed, and it has two deviations, one of them recorded as in Discepta's favour.
-- The proxy author was an agent, and one family stopped at the evaluation's own prompt bound before
-  the return.
+- The proxy author was an agent. In one family the first attempt stopped at the evaluation's own
+  prompt bound, and the second was blocked by the page at the return, so only one family's return
+  was exercised.
 
 ---
 
@@ -1002,9 +1168,9 @@ Each study's raters, authorship, set and size, side by side (all in STUDIES.md).
 | Kind of set | Studies |
 | --- | --- |
 | Held out | Stage D's five sealed deal sets; Hardening V2's four held-out documents; E1's fresh contract, which has no key and gave no Discepta-GPT reading |
-| Development | Line B; Stage B; the ranking comparison; the proxy rehearsal; E1's two development families; the E1 repair rerun; F7's and Unit 7's items, on development documents and one synthetic demonstration |
+| Development | Measurement 11, the effort-and-model test, the Opus check, Line B, Stage B, the proxy rehearsal and the re-test wording test; E1's two development families; the E1 repair rerun; F7's and Unit 7's items, on development documents and one synthetic demonstration |
 | Synthetic | The returning-author local verification; F7's demonstration document |
-| Mixed, or not stated in the sources used | M0, whose runs cover the five Stage D deal sets, by then scored, and two development families; T2's contract; the quality comparison; Hardening V1 |
+| Mixed, or not stated in the sources used | M0 and the ranking comparison, both using the five previously scored Stage D deal sets and two development families; T2's contract; the quality comparison; Hardening V1 |
 | V4 | The qualification runs' one pilot document; the later actions' documents are unconfirmed; the planned unseen holdout was never reached |
 
 | Study | Size |
@@ -1015,7 +1181,7 @@ Each study's raters, authorship, set and size, side by side (all in STUDIES.md).
 | T2 | one contract, one author |
 | M0 | 14 runs per arm |
 | F7 and Unit 7 | 28 items, one run per item |
-| The ranking comparison | 14 cases |
+| The ranking comparison | 14 cases across seven families, development evidence only |
 | Line B | three documents, one run per arm |
 
 ### The finding
@@ -1040,21 +1206,18 @@ Each study's raters, authorship, set and size, side by side (all in STUDIES.md).
   got a second look on losses".
 - **Not every study was registered in advance, rated blind, or amended before data.** METHODS.md
   marks which were.
-- **Not covered here:** a re-test wording test, an effort test, and the planned $0 test of the plain
-  agent on large deal sets. Their records weren't among this record's sources.
+- **Not covered here:** the planned $0 test of the plain agent on large deal sets. Its record
+  wasn't among this record's sources.
 
-**Other studies,** whose results changed none of the product decisions above (each in STUDIES.md):
+**Smaller studies and the decisions they drove** (each in STUDIES.md):
 
-- **The quality comparison:** a source check withdrew its first headline, "the baseline won 6 of
-  6". The corrected record: "Neither V5 method has demonstrated an overall advantage worth its
-  extra cost".
-- **Hardening V2:** "the competence bar is not met". On the four held-out documents, "competence is
-  met there by the protocol's measures (progress 0.15 against 0.11). The value bar is missed by one
-  modelled interaction (27 against 26)." Both raters ranked the hardening loop's revision above the
-  iterated chat's on 8 of 10 documents.
+- **The quality comparison** made the review ensemble the engine's analytical core (chapter 1).
+- **Hardening V2** withheld Apply under its stop rule (chapter 3). On the four held-out documents,
+  "competence is met there by the protocol's measures". "The value bar is missed by one modelled
+  interaction (27 against 26)."
 - **Detection experiment 1:** neither extra pass cleared its gate (gain 1 and gain 0, against a
-  minimum of 3), so neither was taken.
-- **G0:** "G0 passes"; of 12 keyed statements, 11 were right, 0 wrong and 1 not decided.
+  minimum of 3), so neither was taken, and "detection work of this kind stops".
+- **G0** passed the plan's decision point for grounding (chapter 6).
 
 ### The product decision
 

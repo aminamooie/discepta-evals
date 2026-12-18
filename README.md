@@ -1,48 +1,68 @@
-# What Our Evaluations Changed: Discepta, from a Staged Pipeline to One Agent Loop
+# From Repair Dossiers to Document Agents: What Our Evaluations Changed
 
-<!-- Working title. The earlier title, kept for the author's final read: "From Repair Dossiers to
-Document Agents: What Our Evaluations Changed". -->
+**[Watch The Other Side (3:55)](https://discepta.com/)** · The film follows a fictional deal through
+Discepta. The studies below report what we measured.
 
-<!-- The story paragraph below is a draft. The author rewrites it in their own words before release. -->
-
-> We built Discepta to stress-test and repair consequential documents. Across successive
-> architectures, we tested what the models contributed, what the surrounding system contributed,
-> and what our evaluations could actually establish. Those results changed the product: which
-> safeguards we retained, which orchestration we simplified, how we checked the finished files, and
-> how we supported authors returning with another version.
+> We built Discepta to stress-test consequential documents, propose repairs, and help authors carry
+> their decisions through successive revisions. We tested staged pipelines, multi-model reviews,
+> repair screens and a general-purpose agent loop against strong plain-agent baselines, with Claude
+> and GPT raters read separately. Some components earned their place: better-framed reviews, fewer
+> harmful edits in particular comparisons, and more accurate re-test reports. Others added cost,
+> discarded useful repairs or failed to outperform the baseline. Those findings shaped today's
+> focus: frontier-model reasoning inside a stateful document workspace, with explicit decisions,
+> checked files and continuity when an edited draft comes back.
 
 This is Discepta's evaluation record, published as recorded, losses included. "We" means me and my
 AI agents.
 
-**The evidence:** a record covering August to December 2026, on documents, prompts and rater
-packets not published here, so no study can be rerun from this repository; [STUDIES.md](STUDIES.md)
-names each record. Every
-rater was a model, and no lawyer rated anything. Most studies are small, and many results were
-inconclusive, unreadable or losses. The runnable demo is synthetic: it shows the judging procedure
-and reproduces no historical result.
+## What the evaluations found
 
-## Three conclusions
+| Where Discepta's machinery helped | Where it didn't |
+| --- | --- |
+| **Better-framed reviews.** Two blind rater pools ranked Discepta's three-call review ensemble first on 6 of 6 documents each, over one strong prompt to the same model, with fewer false accusations (0 and 1, against 3 and 6). It became the engine's core. | **No general advantage over a strong plain agent.** The staged engine read "no advantage" on sealed deal sets; the agent loop that replaced it was flagged for harm against the plain agent; an Opus chat led Discepta-Opus like for like. |
+| **Fewer harmful edits.** With GPT inside, Discepta made 1 harmful change in 30 against the plain GPT agent's 18 in 66; on Opus's list, both rater families agreed it made fewer harmful changes than plain Opus. It fixed fewer each time. | **Applied suggestions.** Review suggestions that read as safe were often harmful when applied verbatim, and a repair screen removed valid repairs along with the harmful ones. |
+| **More accurate re-tests.** The hardening loop's re-test reports had less than half a chat's errors (19.5 against 42 and 46), and a reworded re-test caught 8 and 9 of 9 planted faults in returned files, against 1 and 1, with no false alarm. | **A checker that hurt.** An examining step misruled issues on two of four documents, and the writer obeyed it and damaged the text; a later blind re-test reversed a correct repair. |
+| **Continuity in a rehearsal.** On a returned draft, Discepta found and removed both planted problems, flagged a reversed repair and made no untrue claim. | **Returning authors, unranked.** Neither the rehearsal nor my own run of the workflow, T2, ranked Discepta against a chat, and in T2 the chat took about half Discepta's active time. |
 
-1. **No general advantage over a strong plain agent was shown,** for the staged engine, for the agent
-   loop that replaced it, or for a returning author (chapters
-   [1](FINDINGS.md#1-from-a-staged-pipeline-to-one-agent-loop),
-   [2](FINDINGS.md#2-the-same-model-inside-and-outside-the-harness) and
-   [9](FINDINGS.md#9-returning-authors)).
-2. **The evaluations changed the product where they pinned a failure down.** The staged pipeline gave
-   way to one agent loop, and a button that turned a model's recommendation into a decision was
-   changed (the walkthrough below; chapters [1](FINDINGS.md#1-from-a-staged-pipeline-to-one-agent-loop)
-   and [8](FINDINGS.md#8-findings-that-became-safeguards-change-k-and-use-recommended-draft)).
-   Discepta's own safety screen proved a trade, removing harmful changes and valid repairs together
-   in one run ([chapter 4](FINDINGS.md#4-when-disceptas-own-safety-screen-removed-valid-repairs)).
-3. **The evaluations needed checking too.** About a third of the sealed comparison's answer key proved
-   invalid, only one
-   of ten real-world corrections qualified under the document-only inclusion rules, and a threshold
-   pass "doesn't show that the skill is as good" (chapters
-   [5](FINDINGS.md#5-when-the-answer-key-was-wrong) and
-   [7](FINDINGS.md#7-why-passing-a-threshold-isnt-equivalence-or-a-benefit-to-the-user)).
+The model inside mattered too. Under the same instructions, Opus found 28 of 29 planted problems
+against GPT's 22, and with Opus inside, Discepta's repairs rose from 9 to 16 of 22 with no harmful
+change, close to plain Opus at the same effort. Every figure above, beside its population and
+caveats, opens [FINDINGS.md](FINDINGS.md).
 
-The numbers behind each conclusion, beside their populations and caveats, open
-[FINDINGS.md](FINDINGS.md).
+## How we evaluated
+
+A documented program of comparative evaluations that changed the architecture:
+
+- **Same-model comparisons** of the product against a plain chat or agent, and **cross-model**
+  detection and repair experiments.
+- **Claude and GPT raters, reported separately,** rating blind where the protocol said so, with
+  repeated ratings or runs where used.
+- **Frozen protocols and held-out sets,** declared before spend, with any later amendment labelled
+  as one and the frozen reading kept as the reference.
+- **Script checks of the raters,** and adjudication when a literal answer key proved wrong.
+- **Repairs, harmful edits and newly introduced problems,** always reported as separate measures.
+- **Costs, incomplete runs and after-results amendments** kept in the record.
+
+## The evidence's limits
+
+The record covers August to December 2026, on documents, prompts and rater packets not published
+here, so no study can be rerun from this repository; [STUDIES.md](STUDIES.md) names each record.
+Every rater was a model, and no lawyer rated anything. Most studies are small, a few documents and
+often one run per arm, and some development material was reused. The evaluations show useful
+component gains and successful continuity in a limited rehearsal. They have not yet established
+professional time savings, or superiority on large, recurring matters. The runnable demo is
+synthetic: it shows the judging procedure and reproduces no historical result.
+
+## Where the product went
+
+Strong frontier models supply the reasoning. Discepta supplies the working environment: documents
+and versions, the author's decisions, evidence links, controlled changes, re-examination of
+returned work, and an inspectable account of what remains unresolved. Deterministic checks handle
+what can be established exactly; agents interpret meaning and propose repairs. Simplification kept
+what the evaluations had shown worth keeping: exact evidence, edit safeguards, a truthful status,
+checkable file identity and verification. The intended advantage on large bundles and long
+back-and-forth matters is continuity made explicit, inspectable and dependable. That is the product's
+proposition, not yet a measured result.
 
 ## One failure, start to finish
 
@@ -94,7 +114,10 @@ repository root:
 python3 -m demo run
 ```
 
-It takes under a minute and writes its tables and a short report to `demo/output/`; a fresh run
+The demo deliberately prints `INCOMPLETE` for one example. A synthetic packet exceeds a fixed
+size limit, so the report shows one missing rating out of 78. The command exits successfully.
+
+It takes under a minute and writes its tables and a short report to `demo/output/`. A fresh run
 reproduces the committed files byte for byte. It shows a freeze before rating, blinding, two rater
 families, readings beyond a noise allowance modelled before data, a harm gate, and how missing
 ratings and runs cut short are counted. [demo/README.md](demo/README.md) walks through each step. It

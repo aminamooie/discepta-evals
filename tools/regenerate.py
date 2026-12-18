@@ -152,8 +152,18 @@ REGISTRY: tuple[Entry, ...] = (
     Table("data/v4_cost_totals.csv", "V4: cost totals"),
     Table("data/v4_initial_review_forecast.csv", "V4: forecast for one initial review"),
     Table("data/p4_output_reconciliation.csv", "V4: retained P4 output, re-encoded"),
+    Table(
+        "data/quality_comparison_v2.csv", "Quality comparison, Protocol V2: review quality by arm"
+    ),
     Table("data/harden_v1_totals.csv", "Hardening V1: a competent chat against our script"),
     Table("data/hardening_v2_v21.csv", "Hardening V2 and V2.1"),
+    Table(
+        "data/opus_check_detection.csv", "Effort-and-model test: planted problems found, by model"
+    ),
+    Table(
+        "data/who_finds_who_fixes.csv",
+        "Who finds, who fixes: repairs and harm by list and repairer",
+    ),
     Table("data/bench_v3_line_b.csv", "Line B: fixes and damage by arm"),
     Table("data/key_and_script_checks.csv", "Key and script checks"),
     Table("data/stage_b_development.csv", "Stage B: the development families"),

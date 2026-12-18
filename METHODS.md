@@ -154,22 +154,26 @@ but not how it was made; "blinded, method n/r" means the record says only that r
 | V4 funded rescue diagnostic | partly | no | no | no | no | no | yes | before and after data |
 | V4 completion correction | partly | no | no | no | no | no | no (nothing spent) | after data |
 | V4 planned evidence | no | no | no | no | no | no | no (never run) | none (never run) |
-| Quality comparison | n/r | no | no | n/r | n/r | n/r | n/r | after data |
+| Quality comparison | n/r | original scoring visible, V2 random labels | no | n/r | n/r | V2 quotes | V2 costs | after data |
 | Hardening V1 | n/r | blinded, method n/r | no | n/r | n/r | partly | yes | after data |
 | Hardening V2 | yes | n/r | no | n/r | n/r | n/r | partly | after data |
 | Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
+| Measurement 11 | partly | blinded, method n/r | no | n/r | later | quotes | partly | key audit and fresh ratings after data |
 | Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | one, during the run, before any ruling was read |
-| Detection experiment 1 | n/r | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
+| Detection experiment 1 | partly | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
+| Effort-and-model test | partly | blinded, method n/r | later, two arms | n/r | partly | n/r | yes | GPT re-rating after data |
+| Opus check | n/r | blinded, method n/r | partly | n/r | partly | n/r | yes | after detection, before repair ratings were read |
 | Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | before data (three amendments) |
 | Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | before data; after data, before rulings |
 | Real-corrections validation | n/r | blinded, method n/r | yes | n/a | n/a | n/a | yes | before data |
 | Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | Amendment 8 before data; Amendment 7 before any ruling ran; a wording correction after data; Amendments 1 and 3 undated |
 | Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
-| M0 | partly | n/r | yes | partly | n/r | n/r | yes | after data |
-| G0 | partly | blinded, method n/r | n/r | n/r | n/r | n/r | partly | Amendment 4, undated against the results |
-| Ranking comparison | partly | coin, method n/r | partly | partly: measured, not modelled | n/a | n/r | partly | none after data |
-| Proxy rehearsal | partly | n/r | partly | no | n/a | n/r | yes | after data |
+| M0 | partly | blind to arm | yes | partly | n/r | n/r | yes | after data |
+| G0 | partly | blind to agent verdict | yes on sample | n/r | n/r | n/r | partly | Amendment 4, undated against the results |
+| Ranking comparison | partly | coin, method n/r | yes | partly: measured, not modelled | n/a | n/r | partly | none after data |
+| Proxy rehearsal | partly | route names removed | yes for ratings | no | n/a | n/r | yes | after data |
 | T2 | partly | n/r | partly | yes | n/a | partly | yes | after data |
+| Re-test wording test | n/r | n/r | n/r | n/r | n/r | n/r | n/r | narrowed v12 after v11 |
 | E1 run-1 | yes | n/r | yes | yes | partly | n/r | yes | before data; after data |
 | E1 amendment 2 | yes | n/r | yes | yes | partly | n/r | yes | after data |
 | E1 repair rerun | yes | n/r | yes | n/a | n/r | n/r | yes | after data |
@@ -204,9 +208,10 @@ not a quality evaluation.
 
 **Engine-v5 and Matter.**
 
-- **Quality comparison:** "cost ratios and method descriptions were shown before quality was
-  scored"; "one assessor per document per round"; a source check withdrew the first headline on
-  2026-10-26.
+- **Quality comparison.** The first procedure showed costs and methods before scoring.
+  A source check withdrew its headline on 2026-10-26. Protocol V2 used random letters, kept
+  the key away from assessors, normalized formats and hid costs until scoring. A script checked
+  the assessors’ quotes. Two pools rating the same reviews count as repeated assessment.
 - **Hardening V1:** "blinded", by a method not stated; "one rater per document". "All 988 rater
   quotes were machine-checked and found", a check of the raters' quotes, not of their fix verdicts.
   Its scope was corrected on 2026-10-26.
@@ -216,9 +221,10 @@ not a quality evaluation.
 - **Hardening V2.1:** frozen at a commit "before any paid run". The record declined a change after
   data: "re-judging it after seeing the result would be fitting the rule to the data".
 - **Phase B screen repeat:** the screen rated itself, with "one model family".
-- **Detection experiment 1:** "two blind Claude raters"; a declared gate, a gain of 3 against a noise
-  limit of 5 per document, declared at a time the sources used don't give; scored on the key audit's
-  corrected key.
+- **Detection experiment 1.** The gate was declared on 2026-10-30 before spend, with the
+  new instructions pinned by hash. Two blind Claude raters used the corrected key. The gate
+  required a gain of at least 3, no new decoy or material unsupported accusation and at most
+  5 noise items per document.
 - **Line B:** the key audit's reviewers and re-raters were blind; how the fix ratings were blinded
   isn't stated. Declared on 2026-11-02, before any spend, with "the two-family rule: any claim
   needs both rater families"; the GPT rater's "one-attempt format failure on one packet of each

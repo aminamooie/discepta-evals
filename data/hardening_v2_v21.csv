@@ -1,15 +1,25 @@
-# Population: Hardening V2 (ten documents, four of them held out; two Claude agents per document; corrected 2026-10-27) and Hardening V2.1 (six documents).
-# Basis: values as recorded; V2's harm is "not settled"; V2.1's change was reverted by its pre-registered rule; D2 is the hardening loop.
+# Population: Hardening V2 (ten documents, four of them held out and frozen by bytes; two Claude agents per document; corrected 2026-10-27) and Hardening V2.1 (six documents).
+# Basis: values as recorded, the two raters' means. D2 is the hardening loop, C the competent single chat, C-iter that chat with up to two more rounds. Progress pools fixed plus half of partly fixed over material and decision problems. V2's harm is "not settled", and its three harm figures are different measures, never one count: the main pass rates whole revisions beside each other (1.5 harmful D2 changes, the raters' mean); the per-fix pass rates each applied D2 fix alone (19 rated harmful); an independent adjudication re-judged those 19 (3 harmful, 10 risky, 6 safe). The chat arms have no per-fix rating, and the same independent review found most of the chats' harmful-rated changes risky rather than established harm, so the record draws no whole-suite harm comparison. V2.1's change was reverted by its pre-registered rule.
 study,measure,arm_or_pass,value
-V2,repair progress (all ten documents),D2 (the hardening loop),0.21
-V2,repair progress (all ten documents),the iterated chat,0.35
-V2,repair progress (held-out four),D2 (the hardening loop),0.15
-V2,repair progress (held-out four),the iterated chat,0.11
-V2,documents where both raters ranked D2's revision above the iterated chat's,D2 (the hardening loop),8 of 10
-V2,harmful D2 changes among 19 contested fixes,main pass,1.5
-V2,harmful D2 changes among 19 contested fixes,per-fix pass,19
-V2,harmful D2 changes among 19 contested fixes,separate adjudication,3 (with 6 safe and 10 risky)
-V2,harmful D2 changes among 19 contested fixes,our own adjudication (not confirmed),8
+V2,repair progress (all ten documents),D2 (the hardening loop),0.212
+V2,repair progress (all ten documents),C (the single chat),0.347
+V2,repair progress (all ten documents),C-iter (the iterated chat),0.392
+V2,repair progress (held-out four),D2 (the hardening loop),0.153
+V2,repair progress (held-out four),C (the single chat),0.105
+V2,repair progress (held-out four),C-iter (the iterated chat),0.152
+V2,re-test errors (all ten documents),D2 (the hardening loop),19.5
+V2,re-test errors (all ten documents),C (the single chat),42
+V2,re-test errors (all ten documents),C-iter (the iterated chat),46
+V2,documents where both raters ranked D2's revision above C-iter's,D2 (the hardening loop),8 of 10
+V2,loops that ran to completion and delivered,D2 (the hardening loop),10 of 10
+V2,harmful changes (main pass: whole revisions rated side by side),D2 (the hardening loop),1.5
+V2,harmful changes (main pass: whole revisions rated side by side),C (the single chat),12.5
+V2,harmful changes (main pass: whole revisions rated side by side),C-iter (the iterated chat),17.5
+V2,applied D2 fixes rated harmful (per-fix pass: each fix rated alone),D2 (the hardening loop),19
+V2,those 19 fixes on independent adjudication,D2 (the hardening loop),"3 harmful, 10 risky, 6 safe"
+V2,those 19 fixes on our own adjudication (not confirmed),D2 (the hardening loop),"8 harmful, 9 risky, 2 safe"
+V2,modelled interactions (all ten documents),D2 (the hardening loop),120
+V2,modelled interactions (all ten documents),C-iter (the iterated chat),62
 V2.1,repair progress,before the change,0.115
 V2.1,repair progress,after the change,0.152
 V2.1,harmful changes (the raters' mean),before the change,0

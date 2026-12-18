@@ -7,8 +7,8 @@ values of frozen files. Where an entry says something is not in the records used
 exist in parts of those records that our agents did not open.
 
 How the studies were chosen: our agents read the private records of the two eras and drafted an
-entry for each study whose result record they opened, whatever its result. Three more studies
-appear in the ledgers without a result record they opened; they are listed at the end.
+entry for each study whose result record they opened, whatever its result. One ledger item
+without a reviewed result record is listed at the end.
 FINDINGS.md tells only the studies that changed the product, and "Across studies", below the
 entries, holds the operational incidents and spend reconciliations that FINDINGS.md summarizes.
 
@@ -354,6 +354,8 @@ Where a record names no basis, the entry says so.
 
 ### 11. Quality comparison: Engine V5 against one competent prompt
 
+**First scoring procedure**
+
 - **Evidence type:** an original result, later corrected; the corrected record is a source-checked
   re-reading of the first.
 - **Changes after results:** on 2026-10-26 a source check withdrew the first headline. The first
@@ -376,7 +378,20 @@ Where a record names no basis, the entry says so.
   8–10× the baseline.
 - **Limits:** the scoring weaknesses above, and "A suggestion that reads as safe is not shown to be
   safe when applied."
-- **Source record:** QUALITY_COMPARISON_V1.md.
+**Protocol V2, separate blinded rounds**
+
+- **Evidence type:** a document-only comparison on six documents later used in development.
+- **Changes after results:** assessors got randomly labelled reviews in a common format with
+  costs hidden. These rounds replaced the earlier scoring procedure.
+- **Arms and models:** the same GPT model did a single high-effort review and a three-call
+  ensemble. The third arm was a review-first pipeline, then the ensemble inside the engine.
+- **Scoring:** one fresh assessor per document per round from a different model family. Scripts
+  found all 351, 423 and 436 assessor quotes in the respective checks.
+- **Results:** two rater pools each put the ensemble first on all six documents. In later rounds
+  the ensemble or its in-engine version finished first on all five and all six documents.
+- **Limits:** the pools saw the same baseline and ensemble outputs. They rated suggestions
+  before anyone applied them. [Full table and costs](tables/quality_comparison_v2.md).
+- **Source records for both procedures:** QUALITY_COMPARISON_V1.md and EVAL_PROTOCOL_V2.md.
 
 ### 12. Hardening V1: an apply-and-recheck script, not the product
 
@@ -402,7 +417,7 @@ Where a record names no basis, the entry says so.
 - **Limits:** one rater per document, and the script was not the product's loop.
 - **Source record:** HARDEN_RESULTS_V1.md.
 
-### 13. Hardening V2: the hardening loop against an iterated chat
+### 13. Hardening V2: the hardening loop against single and iterated chats
 
 - **Evidence type:** an original registered result. The protocol was frozen at a commit "before any
   paid evaluation run"; commit IDs stay in the private records.
@@ -411,14 +426,16 @@ Where a record names no basis, the entry says so.
   "is not confirmed".
 - **Dates:** the record was corrected on 2026-10-27; its spend entries fall on 2026-10-27,
   04:27-05:32Z (my reconstruction from the ledger).
-- **Question:** whether the hardening loop (D2) meets the protocol's competence bar against an
-  iterated chat.
-- **Arms and models:** D2 against the iterated chat; the records used don't name the model.
+- **Question:** does the hardening loop (D2) meet the competence bar against a single chat and
+  the value bar against an iterated chat?
+- **Arms and models:** D2, one competent chat (C) and that chat with up to two more rounds
+  (C-iter). The records used don't name the model.
 - **Set:** ten documents, four of them held out and "frozen by bytes sha256".
 - **Scoring:** two Claude agents per document in the main pass, which the record calls
   "independent", and "one per-fix": separate agents, but one rater family.
-- **Registered result:** "Verdict: the competence bar is not met." Progress was 0.21 against the
-  chat's 0.35.
+- **Registered result:** "Verdict: the competence bar is not met." In the order D2, C and C-iter,
+  repair progress was 0.212, 0.347 and 0.392. Re-test errors were 19.5, 42 and 46.
+  [Detailed results](tables/hardening_v2_v21.md).
   - On the held-out four: "competence is met there by the protocol's measures (progress 0.15
     against 0.11). The value bar is missed by one modelled interaction (27 against 26)."
   - "Both raters ranked D2's revision above the iterated chat's on 8 of 10 documents."
@@ -450,6 +467,18 @@ Where a record names no basis, the entry says so.
 - **Limits:** "it repairs less than a chat that damages more."
 - **Source record:** HARDEN_RESULTS_V2_1.md.
 
+### 14a. Measurement 11
+
+- **Evidence type:** development comparison, model-rated, two blind Claude raters per packet.
+- **Changes after results:** a later key audit reduced the count of repairable sites from 23
+  to 22. The original ratings and the fresh ratings below stay separate.
+- **Set:** the plain GPT agent ran on four documents. The GPT-based repair loop ran on three.
+- **Results:** on the three shared documents, the loop fixed 10 of 23 and introduced 1 harmful
+  change in 30. The plain agent fixed 13 of 23 and introduced 18 in 66. The loop missed its
+  harmful-change limit of 3%. A subsequent rating gave 2 in 30 and 23 in 66.
+- **Cost:** $9.89 conservative. Two early runs lacked the study label in the spend ledger.
+- **Source record:** REVISION_DEV_LOG_V1.md.
+
 ### 15. Phase B screen repeat: does Discepta's safety screen repeat its rulings?
 
 - **Evidence type:** an original development diagnosis.
@@ -477,9 +506,9 @@ Where a record names no basis, the entry says so.
 
 - **Evidence type:** an original result against a gate the record declares.
 - **Changes after results:** none in the records used.
-- **Dates:** its spend entries are dated 2026-10-31.
-- **Question:** does a "lens" pass or a "repeat" pass clear the gate: a minimum gain of 3, with a
-  noise limit of 5 per document?
+- **Dates:** declared 2026-10-30 before spend, with spend entries on 2026-10-31.
+- **Question:** does a second lens or a repeat gain at least 3, add no decoy or material
+  unsupported accusation, and keep noise to at most 5 per document?
 - **Set:** development documents, scored on the corrected key.
 - **Scoring:** "two blind Claude raters per document".
 - **Registered result:** as recorded against the gate:
@@ -488,7 +517,33 @@ Where a record names no basis, the entry says so.
   - "selected": null, so neither was taken.
 - **Cost:** $1.1283 conservative, $1.0693 list.
 - **Limits:** development only; one rater family; not human-calibrated.
-- **Source record:** DETECT_EXP_1_RESULTS_V1.json.
+- **Source records:** DETECT_EXP_1_RESULTS_V1.json and REVISION_DEV_LOG_V1.md.
+
+### 16a. Effort-and-model test
+
+- **Evidence type:** development comparison declared on 2026-11-01 before spend.
+- **Changes after results:** the Opus check added a second rater family on two arms.
+- **Set:** four documents, 29 planted problems, the same frozen instructions, one list per arm.
+- **Results:** the Claude pair credited GPT at high with 22, GPT at maximum with 21, Fable
+  with 27 and Opus with 28. No experimental arm passed the full rule. The GPT rater confirmed
+  the 28 and 22 but counted 31 material unsupported accusations on Opus’s list where the Claude
+  pair counted 2. [Results and limitations](tables/opus_check_detection.md).
+- **Cost:** $3.1117 conservative.
+- **Source record:** REVISION_DEV_LOG_V1.md.
+
+### 16b. Opus check
+
+- **Evidence type:** development comparison declared on 2026-11-02 before spend.
+- **Changes after results:** amendment A withdrew the comparison of the machinery alone
+  after the detection step, before anyone read a repair rating. The repair arms used different
+  models.
+- **Set:** one run per arm on three documents with 22 repairable sites, using the same Opus lists.
+- **Results:** plain Opus at maximum fixed 19, the loop with GPT inside fixed 9. The Claude
+  pair counted 4 harmful changes in 66 and 1 in 27 respectively. The GPT rater counted 16 in 66
+  and 0 in 27. The loop exhausted its allowance in the second pass on two documents.
+  [Repair comparison with fresh ratings](tables/who_finds_who_fixes.md).
+- **Cost:** $12.3140 on its $20 line.
+- **Source record:** REVISION_DEV_LOG_V1.md.
 
 ### 17. Line B: Discepta with Opus inside against plain agents
 
@@ -499,8 +554,9 @@ Where a record names no basis, the entry says so.
   Of the two narrower scoring bases: "Neither was chosen after the results."
 - **Dates:** declared 2026-11-02, "before any spend". The summary is dated 2026-11-03, and the site
   check ran that day. The spend lines for the two rated sets are dated 2026-11-02 to 2026-11-03.
-- **Question:** does Discepta with Opus inside fix more planted problems than plain agents, within
-  the development bar of "at least 18 of 22 fixed and no more than 3% harmful changes"?
+- **Question:** on the same lists, does Discepta with Opus inside do better on fixes and harm
+  than plain Opus at the same effort, reach plain Opus at maximum effort, and clear the
+  development bar of "at least 18 of 22 fixed and no more than 3% harmful changes"?
 - **Arms and models:** plain Opus at max; Discepta's draft (Opus inside, before its screen); plain
   GPT (working from the Opus list); plain Opus at high; and Discepta delivered (Opus inside). "The
   plain Opus arms had only Read". The revision log's table names them: Opus 5.5 and GPT-6.1 Sol.
@@ -615,7 +671,8 @@ Where a record names no basis, the entry says so.
 
 - **Evidence type:** an operational diagnosis, not a quality evaluation. It concerns the model
   provider's cyber safeguard, not Discepta's own screen.
-- **Changes after results:** none in the records used.
+- **Changes after results:** the record proposes a fixed CLI version and a bounded retry
+  policy. The records used here do not establish adoption.
 - **Dates:** its launches are stamped 2026-11-04; it belongs to the Stage C launches.
 - **Question:** which factor made the safeguard stop the launches?
 - **Registered result:** none. As recorded: "No factor reproduces the stops on demand." "The stops
@@ -735,7 +792,8 @@ Where a record names no basis, the entry says so.
 - **Limits:** "What it does not show: that the loop adds no harm. Fourteen runs with one or two
   events cannot". The ledger and Amendment 4 compare the loop's harms with different plain-agent
   samples: against the recorded baseline, one of the loop's three harms is the plain agent's own
-  edit; against both samples, all but one are (my reading of Amendment 4's list).
+  edit. Across both samples the plain agent also made all but one of those edits (Amendment 4
+  and the ledger’s M0 entry).
 - **Source record:** M0_PROTOCOL_V1.md; M0_PART_A_RESULTS_V1.json;
   M0_PART_B_LOOP_AZURE_READING_V1.json; M0_PART_B_LOOP_AZURE_AMENDMENT_3_V1.json;
   MATTER_PROGRESS_LEDGER_V1.md.
@@ -759,7 +817,9 @@ Where a record names no basis, the entry says so.
   holds $0.48 in 32 entries, with no real bill, which equals 32 such reservations (my arithmetic).
   The other $0.24 is G0's smoke runs' 14 searches ($0.21) and two searches from a later grounding
   run on 2026-11-12 ($0.03), by their ledger labels (my attribution).
-- **Limits:** only G0's result lines were read; we did not reproduce its search material.
+- **Blind sample:** a Claude rater and a GPT rater each judged 14 checks without seeing the
+  agent’s verdict. Both agreed with the agent on the same 12 checks.
+- **Limits:** these two memos cover a narrow set of public facts. The search material is omitted.
 - **Source record:** G0_RESULTS_V1.md; MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 25. Ranking comparison: is the product's ranking worse than a chat's?
@@ -769,7 +829,8 @@ Where a record names no basis, the entry says so.
   seen."
 - **Dates:** read on 2026-11-14.
 - **Question:** is the product's ranking worse than a plain chat's ranking?
-- **Set:** 14 cases, development only.
+- **Set:** 14 cases across seven families, two runs each. Five were the already scored
+  Stage D families and two were development families. This is development evidence.
 - **Scoring:** two rater families. Chance was measured by the chats' spread between their own two
   runs.
 - **Registered result:** "No worse detected at this resolution." The product's pass was preferred 7
@@ -801,6 +862,8 @@ Where a record names no basis, the entry says so.
     Discepta's, so under the cut-short rule in METHODS.md the stop is the evaluation's cap, never
     the product's failure: "The run is recorded as stopped by the harness, never as Discepta's
     loss".
+  - On the second attempt, the page refused the entire returned set because one file was
+    unchanged. This was a product defect. A subsequent change fixed the import.
 - **Dates:** registered 2026-11-18; the report is dated 2026-11-20.
 - **Question:** "an agent in the author's seat, before T2".
 - **Arms and models:** "Discepta's page, and two runs of one continuing Opus 5.5 chat".
@@ -847,8 +910,8 @@ Where a record names no basis, the entry says so.
   its timer record is broken", and quality had none.
   - Quality was "inconclusive" under both families: Claude's raters, Discepta [9, 8] against the
     chat [8, 7]; GPT's raters, [8, 7] against [6, 7].
-  - The record counts Discepta's critical losses as 0 by the verdict's own definition and 1 by the
-    code; the records used don't define a critical loss.
+  - The verdict counted zero critical losses for Discepta. The code reported one because
+    the rating reader dropped a leading non-breaking space that the final file retained.
   - The lean, in words: under both rater families the chat scored better on average, and its active
     time was about half Discepta's (my description and my arithmetic). The verdict stays "no
     reading".
@@ -866,6 +929,19 @@ Where a record names no basis, the entry says so.
   - The chat's loss packet "cannot see [my] four edits", and "Discepta's arm got a second look on
     losses, because its check is by code".
 - **Source record:** FIRST_PAGE_A.md (sections 4 and 5); MATTER_PROGRESS_LEDGER_V1.md.
+
+### 27a. Re-test wording test
+
+- **Evidence type:** matched development runs on returned drafts with nine planted faults,
+  two runs per wording, under a decision rule set before results.
+- **Changes after results:** the second candidate narrowed one class of alerts after the first
+  candidate raised too many false alarms. The new reasons were recorded before the new runs.
+- **Results:** v11 caught all nine faults twice, against 1 and 0 for v10. Extra false alarms kept
+  v10 in place. In the second test v12 caught 8 and 9, against 1 and 1 for v10. No run in the
+  second test raised a false alarm. The rule selected v12.
+- **Limits:** the same returns were used again. This compares versions of Discepta’s re-test.
+- **Cost:** the ledger reports $10.10 against $21 for the two tests combined.
+- **Source record:** MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 28. E1 run-1: model or product? (the frozen reading)
 
@@ -1021,9 +1097,9 @@ Where a record names no basis, the entry says so.
     that difference between the models is real."
 - **Cost:** "\$21.07322, against a worst case of $74.70478", real bill.
 - **Limits:**
-  - "the floor's power is weak at the tie rates seen (0.43 to 0.71)";
-  - modelled: "with 16 wrong objections, a skill that holds 0.30 less often fails only about half
-    the time (51.7–55.5%)";
+  - The floor’s preference test had weak power at the observed tie rates (0.43 to 0.71).
+  - The guard’s model used 16 wrong objections. A skill that held 0.30 less often failed
+    the guard only 51.7–55.5% of the time.
   - "it doesn't show that Push back is better".
 - **Source record:** RESULTS-3g-PUSHBACK.md; MATTER_PROGRESS_LEDGER_V1.md.
 
@@ -1147,12 +1223,5 @@ lessons; the detail is here.
 
 ## Studies not covered here
 
-Three studies of the engine-v5 and Matter era appear in the ledgers, but their result records were
-not among the files our agents opened:
-
-- a matched test of the re-test wording, whose spend line stood at "\$10.10 of $21";
-- an effort test on 2026-11-01, $3.1117 conservative;
-- a $0 check of whether the plain agent holds up on large deal sets.
-
-Stage C is covered only by its gate result (entry 18), and the quality comparison only by its first
-round (entry 11).
+The ledger lists a $0 check of whether a plain agent holds up on large deal sets. We did not
+review a result record for it. Stage C is covered only by its gate result (entry 18).
