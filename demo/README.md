@@ -15,6 +15,13 @@ report to `demo/output/`. It prints the same report, with two lines about the fr
 one line naming the output folder after it. A fresh run reproduces the committed files byte for
 byte. `python3 -m demo --help` lists the commands.
 
+**The default run is intentionally incomplete.** One of 40 items stops at the
+evaluation limit. One of the 78 remaining rating slots has no verdict. The available
+sample still shows the sign-test mechanics. One scripted family reads “better” and the
+combined diagnostic is inconclusive. The study verdict is **withheld**. Both summary
+CSVs put the scope on every row. For a programmatic conclusion use `Judged.conclusion`,
+which returns `None` when either a run or a required rating is missing.
+
 Two synthetic arms are compared, a baseline and a candidate. A reading says whether the candidate
 is better or worse than the baseline, or that the evidence is inconclusive. What the run shows, in
 order:

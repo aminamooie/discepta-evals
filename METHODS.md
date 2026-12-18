@@ -1,14 +1,14 @@
 # Methods
 
-"We" means me and my AI agents. This file lists the evaluation methods behind
-[FINDINGS.md](FINDINGS.md) and says which study used which. Each study is described in
-[STUDIES.md](STUDIES.md), under the same name.
+This guide explains the evaluation methods behind
+[FINDINGS.md](FINDINGS.md) and explains which controls each study used.
+[STUDIES.md](STUDIES.md) gives their full descriptions and source records.
 
-**Not every historical study was registered in advance, rated blind, or amended only before data.**
-Many weren't. The early studies used few of these methods, and some methods appear only late. The
-V4 studies used almost none: no V4 output was ever rated, so none of the rater-side methods applied
-("No efficacy run has occurred."). The table below records what each study did, not what it should
-have done.
+**The controls varied by study.** The table below records where a plan was frozen, who
+rated the work, what the raters could see and when a rule changed. Some amendments
+came after results. In V4 the pipeline made internal decisions about proposed findings.
+It never delivered a signed live dossier for the planned quality comparison. The later
+rating procedures apply only to the studies that actually used them.
 
 The demo in `demo/` shows the method on synthetic data. It doesn't reproduce the historical results,
 and where its rules differ from a study's registered rule, the study's rule is the one described
@@ -90,8 +90,8 @@ filings nor any list of them is in this repository, because some of them feed se
   policy asks (edgar-fetch.mjs). The plan's ceiling was 10 requests a second (ENSEMBLE_PLAN_V1.md).
   A second tool, at "\$0, no model calls", "never touches the network": it writes the request
   lists and reads the saved bytes as text, and because the corrections are answer material,
-  "stdout carries counts only" (edgar-harvest.ts). No committed record states the harvest's size,
-  so I counted it from its folders on 2026-12-11 (UTC): 6,290 saved files, search and index pages
+  "stdout carries counts only" (edgar-harvest.ts). No committed record states the harvest's size.
+  A folder count on 2026-12-11 (UTC) found 6,290 saved files, search and index pages
   among them, about 1.7 GiB, and 13 request lists. A later corpus-recovery fetch, on 2026-11-09,
   saved 45 of 45 leads (12.5 MB); the ledger records it as "a separately registered cohort with
   the lowest priority", "not yet assembled or qualified" (ENSEMBLE_PROGRESS_LEDGER_V1.md).
@@ -130,8 +130,9 @@ filings nor any list of them is in this repository, because some of them feed se
 
 ## Which study used which
 
-Rows are the studies in STUDIES.md, oldest first. The V4 rows come from the V4 records; the others
-from the engine-v5 and Matter records.
+The table follows the catalogue's original numbering, with additional rows for separate
+protocols and follow-ups. The first ten rows cover V4. The later rows cover engine-v5
+and Matter. The local application check in study 11 demonstrates delivery only.
 
 - **yes:** the record shows the method was used.
 - **partly:** part of it was used; the notes say which part.
@@ -147,33 +148,34 @@ but not how it was made; "blinded, method n/r" means the record says only that r
 | V4 qualification runs | partly | no | no | no | no | no | yes | after data |
 | V4 checkpointed run | partly | no | no | no | no | no | yes | after data |
 | V4 forensic review | no | no | no | no | no | no | no (nothing spent) | after data |
-| V4 completion action | partly | no | no | no | no | no | yes, as designed | before any use of its grant |
+| V4 completion action | partly | no | no | no | no | no | yes, observed | revised before execution |
 | V4 output calibration | partly | no | no | no | no | no | no (no dispatch) | after data |
 | V4 P4 output reconciliation | partly | no | no | no | no | no | no (no provider calls) | none recorded |
 | V4 funding review | partly | no | no | no | no | no | no (no provider work) | before data |
 | V4 funded rescue diagnostic | partly | no | no | no | no | no | yes | before and after data |
 | V4 completion correction | partly | no | no | no | no | no | no (nothing spent) | after data |
 | V4 planned evidence | no | no | no | no | no | no | no (never run) | none (never run) |
-| Quality comparison | n/r | original scoring visible, V2 random labels | no | n/r | n/r | V2 quotes | V2 costs | after data |
+| Quality comparison, first protocol | n/r | no | no | n/r | n/r | n/r | n/r | withdrawn headline |
+| Quality comparison, V2 | n/r | random labels, key held apart | no | n/r | n/a | assessor quotes | conservative costs | later engine rounds |
 | Hardening V1 | n/r | blinded, method n/r | no | n/r | n/r | partly | yes | after data |
-| Hardening V2 | yes | n/r | no | n/r | n/r | n/r | partly | after data |
+| Hardening V2 | yes | random arm letters, separate key | no | n/r | n/r | n/r | partly | adjudication added after data |
 | Hardening V2.1 | partly | n/r | n/r | n/r | n/r | n/r | yes | none after data |
-| Measurement 11 | partly | blinded, method n/r | no | n/r | later | quotes | partly | key audit and fresh ratings after data |
 | Phase B screen repeat | n/r | n/a | no | n/a | n/a | n/a | yes | one, during the run, before any ruling was read |
-| Detection experiment 1 | partly | blinded, method n/r | no | partly | partly | n/r | yes | n/r |
-| Effort-and-model test | partly | blinded, method n/r | later, two arms | n/r | partly | n/r | yes | GPT re-rating after data |
-| Opus check | n/r | blinded, method n/r | partly | n/r | partly | n/r | yes | after detection, before repair ratings were read |
+| Detection experiment 1 | partly, pass instructions | blinded | no | partly | partly | n/r | yes | n/r |
+| Measurement 11 | n/r | blind reratings | partly | n/r | corrected later | partly | partly | key and rating form revisited |
+| Effort and model check | partly, review instructions | blind Claude raters | two arms rerated by GPT | gate declared | corrected key | n/r | yes | follow-up ratings |
+| Opus list, repair | n/r | coded packets | yes on primary pair | n/r | corrected key | partly | partly | reused older ratings for context |
 | Line B | n/r | the audit blinded, method n/r | partly | no | partly | yes | yes | before data (three amendments) |
 | Stage B/C | n/r | blinded, method n/r | partly | n/r | partly | yes | yes | before data; after data, before rulings |
 | Real-corrections validation | n/r | blinded, method n/r | yes | n/a | n/a | n/a | yes | before data |
 | Stage D | yes | blinded, method n/r | yes | partly | yes | partly | yes | Amendment 8 before data; Amendment 7 before any ruling ran; a wording correction after data; Amendments 1 and 3 undated |
 | Returning-author local verification | n/r | n/a | n/a | n/a | n/a | n/a | n/a | n/r |
-| M0 | partly | blind to arm | yes | partly | n/r | n/r | yes | after data |
-| G0 | partly | blind to agent verdict | yes on sample | n/r | n/r | n/r | partly | Amendment 4, undated against the results |
-| Ranking comparison | partly | coin, method n/r | yes | partly: measured, not modelled | n/a | n/r | partly | none after data |
-| Proxy rehearsal | partly | route names removed | yes for ratings | no | n/a | n/r | yes | after data |
-| T2 | partly | n/r | partly | yes | n/a | partly | yes | after data |
-| Re-test wording test | n/r | n/r | n/r | n/r | n/r | n/r | n/r | narrowed v12 after v11 |
+| M0 | partly | raters blind to arm | yes | partly | n/r | n/r | yes | after data |
+| G0 | partly | outcome withheld on 14 checks | yes, blind sample | n/r | n/r | n/r | partly | sample amendment |
+| Ranking comparison | partly | side assigned by precomputed coin | yes, read separately | measured spread | n/a | n/r | partly | none after data |
+| Proxy rehearsal | partly | route names omitted from rating packets | partly | no | n/a | n/r | yes | after data |
+| T2 | partly | quality blinded, exceptions by task | partly | yes | n/a | partly | yes | after data |
+| Re-test wording | n/r | n/r | n/a | pre-set adoption rule | planted faults and decoys | n/r | yes | new narrower candidate |
 | E1 run-1 | yes | n/r | yes | yes | partly | n/r | yes | before data; after data |
 | E1 amendment 2 | yes | n/r | yes | yes | partly | n/r | yes | after data |
 | E1 repair rerun | yes | n/r | yes | n/a | n/r | n/r | yes | after data |
@@ -196,35 +198,47 @@ not a quality evaluation.
   planned one independent reviewer plus me, and a frozen source-based checklist, but never reached
   review. The planned evidence named "blinded" rating, a frozen "rooted P1-P5 obligation manifest",
   independent annotation and a non-inferiority rule, with no margin given in the sources used.
-- **Ledger:** unknown outcomes were charged at the full reserve. The completion action's design
-  said "Every recovery is a distinct rooted and accounted physical attempt", but its spend, if any,
-  isn't in the sources used.
-- **Amendments:** the qualification runs' code was corrected after most runs; in the checkpointed
-  run, projections were written for phrases seen in responses, and a bookkeeping field was removed
-  after a failure; the completion action's one-shot semantics were superseded before any use of its
-  grant; the calibration lowered its estimates after measuring; the funding review's correction of
-  2026-09-09 came before any funded run; the funded diagnostic's limits were set before data, and new
-  allowances proposed after data were never activated.
+- **Ledger.** Measured usage and search costs appear alongside conservative amounts for
+  uncertain outcomes. [The action rows](tables/v4_paid_runs.md) separate accounting events,
+  reported submissions, open reserves and liability. Q27a was a second sandbox failure.
+  For E we recomputed 578 meter and 848 execution event roots with sequence, payload and
+  predecessor checks. We compared the authorization, consumption, checkpoint and input
+  hashes, and avoided adding nested grounding costs twice. For F we used the preserved
+  September 13 stop, whose hash matches the report, in place of the September 11 subtotal.
+  These are local consistency checks. The public package contains aggregate data only.
+- **Changes.** Code and schemas changed after stops. E’s completion rules changed before
+  execution. The calibration reduced its estimate after measurement. The funding review
+  was corrected before F. The September 11 correction proposed changes after the initial
+  rescue stop. The later stop documents further work under the same cumulative limits.
+  Local tests of signing with synthetic responses are separate from live analytical work.
 
 **Engine-v5 and Matter.**
 
-- **Quality comparison.** The first procedure showed costs and methods before scoring.
-  A source check withdrew its headline on 2026-10-26. Protocol V2 used random letters, kept
-  the key away from assessors, normalized formats and hid costs until scoring. A script checked
-  the assessors’ quotes. Two pools rating the same reviews count as repeated assessment.
+- **Quality comparison.** The first protocol exposed costs and method descriptions before
+  scoring. Its headline was withdrawn on October 26. Under V2, random letters, normalized
+  files and a separate label key hid arm identity. Assessors scored before seeing costs.
+  Their quotes were checked against the source. Both round-two pools rated the same generated
+  reviews. Separate pools do not supply independent generations. Round three had five documents.
+  Suggested edits were judged in context. Applying them was a separate experiment.
 - **Hardening V1:** "blinded", by a method not stated; "one rater per document". "All 988 rater
   quotes were machine-checked and found", a check of the raters' quotes, not of their fix verdicts.
   Its scope was corrected on 2026-10-26.
-- **Hardening V2:** the protocol was frozen at a commit "before any paid evaluation run", and the
-  four held-out documents were "frozen by bytes sha256". Two Claude agents per document, so one
-  family; a separate adjudication was added "after review".
+- **Hardening V2.** The protocol was fixed before paid execution and the four held-out
+  documents had byte hashes. Two independent Claude raters saw random arm letters without
+  the label key, prices or method names. A separate per-fix pass and later adjudication
+  examined different units. The chats did not receive the same per-fix pass.
 - **Hardening V2.1:** frozen at a commit "before any paid run". The record declined a change after
   data: "re-judging it after seeing the result would be fitting the rule to the data".
 - **Phase B screen repeat:** the screen rated itself, with "one model family".
-- **Detection experiment 1.** The gate was declared on 2026-10-30 before spend, with the
-  new instructions pinned by hash. Two blind Claude raters used the corrected key. The gate
-  required a gain of at least 3, no new decoy or material unsupported accusation and at most
-  5 noise items per document.
+- **Detection experiment 1.** The declaration preceded spending and the new pass instructions
+  had a pinned hash. Two blind Claude raters used the corrected key. The declared minimum gain
+  was three, with a noise limit of five per document.
+- **Measurement 11 and the Opus follow-up.** The original reading used 23 repair sites. The
+  corrected key has 22. The later comparison paired previous A4-form ratings for Discepta
+  with fresh ratings of the plain agent. GPT did not rate the plain-agent contract. For the
+  primary pair repairing the Opus list, GPT agreed with the two Claude raters on fixed sites.
+  Effort and detection were assessed separately on four development documents. Both rater
+  families read the Opus-max and GPT-high lists. Their accusation counts diverged.
 - **Line B:** the key audit's reviewers and re-raters were blind; how the fix ratings were blinded
   isn't stated. Declared on 2026-11-02, before any spend, with "the two-family rule: any claim
   needs both rater families"; the GPT rater's "one-attempt format failure on one packet of each
@@ -244,27 +258,34 @@ not a quality evaluation.
   Amendment 7 was "committed before any ruling runs"; the sources used don't date Amendments 1 and
   3. After data, a wording correction: "too broad".
 - **Returning-author local verification:** an engineering check with synthetic responses at $0.
-- **M0:** "Registered before any M0 data"; no sha256 freeze in the sources used. Harm was read under
-  each family, and an adjudicator ruled one split. Sites fixed had an allowance for the baseline's
-  spread; harm had none. Three amendments came after data.
-- **G0:** a protocol and a frozen configuration, with no sha256 in the sources used; its blind-rated
-  sample "is rated as registered", and its protocol's Amendment 4, on that sample, is undated
-  against the results. Its own table gives $0.7884 for 9 runs on the real bill; its ledger line's
-  $0.48 in 32 entries equals 32 search reservations at $0.015 (my arithmetic), and G0's record
-  names 16. By their ledger labels, the other $0.24 is G0's smoke runs' 14 searches ($0.21) and two
-  searches from a later grounding run on 2026-11-12 ($0.03) (my attribution).
-- **Ranking comparison:** "Registered before any data"; no sha256 freeze in the sources used. "No
-  rule, coin, packet or count changed after a result was seen." Two families, each read separately.
-  Its allowance was measured, not modelled: "That spread is the protocol's measure of chance". It
-  cost $0.8597, on the passes' own bills, which the ledger's entries match, with the raters on
-  subscriptions.
-- **Proxy rehearsal:** registered on 2026-11-18, before its runs but after one step the record calls
+- **M0.** The registered protocol kept raters blind to arm. Harm was read separately by
+  family. An adjudicator ruled one split. The allowance applied to sites fixed. Three
+  amendments followed the data.
+- **G0.** The protocol preceded data. The sample amendment followed a dry run. On the
+  14-check sample, Claude and GPT rated blind to the agent’s outcome. Each agreed with it
+  on 12 checks and they agreed with each other on 13. Agreement is separate from the 12
+  keyed statements. The result table gives $0.7884 for nine model runs and the search line shows
+  $0.48 in 32 entries. This equals 32 search reservations at $0.015 (my arithmetic), and G0's record
+  names 16. By their ledger labels, the other $0.24 is G0's smoke runs' 14 searches (\$0.21) and two
+  searches from a later grounding run on 2026-11-12 (\$0.03) (my attribution).
+- **Ranking.** Before data, a configuration coin placed the product first on seven cases
+  and the chat first on seven. No particular coin algorithm is inferred. The 14 paired cases
+  came from two recorded runs in each of seven synthetic families, including five deal sets
+  scored previously. Rater families were read separately. Two chat rankings measured spread.
+  The ranking passes cost $0.8597 and the raters used subscriptions.
+- **Proxy rehearsal.** The packets omitted route names. The protocol was registered on
+  November 18 before the journeys but after
   the "setter's step"; "no formula, no modelled figure and no single score". Our planning agent's
   rulings on the bound stop and on thinking are both dated 2026-11-18; the mark "ruled before any
   chat ran" belongs to a third ruling, that the prompt bound is the same on both routes.
-- **T2:** registered on 2026-11-20; its rule's model script is identified by sha256; modelled on
-  equal arms before data; a code check of losses on Discepta's arm only; two deviations, with "No
-  number is adjusted", and the crossover not run.
+- **T2.** The protocol was registered on November 20 and its model script had a hash.
+  Final drafts and statements had neutral filenames and no tool traces for quality rating.
+  The author knew the route. Loss checks and timing followed their own procedures.
+  Only Discepta had the additional loss check. No value was adjusted and the crossover
+  was never run.
+- **Re-test wording.** Two v10 runs were made for each candidate. The decision rule
+  preceded each pair of tests. The second candidate narrowed the first and reused development
+  returns. Fixes were reported separately from faults caught and false alarms.
 - **E1 run-1:** re-frozen before any scored call, after the first freeze was found not to hold the
   keys. Both families read every measure. After data came amendment 2 and the repair ruling.
 - **E1 amendment 2:** a new freeze manifest; itself an after-data amendment.

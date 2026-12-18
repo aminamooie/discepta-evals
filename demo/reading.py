@@ -13,6 +13,8 @@
 3. The harm gate. Harm is a gate, not a weight: if every family calls the same
    candidate edit harmful, a "better" reading is held, whatever the counts.
 
+This module describes the available sample. Only Judged.conclusion applies
+the full-study completeness condition after accounting for omitted runs.
 The items where the families disagree are listed by ``demo.disputes`` as a
 diagnostic; they play no part here.
 """

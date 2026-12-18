@@ -2,7 +2,7 @@
 
 ### E1: cells read as ahead, by comparison
 
-Population: E1's pairwise counts of cells read as ahead, 55 cells per comparison (11 deciding measures by case and reader), in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, written after the data).
+Population: E1's pairwise counts of cells read as ahead, 55 cells per comparison (11 deciding measures by case and reader), in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, drafted after earlier results while the last case was running).
 
 Basis: only like-for-like comparisons decide; the model question (Discepta-GPT against Discepta-Opus) gave no reading on every deciding measure in both readings; amendment 2 changed only the GPT chat's values (two remade runs); on equal arms the protocol modelled 13 to 37 ahead readings over the 110 like-for-like cells (a model, not an observation).
 

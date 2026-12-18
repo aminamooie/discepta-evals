@@ -2,9 +2,9 @@
 
 ### V4: what ended each run
 
-Population: 34 V4 runs (Q01-Q33 and the checkpointed run's first step C0), each assigned to the one cause that ended it, from the ledger's own diagnosis of that run; the grouping is mine, not the ledger's.
+One retrospective primary cause per attempt, including all 34 Q attempts and C0. The final alternative row is a sensitivity check and excluded from the total. Several model-written fields were required by our own schemas.
 
-Basis: recorded liability (usage at frozen rates, search charges and full reserves for unknown outcomes), not invoices; Q11 is counted at its P1 spend only. Several of the fields the model wrote were fields our own schemas asked it to write.
+Liability at recorded rates includes recorded usage, search costs and conservative charges. The open reserve is excluded. None of these figures is an invoice. Dates refer to UTC.
 
 | class | definition | runs | count | recorded_liability_usd |
 | --- | --- | --- | ---: | ---: |
@@ -14,8 +14,8 @@ Basis: recorded liability (usage at frozen rates, search charges and full reserv
 | model_reference_selection | the model's choice of references (empty, redundant or in the wrong list) | Q24 Q25 Q32 | 3 | 34.975400 |
 | model_output_format | key spelling, repeated keys or unpaired arrays in model output | Q09 Q28 Q30 | 3 | 24.833500 |
 | unknown_provider_outcome | timeout or connection error; charged at the full reserve | Q05 Q14 Q17 Q29 Q31 | 5 | 23.975090 |
-| operational_sandbox | run launched inside a network-restricted sandbox | Q21 | 1 | 0.286720 |
+| operational_sandbox | run launched inside a network-restricted sandbox | Q21 Q27a | 2 | 0.573440 |
 | our_code_or_config | a defect in our own code or configuration | Q03 Q04 Q06 Q11 Q13 Q15 Q20 Q26 Q33 | 9 | 38.447860 |
 | provider_schema_compatibility | our schema or validator did not match the provider's schema handling | Q01 Q08 | 2 | 0.594030 |
-| total |  |  | 34 | 207.187620 |
+| total |  |  | 35 | 207.474340 |
 | alternative: model_written_identifier without Q12 (order only) |  | Q02 Q10 Q18 Q22 Q23 | 5 | 30.610630 |

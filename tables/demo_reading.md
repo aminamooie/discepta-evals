@@ -4,21 +4,23 @@
 
 _Synthetic data, simulated by the demo. Not a historical result._
 
-| measure | value |
-| --- | --- |
-| baseline | baseline |
-| candidate | candidate |
-| items | 40 |
-| runs cut short | 1 |
-| items rated | 39 |
-| strict-on-harm reading | inconclusive |
-| strict-on-completeness reading | better |
-| combined reading | inconclusive |
-| combined reason | not every family's reading clears the allowance |
-| harm gate | holds |
-| candidate edits called harmful by both families | 1 |
-| verdict | inconclusive |
-| reason | not every family's reading clears the allowance |
-| disputes (diagnostic) | 14 |
-| missing ratings | 1 |
-| run | INCOMPLETE: 1 run cut short, 1 of 78 ratings missing |
+| scope | measure | value |
+| --- | --- | --- |
+| INCOMPLETE • diagnostic only | baseline | baseline |
+| INCOMPLETE • diagnostic only | candidate | candidate |
+| INCOMPLETE • diagnostic only | items | 40 |
+| INCOMPLETE • diagnostic only | runs cut short | 1 |
+| INCOMPLETE • diagnostic only | items rated | 39 |
+| INCOMPLETE • diagnostic only | strict-on-harm reading | inconclusive |
+| INCOMPLETE • diagnostic only | strict-on-completeness reading | better |
+| INCOMPLETE • diagnostic only | combined reading | inconclusive |
+| INCOMPLETE • diagnostic only | combined reason | not every family's reading clears the allowance |
+| INCOMPLETE • diagnostic only | harm gate | holds |
+| INCOMPLETE • diagnostic only | candidate edits called harmful by both families | 1 |
+| INCOMPLETE • diagnostic only | available-sample reading after harm gate | inconclusive |
+| INCOMPLETE • diagnostic only | available-sample reason | not every family's reading clears the allowance |
+| INCOMPLETE • diagnostic only | verdict | WITHHELD |
+| INCOMPLETE • diagnostic only | reason | INCOMPLETE: 1 run cut short, 1 of 78 ratings missing |
+| INCOMPLETE • diagnostic only | disputes (diagnostic) | 14 |
+| INCOMPLETE • diagnostic only | missing ratings | 1 |
+| INCOMPLETE • diagnostic only | run | INCOMPLETE: 1 run cut short, 1 of 78 ratings missing |

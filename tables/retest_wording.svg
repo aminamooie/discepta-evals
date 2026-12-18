@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="364" viewBox="0 0 970 364" role="img" aria-labelledby="title desc">
+<title id="title">Rechecking a returned draft</title>
+<desc id="desc">Counts in each of two runs per wording. The adoption rule requires an improvement over both control runs without more false alarms.</desc>
+<rect width="970" height="364" rx="18" fill="#102840"/>
+<g font-family="system-ui, sans-serif" fill="#eff5fa">
+<text x="34" y="43" font-size="25" font-weight="700">Rechecking returned drafts</text>
+<text x="936" y="42" font-size="18" fill="#acc7d9" text-anchor="end">Development test   /   two runs per row</text>
+<g font-size="18" fill="#b5cfe1" font-weight="600">
+<text x="34" y="89">Wording</text>
+<text x="256" y="89">Found  /  9 faults</text>
+<text x="521" y="89">False alarms  /  6</text>
+<text x="787" y="89">Decision</text></g>
+<path d="M32 105H938 M32 212H938" stroke="#426178"/>
+<g font-size="22" font-weight="600" fill="#adcadc">
+<text x="34" y="143">Test 1   /   v10</text>
+<text x="787" y="143">Control</text>
+<text x="256" y="143">1  and  0</text>
+<text x="521" y="143">1  and  1</text>
+</g>
+<g font-size="22" font-weight="600" fill="#ffb89b">
+<text x="34" y="189">Test 1   /   v11</text>
+<text x="787" y="189">Reject</text>
+<text x="256" y="189">9  and  9</text>
+<text x="521" y="189">2  and  2</text>
+</g>
+<g font-size="22" font-weight="600" fill="#adcadc">
+<text x="34" y="246">Test 2   /   v10</text>
+<text x="787" y="246">Control</text>
+<text x="256" y="246">1  and  1</text>
+<text x="521" y="246">0  and  0</text>
+</g>
+<g font-size="22" font-weight="600" fill="#87f0d3">
+<text x="34" y="292">Test 2   /   v12</text>
+<text x="787" y="292">Adopt</text>
+<text x="256" y="292">8  and  9</text>
+<text x="521" y="292">0  and  0</text>
+</g>
+<text x="34" y="339" font-size="19" fill="#cde1ee">Both runs must beat both controls and stay within the lower alarm count.</text></g></svg>

@@ -121,6 +121,7 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
         (
             "family_readings.csv",
             [
+                "scope",
                 "family",
                 "decisive_items",
                 f"{baseline}_wins",
@@ -132,7 +133,7 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
                 "reading",
                 "reason",
             ],
-            [_family_row(reading) for reading in judged.reading.families],
+            [[judged.scope, *_family_row(reading)] for reading in judged.reading.families],
         ),
         (
             "harm.csv",
@@ -162,7 +163,11 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
             ],
             script_check(judged),
         ),
-        ("reading.csv", ["measure", "value"], _reading_rows(frozen, judged)),
+        (
+            "reading.csv",
+            ["scope", "measure", "value"],
+            [[judged.scope, *row] for row in _reading_rows(frozen, judged)],
+        ),
     ]
 
 
@@ -260,8 +265,10 @@ def _reading_rows(frozen: Frozen, judged: Judged) -> list[list[object]]:
             ["combined reason", reading.combined_reason],
             ["harm gate", reading.gate.state],
             [f"{candidate} edits called harmful by both families", len(reading.gate.calls)],
-            ["verdict", reading.verdict],
-            ["reason", reading.reason],
+            ["available-sample reading after harm gate", reading.verdict],
+            ["available-sample reason", reading.reason],
+            ["verdict", judged.conclusion or "WITHHELD"],
+            ["reason", reading.reason if judged.complete else _run_status(judged)],
             ["disputes (diagnostic)", _disputes(judged)],
             ["missing ratings", len(judged.ledger.missing)],
             ["run", _run_status(judged)],
@@ -283,6 +290,9 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
     lines = [
         "Judging-protocol demo on synthetic data.",
         "It shows the method only and reproduces no historical result.",
+        "",
+        judged.scope,
+        _run_status(judged),
         "",
         f"Freeze       manifest sha256 {frozen.digest}",
         f"             settings, {items} synthetic items, allowance and equal-arms check,",
@@ -317,13 +327,19 @@ def render_report(frozen: Frozen, judged: Judged) -> str:
         f" ({_percent(check.rule, check.runs)}), nominal {_percent_of(settings.alpha)};",
         f"             each family alone: {alone}",
     ]
+    if not judged.complete:
+        lines.append("Readings below describe only the available sample.")
     for index, family in enumerate(reading.families):
         label = "Readings" if index == 0 else ""
         lines.append(f"{label:<13}{family.family}: {_family_text(family, reading.arms)}")
     lines.append(f"             combined: {reading.combined}: {reading.combined_reason}")
     lines += _gate_lines(reading.gate, judged, reading.combined)
     lines += [
-        f"Verdict      {reading.verdict.upper()}: {reading.reason}",
+        (
+            f"Verdict      {judged.conclusion.upper()}: {reading.reason}"
+            if judged.conclusion is not None
+            else "Verdict      WITHHELD • incomplete synthetic study"
+        ),
         f"Disputes     {_count(_disputes(judged), 'item')} where the families disagree:"
         " a diagnostic list, not part of the reading",
     ]

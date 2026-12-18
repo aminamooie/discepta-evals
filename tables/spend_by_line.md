@@ -11,7 +11,7 @@ Basis: conservative, list and real-bill sums in USD, by script over every entry;
 | azure | earliest entries (no line name) | 361 | 181.1378 | 89.9881 | NA | 0 | NA | 2026-10-26 | 2026-10-29 | not tied to a study (before line names) |
 | azure | screen repeat | 42 | 2.8961 | 2.0393 | NA | 0 | 4.5 | 2026-10-30 | 2026-10-30 | the screen repeat |
 | azure | detection experiment 1 | 10 | 1.1283 | 1.0693 | NA | 0 | 8 | 2026-10-31 | 2026-10-31 | detection experiment 1 |
-| azure | effort test | 11 | 3.1117 | 3.0862 | NA | 0 | 15 | 2026-11-01 | 2026-11-01 | not covered in the findings |
+| azure | effort test | 11 | 3.1117 | 3.0862 | NA | 0 | 15 | 2026-11-01 | 2026-11-01 | effort and model test |
 | azure | rated set (line B era) | 34 | 12.3140 | 6.1226 | NA | 0 | 20 | 2026-11-02 | 2026-11-02 | a rated set of the line B era |
 | azure | line B with Opus inside | 42 | 28.7935 | 15.7638 | NA | 0 | 40 | 2026-11-02 | 2026-11-03 | line B with Opus inside |
 | azure | development runs on the kept real correction | 16 | 36.3303 | 25.8562 | NA | 0 | 48 | 2026-11-04 | 2026-11-04 | Discepta's four development runs on the one kept real correction (the validation itself is not priced in the records used) |
@@ -20,7 +20,7 @@ Basis: conservative, list and real-bill sums in USD, by script over every entry;
 | azure | matter-era journeys | 1577 | 133.3969 | 22.5678 | 25.0511 | 1577 | 35 | 2026-11-10 | 2026-12-05 | matter-era journeys including E1 run-1 on Azure |
 | azure | M0 loop arm | 258 | 34.0609 | 5.9807 | 6.6306 | 258 | 35 | 2026-11-10 | 2026-11-10 | M0's loop arm |
 | azure | grounding | 32 | 0.4800 | 0.4800 | NA | 0 | 5 | 2026-11-10 | 2026-11-12 | G0's grounding; 0.48 USD equals 32 search reservations at 0.015 USD (my arithmetic); by their ledger labels G0's own runs made 16 (0.24 USD; the number G0's record names) and its smoke runs 14 (0.21 USD) and a later grounding run 2 (0.03 USD on 2026-11-12) (my attribution) |
-| azure | re-test wording test | 510 | 53.1970 | 8.8877 | 10.1036 | 510 | 21 | 2026-12-04 | 2026-12-04 | the re-test wording test (not covered in the findings) |
+| azure | re-test wording test | 510 | 53.1970 | 8.8877 | 10.1036 | 510 | 21 | 2026-12-04 | 2026-12-04 | re-test wording in two comparisons (v11 and v12) |
 | azure | Push back lens | 30 | 1.6477 | 1.3824 | 1.6477 | 30 | 5 | 2026-12-09 | 2026-12-09 | Unit 7's lens; Unit 7's record gives 1.626080 USD and the line is 0.0216 USD higher: 0.0093 USD is one live reply when the line opened and the rest is exactly 0.01235 USD (my arithmetic): one more Push back reply by its ledger label; the records used don't say what it was for |
 | azure | unused diagnostic line 1 | 0 | 0 | 0 | NA | 0 | 16 | NA | NA | no entries |
 | azure | unused diagnostic line 2 | 0 | 0 | 0 | NA | 0 | NA | NA | NA | no entries |

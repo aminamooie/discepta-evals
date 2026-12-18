@@ -1,0 +1,11 @@
+# Two independent candidate decisions. The control was rerun in each comparison. Each row covers nine planted faults and six decoys on development returns. Two old decoys tracked separately in round two were never raised there.
+# Both candidate runs had to catch more than either control and neither could exceed the lower control false-alarm count. Repairs are descriptive only. Caught and fixed are separate measures.
+comparison,wording,repeat,caught_of_9,false_alarms_of_6,fixed_of_9,decision
+1,v10,1,1,1,1,control
+1,v10,2,0,1,0,control
+1,v11,1,9,2,9,reject
+1,v11,2,9,2,9,reject
+2,v10,1,1,0,1,control
+2,v10,2,1,0,2,control
+2,v12,1,8,0,9,adopt
+2,v12,2,9,0,9,adopt

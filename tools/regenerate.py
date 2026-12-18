@@ -31,6 +31,11 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+if __package__:
+    from .e1 import ComparisonChart
+else:
+    from e1 import ComparisonChart
+
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = "tables"
 DEMO_NOTE = "Synthetic data, simulated by the demo. Not a historical result."
@@ -141,13 +146,558 @@ class Bars:
         return bar_svg(self.title, note, labels, values, references, self.source, notes)
 
 
-Entry = Table | Bars
+@dataclass(frozen=True)
+class ReturnChart:
+    """The two decisions, not pooled. One number per repeat. Counts come from the CSV."""
+
+    source: str
+    narrow: bool = False
+
+    @property
+    def target(self) -> str:
+        path = target_for(self.source, ".svg")
+        return path.removesuffix(".svg") + "_small.svg" if self.narrow else path
+
+    def render(self, root: Path) -> str:
+        header, rows = read_csv(root / self.source)
+        data = [dict(zip(header, row, strict=True)) for row in rows]
+        if len(rows) != 8:
+            raise ValueError("expected two controls and two candidates, each with two runs")
+        lines = [
+            '<svg xmlns="http://www.w3.org/2000/svg" width="970" height="364" '
+            'viewBox="0 0 970 364" role="img" aria-labelledby="title desc">',
+            '<title id="title">Rechecking a returned draft</title>',
+            '<desc id="desc">Counts in each of two runs per wording. The adoption rule '
+            "requires an improvement over both control runs without more false alarms.</desc>",
+            '<rect width="970" height="364" rx="18" fill="#102840"/>',
+            '<g font-family="system-ui, sans-serif" fill="#eff5fa">',
+            '<text x="34" y="43" font-size="25" font-weight="700">'
+            "Rechecking returned drafts</text>",
+            '<text x="936" y="42" font-size="18" fill="#acc7d9" text-anchor="end">'
+            "Development test   /   two runs per row</text>",
+            '<g font-size="18" fill="#b5cfe1" font-weight="600">',
+            '<text x="34" y="89">Wording</text>',
+            '<text x="256" y="89">Found  /  9 faults</text>',
+            '<text x="521" y="89">False alarms  /  6</text>',
+            '<text x="787" y="89">Decision</text></g>',
+            '<path d="M32 105H938 M32 212H938" stroke="#426178"/>',
+        ]
+        if self.narrow:
+            lines = [
+                '<svg xmlns="http://www.w3.org/2000/svg" width="380" height="290" '
+                'viewBox="0 0 380 290" role="img" aria-labelledby="t d">',
+                '<title id="t">Rechecking returned drafts</title>',
+                '<desc id="d">Two repeated runs per wording on development documents.</desc>',
+                '<rect width="380" height="290" rx="13" fill="#102840"/>',
+                '<g font-family="system-ui,sans-serif" fill="#eff5fa">',
+                '<text x="16" y="32" font-size="19" font-weight="650">'
+                "Rechecking returned drafts</text>",
+                '<text x="16" y="60" font-size="15" fill="#b7d6e6">'
+                "Two runs per row · 9 faults · 6 decoys</text>",
+                '<g font-size="16" fill="#c4dfec"><text x="16" y="97">Version</text>',
+                '<text x="103" y="97">Found</text><text x="186" y="97">False alarms</text>',
+                '<text x="294" y="97">Result</text></g>',
+                '<path d="M14 110H366 M14 190H366" stroke="#4b6979"/>',
+            ]
+        status = {
+            "control": ("#adcadc", "Control"),
+            "reject": ("#ffb89b", "Reject"),
+            "adopt": ("#87f0d3", "Adopt"),
+        }
+        for i, (group, version) in enumerate(
+            [("1", "v10"), ("1", "v11"), ("2", "v10"), ("2", "v12")]
+        ):
+            pair = sorted(
+                [d for d in data if d["comparison"] == group and d["wording"] == version],
+                key=lambda d: d["repeat"],
+            )
+            if [d["repeat"] for d in pair] != ["1", "2"] or pair[0]["decision"] != pair[1][
+                "decision"
+            ]:
+                raise ValueError(f"invalid comparison {group}, {version}")
+            color, decision = status[pair[0]["decision"]]
+            if self.narrow:
+                y = 139 + i * 36 + (10 if i > 1 else 0)
+                lines += [
+                    f'<g font-size="17" font-weight="600" fill="{color}">',
+                    f'<text x="16" y="{y}">{version}</text>',
+                    f'<text x="294" y="{y}">{decision}</text>',
+                ]
+                for x, measure in [(103, "caught_of_9"), (207, "false_alarms_of_6")]:
+                    a, b = (int(d[measure]) for d in pair)
+                    lines.append(f'<text x="{x}" y="{y}">{a}, {b}</text>')
+                lines.append("</g>")
+                continue
+            y = 143 + i * 46 + (11 if i > 1 else 0)
+            lines += [
+                f'<g font-size="22" font-weight="600" fill="{color}">',
+                f'<text x="34" y="{y}">Test {group}   /   {version}</text>',
+                f'<text x="787" y="{y}">{decision}</text>',
+            ]
+            for x, measure in ((256, "caught_of_9"), (521, "false_alarms_of_6")):
+                a, b = (int(d[measure]) for d in pair)
+                lines.append(f'<text x="{x}" y="{y}">{a}  and  {b}</text>')
+            lines.append("</g>")
+        if self.narrow:
+            return "\n".join([*lines, "</g></svg>", ""])
+        lines.extend(
+            [
+                '<text x="34" y="339" font-size="19" fill="#cde1ee">'
+                "Both runs must beat both controls and stay within the lower alarm count."
+                "</text></g></svg>",
+            ]
+        )
+        return "\n".join(lines) + "\n"
+
+
+# Helvetica's advance widths, in thousandths of an em, for the printable ASCII characters in
+# order. The timeline estimates each line's width from them, with room for wider system fonts,
+# and refuses text that would overflow its column.
+_HELVETICA = """
+278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556
+556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778
+667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556
+556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584
+"""
+_WIDTHS = dict(zip(map(chr, range(32, 127)), map(int, _HELVETICA.split()), strict=True))
+_WIDTHS.update({chr(0x2013): 556, chr(0x00B7): 278})  # en dash, middle dot
+_FONT_ROOM = 1.12  # system fonts set wider than Helvetica
+_BOLD_ROOM = 1.06
+
+
+def text_width(text: str, size: float, bold: bool = False) -> float:
+    """A generous estimate of the text's width in pixels at this font size."""
+    ems = sum(_WIDTHS.get(char, 1000) for char in text) / 1000
+    return ems * size * _FONT_ROOM * (_BOLD_ROOM if bold else 1.0)
+
+
+# Each kind of recorded change: its legend label, then its light and dark colour. The colours are
+# the first three slots of a categorical palette, checked for colour-vision separation against
+# both backgrounds; a change that was not recorded is an open ring in the muted ink.
+TIMELINE_KINDS: dict[str, tuple[str, str, str]] = {
+    "product changed": ("Product changed", "#257de0", "#338ced"),
+    "held back or dropped": ("Held back or dropped", "#f47230", "#e76624"),
+    "testing changed": ("Testing changed", "#00b894", "#00a888"),
+    "no change recorded": ("No change recorded", "", ""),
+}
+_TIMELINE_INKS = {
+    False: {"surface": "#ffffff", "frame": "#d1d9e0", "ink": "#1f2328", "muted": "#59636e"},
+    True: {"surface": "#0d1117", "frame": "#3d444d", "ink": "#e6edf3", "muted": "#9198a1"},
+}
+_TIMELINE_COLUMNS = ("when", "era", "compared", "found", "product_change", "kind", "hero", "source")
+_TIMELINE_FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+# The timeline's layout in pixels: the canvas, the dots, the two text columns and the right margin.
+_TL_WIDTH, _TL_DOT, _TL_MIDDLE, _TL_CHANGE, _TL_RIGHT = 960, 104, 122, 600, 936
+# What was compared and what it found may take two lines, _TL_STEP apart; no more.
+_TL_LINES, _TL_STEP = 2, 17
+# The phone version, 400 wide so that a phone's 358 px shows its 13 px type at 11.6 px: the
+# margins, the dots, the text beside them, and the most lines a change may take, _TS_STEP apart.
+_TS_WIDTH, _TS_LEFT, _TS_RIGHT, _TS_DOT, _TS_TEXT = 400, 20, 380, 106, 120
+_TS_LINES, _TS_STEP = 3, 19
+
+Words = list[tuple[str, bool]]  # words in reading order, each with whether it is set in bold
+
+
+def _line_width(line: Words, size: float) -> float:
+    space = text_width(" ", size) * max(len(line) - 1, 0)
+    return space + sum(text_width(word, size, bold) for word, bold in line)
+
+
+def _wrap(words: Words, size: float, width: float) -> list[Words]:
+    """The words in as few lines as fit ``width``, and of those the most even: no word left alone.
+
+    A word wider than ``width`` takes a line of its own; callers refuse lines that overflow.
+    """
+
+    def greedy(limit: float) -> list[Words]:
+        lines: list[Words] = []
+        for word in words:
+            if lines and _line_width([*lines[-1], word], size) <= limit:
+                lines[-1].append(word)
+            else:
+                lines.append([word])
+        return lines
+
+    fewest = len(greedy(width))
+    low, high = 0.0, width
+    for _ in range(24):
+        middle = (low + high) / 2
+        if len(greedy(middle)) <= fewest:
+            high = middle
+        else:
+            low = middle
+    return greedy(high)
+
+
+def _plain(text: str, bold: bool = False) -> Words:
+    return [(word, bold) for word in text.split()]
+
+
+def _sentence(text: str) -> str:
+    """The text with a full stop, unless it ends with one already."""
+    return text if text.endswith((".", "!", "?")) else f"{text}."
+
+
+def _mixed(line: Words) -> str:
+    """One line of what was compared, then, in bold, what it found."""
+    regular = escape(" ".join(word for word, bold in line if not bold))
+    strong = " ".join(word for word, bold in line if bold)
+    if not strong:
+        return regular
+    tspan = f'<tspan font-weight="600">{escape(strong)}</tspan>'
+    return f"{regular} {tspan}" if regular else tspan
+
+
+@dataclass(frozen=True)
+class TimelineChart:
+    """The rows marked as hero, in CSV order, under their era: what each evaluation changed.
+
+    One CSV gives a light figure and, with dark=True, a dark one with the same text. With
+    small=True it gives the phone version: each row's date, its kind and what changed afterwards,
+    one under the other, without what was compared and found.
+    """
+
+    source: str
+    dark: bool = False
+    small: bool = False
+
+    @property
+    def target(self) -> str:
+        path = target_for(self.source, ".svg").removesuffix(".svg")
+        return path + ("-small" if self.small else "") + ("-dark" if self.dark else "") + ".svg"
+
+    def rows(self, root: Path) -> list[dict[str, str]]:
+        """Every row of the CSV, checked: known kinds, hero yes or no, eras that never return."""
+        header, body = read_csv(root / self.source)
+        if tuple(header) != _TIMELINE_COLUMNS:
+            raise ValueError(f"{self.source}: expected the columns {', '.join(_TIMELINE_COLUMNS)}")
+        rows = [dict(zip(header, row, strict=True)) for row in body]
+        eras: list[str] = []
+        for row in rows:
+            if row["kind"] not in TIMELINE_KINDS:
+                raise ValueError(f"{row['when']}: unknown kind {row['kind']!r}")
+            if row["hero"] not in ("yes", "no"):
+                raise ValueError(f"{row['when']}: hero must be yes or no, not {row['hero']!r}")
+            if not eras or eras[-1] != row["era"]:
+                if row["era"] in eras:
+                    raise ValueError(f"{row['when']}: the era {row['era']!r} returns")
+                eras.append(row["era"])
+        if not any(row["hero"] == "yes" for row in rows):
+            raise ValueError(f"{self.source}: no row is marked as hero")
+        return rows
+
+    def render(self, root: Path) -> str:
+        rows = self.rows(root)
+        shown = [row for row in rows if row["hero"] == "yes"]
+        if self.small:
+            return self._small(shown, len(rows))
+        laid: list[tuple[dict[str, str], list[Words]]] = []
+        for row in shown:
+            for text, width, limit in (
+                (row["when"], text_width(row["when"], 12.5), _TL_DOT - 24 - 10),
+                (
+                    row["product_change"],
+                    text_width(row["product_change"], 13),
+                    _TL_RIGHT - _TL_CHANGE,
+                ),
+            ):
+                if width > limit:
+                    raise ValueError(f"{row['when']}: {text!r} is too wide for its column")
+            words = _plain(f"{row['compared']}:") + _plain(row["found"], bold=True)
+            width = _TL_CHANGE - 20 - _TL_MIDDLE
+            lines = _wrap(words, 13, width)
+            if len(lines) > _TL_LINES or max(_line_width(line, 13) for line in lines) > width:
+                text = f"{row['compared']}: {row['found']}"
+                raise ValueError(
+                    f"{row['when']}: {text!r} is too wide for its column, even on {_TL_LINES} lines"
+                )
+            laid.append((row, lines))
+        return self._svg(laid, len(rows))
+
+    def words(self, root: Path) -> str:
+        """The wide figure in words, for a reader who cannot see it; the README's alt text.
+
+        Every row it shows, under its era: the date, what was compared, what it found, the kind of
+        change and what changed afterwards. Then the count it gives and where all the rows are.
+        """
+        rows = self.rows(root)
+        shown = [row for row in rows if row["hero"] == "yes"]
+        count = {kind: sum(row["kind"] == kind for row in shown) for kind in TIMELINE_KINDS}
+        parts = [
+            "Timeline of what each evaluation changed in Discepta, August to December 2026, in "
+            f"date order. Of the {len(shown)} evaluations shown, {count['product changed']} "
+            f"changed the product, {count['held back or dropped']} held something back or dropped "
+            f"it, {count['testing changed']} changed how we test and "
+            f"{count['no change recorded']} recorded no change."
+        ]
+        for index, row in enumerate(shown):
+            if not index or shown[index - 1]["era"] != row["era"]:
+                parts.append(_sentence(row["era"].replace(" · ", ", ")))
+            parts.append(
+                f"{row['when']}: {row['compared']}: {_sentence(row['found'])} "
+                f"{TIMELINE_KINDS[row['kind']][0]}: {_sentence(row['product_change'])}"
+            )
+        parts.append(self._note(len(shown), len(rows)))
+        return " ".join(parts)
+
+    def _note(self, shown: int, total: int) -> str:
+        return (
+            f"Showing {shown} of the {total} rows in {self.source}. "
+            f"All rows, with their sources: {target_for(self.source, '.md')}."
+        )
+
+    def _dot(self, x: float, y: float, kind: str) -> str:
+        """A row's dot in its kind's colour; a change that was not recorded is an open ring."""
+        inks = _TIMELINE_INKS[self.dark]
+        color = TIMELINE_KINDS[kind][2 if self.dark else 1]
+        if not color:
+            return (
+                f'<circle cx="{_num(x)}" cy="{_num(y)}" r="5" fill="{inks["surface"]}" '
+                f'stroke="{inks["muted"]}" stroke-width="2"/>'
+            )
+        return (
+            f'<circle cx="{_num(x)}" cy="{_num(y)}" r="6" fill="{color}" '
+            f'stroke="{inks["surface"]}" stroke-width="2"/>'
+        )
+
+    def _svg(self, shown: list[tuple[dict[str, str], list[Words]]], total: int) -> str:
+        inks = _TIMELINE_INKS[self.dark]
+        surface, frame, muted = inks["surface"], inks["frame"], inks["muted"]
+        width, dot_x, middle_x, change_x = _TL_WIDTH, _TL_DOT, _TL_MIDDLE, _TL_CHANGE
+
+        # Lay out first: under the headings, an era's label takes 30 px and each row 28 px, and
+        # _TL_STEP more for a second line of what was compared and found.
+        y = 124.0
+        eras: list[tuple[str, float, list[tuple[dict[str, str], list[Words], float]]]] = []
+        for row, lines in shown:
+            if not eras or eras[-1][0] != row["era"]:
+                y += 30
+                eras.append((row["era"], y, []))
+            y += 28
+            eras[-1][2].append((row, lines, y))
+            y += _TL_STEP * (len(lines) - 1)
+        footer = y + 34
+        height = round(footer + 18)
+
+        legend: list[str] = []
+        x = 24.0
+        for kind, (label, _, _) in TIMELINE_KINDS.items():
+            legend += [
+                self._dot(x + 6, 84, kind),
+                f'<text x="{_num(x + 18)}" y="88">{label}</text>',
+            ]
+            x += 18 + text_width(label, 12.5) + 22
+
+        body: list[str] = []
+        for index, (era, era_y, members) in enumerate(eras):
+            if index:
+                body.append(f'<path d="M24 {_num(era_y - 21)}H{_TL_RIGHT}" stroke="{frame}"/>')
+            body.append(
+                f'<text x="24" y="{_num(era_y)}" font-size="12.5" font-weight="600" '
+                f'fill="{muted}">{escape(era)}</text>'
+            )
+            top, bottom = members[0][2] - 4.5, members[-1][2] - 4.5
+            if bottom > top:
+                body.append(
+                    f'<path d="M{dot_x} {_num(top)}V{_num(bottom)}" stroke="{frame}" '
+                    'stroke-width="2"/>'
+                )
+            for row, lines, row_y in members:
+                body += [
+                    f'<text x="24" y="{_num(row_y)}" font-size="12.5" fill="{muted}">'
+                    f"{escape(row['when'])}</text>",
+                    self._dot(dot_x, row_y - 4.5, row["kind"]),
+                    *(
+                        f'<text x="{middle_x}" y="{_num(row_y + _TL_STEP * number)}">'
+                        f"{_mixed(line)}</text>"
+                        for number, line in enumerate(lines)
+                    ),
+                    f'<text x="{change_x}" y="{_num(row_y)}">'
+                    f"{escape(row['product_change'])}</text>",
+                ]
+        description = " ".join(
+            f"{row['when']}: {row['compared']}: {_sentence(row['found'])} "
+            f"Changed afterwards: {_sentence(row['product_change'])}"
+            for row, _ in shown
+        )
+        note = self._note(len(shown), total)
+        return "\n".join(
+            [
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+                f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">',
+                f"<!-- Generated by tools/regenerate.py from {escape(self.source)}. "
+                "Do not edit by hand. -->",
+                '<title id="t">What each evaluation changed in Discepta</title>',
+                f'<desc id="d">{escape(description)}</desc>',
+                f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" '
+                f'fill="{surface}" stroke="{frame}"/>',
+                f'<g font-family="{_TIMELINE_FONT}" font-size="13" fill="{inks["ink"]}">',
+                '<text x="24" y="36" font-size="17" font-weight="650">'
+                "What each evaluation changed in Discepta</text>",
+                f'<text x="24" y="58" fill="{muted}">August to December 2026, in date order: '
+                "what was compared, what it found, and what changed afterwards.</text>",
+                f'<g font-size="12.5" fill="{muted}">{"".join(legend)}</g>',
+                f'<g font-size="12" font-weight="600" fill="{muted}">'
+                '<text x="24" y="114">When</text>'
+                f'<text x="{middle_x}" y="114">What was compared, and what it found</text>'
+                f'<text x="{change_x}" y="114">What changed afterwards</text></g>',
+                f'<path d="M24 124H{_TL_RIGHT}" stroke="{frame}"/>',
+                *body,
+                f'<path d="M24 {_num(y + 12)}H{_TL_RIGHT}" stroke="{frame}"/>',
+                f'<text x="24" y="{_num(footer)}" font-size="12" fill="{muted}">'
+                f"{escape(note)}</text>",
+                "</g></svg>",
+                "",
+            ]
+        )
+
+    def _small(self, shown: list[dict[str, str]], total: int) -> str:
+        """The phone version: under each era, each row's date, its dot and what changed afterwards,
+        wrapped, in 13 and 14 px type; the wide figure's words, less what was compared and found."""
+        inks = _TIMELINE_INKS[self.dark]
+        surface, frame, muted = inks["surface"], inks["frame"], inks["muted"]
+        left, right, change = _TS_LEFT, _TS_RIGHT, _TS_RIGHT - _TS_TEXT
+        changes: list[list[Words]] = []
+        for row in shown:
+            for label, width, limit in (
+                (row["when"], text_width(row["when"], 13), _TS_DOT - left - 14),
+                (row["era"], text_width(row["era"], 13, True), right - left),
+            ):
+                if width > limit:
+                    raise ValueError(f"{row['when']}: {label!r} is too wide for the phone version")
+            lines = _wrap(_plain(row["product_change"]), 14, change)
+            if len(lines) > _TS_LINES or max(_line_width(line, 14) for line in lines) > change:
+                raise ValueError(
+                    f"{row['when']}: {row['product_change']!r} is too wide for the phone version, "
+                    f"even on {_TS_LINES} lines"
+                )
+            changes.append(lines)
+
+        body: list[str] = []
+
+        def text(x: float, y: float, words: Words, extra: str = "") -> str:
+            line = escape(" ".join(word for word, _ in words))
+            return f'<text x="{_num(x)}" y="{_num(y)}"{extra}>{line}</text>'
+
+        def wrapped(content: str, y: float, step: float, size: float, extra: str = "") -> float:
+            """The content wrapped between the margins, a line every ``step`` from ``y``; returns
+            the last line's baseline."""
+            bold = "font-weight" in extra
+            lines = _wrap(_plain(content, bold), size, right - left)
+            for number, line in enumerate(lines):
+                body.append(text(left, y + step * number, line, extra))
+            return y + step * (len(lines) - 1)
+
+        y = wrapped(
+            "What each evaluation changed in Discepta",
+            38,
+            23,
+            18,
+            ' font-size="18" font-weight="650"',
+        )
+        y = wrapped(
+            "August to December 2026, in date order: what changed after each evaluation.",
+            y + 27,
+            19,
+            14,
+            f' fill="{muted}"',
+        )
+        y += 34
+        for number, (kind, (label, _, _)) in enumerate(TIMELINE_KINDS.items()):
+            x, line_y = left + 180 * (number % 2), y + 22 * (number // 2)
+            body += [
+                self._dot(x + 6, line_y - 4.5, kind),
+                text(x + 18, line_y, _plain(label), f' font-size="13" fill="{muted}"'),
+            ]
+        y += 22 * ((len(TIMELINE_KINDS) - 1) // 2) + 36
+        heading = f' font-size="13" font-weight="600" fill="{muted}"'
+        body += [
+            text(left, y, _plain("When"), heading),
+            text(_TS_TEXT, y, _plain("What changed afterwards"), heading),
+            f'<path d="M{left} {_num(y + 10)}H{right}" stroke="{frame}"/>',
+        ]
+        y += 10
+
+        # Lay out the rows as the wide figure does: an era's label 30 px down, each row 28 px.
+        eras: list[tuple[str, float, list[tuple[dict[str, str], list[Words], float]]]] = []
+        for row, lines in zip(shown, changes, strict=True):
+            if not eras or eras[-1][0] != row["era"]:
+                y += 30
+                eras.append((row["era"], y, []))
+            y += 28
+            eras[-1][2].append((row, lines, y))
+            y += _TS_STEP * (len(lines) - 1)
+        for index, (era, era_y, members) in enumerate(eras):
+            if index:
+                body.append(f'<path d="M{left} {_num(era_y - 21)}H{right}" stroke="{frame}"/>')
+            body.append(text(left, era_y, _plain(era), heading))
+            top, bottom = members[0][2] - 4.5, members[-1][2] - 4.5
+            if bottom > top:
+                body.append(
+                    f'<path d="M{_TS_DOT} {_num(top)}V{_num(bottom)}" stroke="{frame}" '
+                    'stroke-width="2"/>'
+                )
+            for row, lines, row_y in members:
+                body += [
+                    text(left, row_y, _plain(row["when"]), f' font-size="13" fill="{muted}"'),
+                    self._dot(_TS_DOT, row_y - 4.5, row["kind"]),
+                    *(
+                        text(_TS_TEXT, row_y + _TS_STEP * number, line)
+                        for number, line in enumerate(lines)
+                    ),
+                ]
+        body.append(f'<path d="M{left} {_num(y + 14)}H{right}" stroke="{frame}"/>')
+        note = self._note(len(shown), total)
+        y = wrapped(note, y + 38, 18, 13, f' font-size="13" fill="{muted}"')
+        height = round(y + 20)
+
+        description = [
+            "What changed after each evaluation, August to December 2026, in date order."
+        ]
+        for index, row in enumerate(shown):
+            if not index or shown[index - 1]["era"] != row["era"]:
+                description.append(_sentence(row["era"].replace(" · ", ", ")))
+            description.append(
+                f"{row['when']}: {TIMELINE_KINDS[row['kind']][0]}: "
+                f"{_sentence(row['product_change'])}"
+            )
+        description.append(note)
+        return "\n".join(
+            [
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{_TS_WIDTH}" height="{height}" '
+                f'viewBox="0 0 {_TS_WIDTH} {height}" role="img" aria-labelledby="t d">',
+                f"<!-- Generated by tools/regenerate.py from {escape(self.source)}. "
+                "Do not edit by hand. -->",
+                '<title id="t">What each evaluation changed in Discepta</title>',
+                f'<desc id="d">{escape(" ".join(description))}</desc>',
+                f'<rect x="0.5" y="0.5" width="{_TS_WIDTH - 1}" height="{height - 1}" rx="12" '
+                f'fill="{surface}" stroke="{frame}"/>',
+                f'<g font-family="{_TIMELINE_FONT}" font-size="14" fill="{inks["ink"]}">',
+                *body,
+                "</g></svg>",
+                "",
+            ]
+        )
+
+
+Entry = Table | Bars | ReturnChart | ComparisonChart | TimelineChart
+
 
 # One line per table or figure: Table(source, title[, note]) or
 # Bars(source, title, label column, value column[, reference column]).
 REGISTRY: tuple[Entry, ...] = (
-    Table("data/v4_paid_runs.csv", "V4: every paid action and its recorded liability"),
-    Table("data/v4_spend_by_day.csv", "V4: qualification-run spend by day"),
+    TimelineChart("data/product_timeline.csv"),
+    TimelineChart("data/product_timeline.csv", dark=True),
+    TimelineChart("data/product_timeline.csv", small=True),
+    TimelineChart("data/product_timeline.csv", dark=True, small=True),
+    Table("data/product_timeline.csv", "What each evaluation changed in the product"),
+    ReturnChart("data/retest_wording.csv"),
+    ReturnChart("data/retest_wording.csv", narrow=True),
+    Table("data/retest_wording.csv", "Finding faults on return and counting false alarms"),
+    Table("data/grounding.csv", "Grounding checks and blind agreement"),
+    Table("data/measurement_11.csv", "Repair and harm across two readings of the same work"),
+    Table("data/v4_paid_runs.csv", "V4 attempts, continuations and recorded liabilities"),
+    Table("data/v4_spend_by_day.csv", "V4 recorded liabilities by qualification date"),
     Table("data/v4_cause_classes.csv", "V4: what ended each run"),
     Table("data/v4_cost_totals.csv", "V4: cost totals"),
     Table("data/v4_initial_review_forecast.csv", "V4: forecast for one initial review"),
@@ -171,6 +721,7 @@ REGISTRY: tuple[Entry, ...] = (
     Table("data/m0_part_b.csv", "M0 Part B: the generic loop against the plain agent"),
     Table("data/t2_first_contract_quality.csv", "T2: first-contract quality"),
     Table("data/t2_first_contract_time.csv", "T2: first-contract time, a description"),
+    ComparisonChart("data/e1_measures.csv"),
     Table("data/e1_measures.csv", "E1: every measure by case and reader"),
     Table("data/e1_like_for_like.csv", "E1: cells read as ahead, by comparison"),
     Table("data/e1_ahead_cells.csv", "E1: every cell read as ahead"),

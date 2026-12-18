@@ -108,3 +108,35 @@ def test_targets_follow_their_sources() -> None:
     assert Table("data/x.csv", "X").target == "tables/x.md"
     assert Table("demo/output/x.csv", "X").target == "tables/demo_x.md"
     assert Bars("demo/output/x.csv", "X", "a", "b").target == "tables/demo_x.svg"
+
+
+@pytest.mark.parametrize("narrow", [False, True])
+def test_return_chart_keeps_rerun_controls_next_to_their_own_candidate(
+    root: Path, narrow: bool
+) -> None:
+    # The controls were rerun. A reader needs the correct pair for each decision.
+    chart = regenerate.ReturnChart("data/retest_wording.csv", narrow=narrow)
+    source = root / chart.source
+    rows = source.read_text(encoding="utf-8").splitlines()
+    source.write_text("\n".join([*rows[:3], *reversed(rows[3:])]) + "\n", encoding="utf-8")
+    rendered = chart.render(root)
+    assert rendered == (root / chart.target).read_text(encoding="utf-8")
+    join = ", " if narrow else "  and  "
+    parts = rendered.split('font-weight="600" fill="')[1:]
+    assert len(parts) == 4
+    for part, (label, found, false) in zip(
+        parts,
+        [
+            ("Control", "10", "11"),
+            ("Reject", "99", "22"),
+            ("Control", "11", "00"),
+            ("Adopt", "89", "00"),
+        ],
+        strict=True,
+    ):
+        assert f">{label}</text>" in part
+        assert f">{join.join(found)}</text>" in part
+        assert f">{join.join(false)}</text>" in part
+    source.write_text("\n".join([*rows[:-1], rows[-2]]) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid comparison 2, v12"):
+        chart.render(root)

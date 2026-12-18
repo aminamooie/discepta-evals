@@ -2,7 +2,7 @@
 
 ### E1: every cell read as ahead
 
-Population: every cell E1 read as ahead, in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, written after the data); like-for-like cells decide; across-runtime cells are reported but never decide.
+Population: every cell E1 read as ahead, in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, drafted after earlier results while the last case was running); like-for-like cells decide; across-runtime cells are reported but never decide.
 
 Basis: values are the two drafts of the arm named first in the comparison against the two drafts of the arm named second; on equal arms the protocol modelled 13 to 37 ahead readings over the 110 like-for-like cells (a model, not an observation).
 

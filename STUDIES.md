@@ -1,126 +1,87 @@
 # Studies
 
-This file has one entry per study, oldest first: the V4 era (August to September 2026), then the
-engine-v5 and Matter era (October to December 2026). Here, "we" means me and my AI agents. Each
-entry names its private source record by file name only, and freeze hashes are abbreviated sha256
-values of frozen files. Where an entry says something is not in the records used, it may still
-exist in parts of those records that our agents did not open.
+The catalogue groups the V4 work (August to September 2026) and the engine-v5 and
+Matter work (October to December 2026). Each entry states what the study measured.
+Entries identify the private sources by file name or by the records used for reconstruction.
+Freeze hashes abbreviate the SHA-256 values of frozen files. A detail missing from the
+records we examined could still exist elsewhere.
 
-How the studies were chosen: our agents read the private records of the two eras and drafted an
-entry for each study whose result record they opened, whatever its result. One ledger item
-without a reviewed result record is listed at the end.
-FINDINGS.md tells only the studies that changed the product, and "Across studies", below the
-entries, holds the operational incidents and spend reconciliations that FINDINGS.md summarizes.
-
-Each entry gives its type of evidence first and its changes after results second, so they are read
-before the result; its type of evidence and its registered result say whether the study was
-registered in advance. A field is left out where it doesn't apply to a study or the records used
-don't cover it. The reading words are explained in FINDINGS.md, under "Glossary".
+The catalogue includes favorable, unfavorable, incomplete and disputed results. New subentries
+keep the original numbering stable. Operational incidents and spend appear under
+[Across studies](#across-studies). The [glossary](FINDINGS.md#glossary) explains the verdicts.
+A study can change the product without proving a general advantage. We distinguish written
+plans, executed attempts, accepted intermediate work and completed outcomes.
 
 ## The V4 era (August to September 2026)
 
-V4 was a staged pipeline. Its five model stages were P1 to P5; its two grounding lanes, G1 and G2,
-ran paid web searches, bounded page fetches and model adjudications; a mechanical decision step,
-R1, came next, then the dossier and a signed record. Below, Q01 to Q33 are its capped runs, C0 to
-C6 the checkpointed run and its paid continuations, E the completion action authorized after C6,
-and F the funded rescue diagnostic.
+V4 planned five model stages (P1–P5), two grounding lanes (G1 and G2), a mechanical
+decision step (R1), a dossier and a signed record. The stages used GPT-5.5. The proposed
+single-batch case had six P-stage calls plus grounding. The P1 input ceiling was 28,000
+tokens. Other calls, including adjudication, could have a 53,000-token ceiling. Longer
+inputs multiplied the number of calls.
 
-No V4-era study was registered with a scoring rule, and no evaluation protocol was frozen. Each run
-bound its code, its cap and a one-use authorization to recorded roots; those roots and the commit
-IDs stay in the private records. Where an entry gives a registered result, it says that none was
-registered and quotes the record's own conclusion.
+These were engineering diagnostics. A hash of code, a cap or an authorization did not freeze a
+quality evaluation protocol. The planned efficacy study never produced a result. The unit of
+analysis here is the execution attempt on a reused input. A restart is not a fresh document.
 
-Costs in this era are recorded liability: exact usage priced at the frozen rates of $5 per million
-input tokens and $30 per million output tokens, plus search charges, plus the full reserve for any
-call whose outcome was unknown, which the records call conservative. None of these figures is an
-invoice. We reproduced the rate arithmetic exactly on six recorded calls or call groups.
+[Recorded liabilities](tables/v4_cost_totals.md) combine usage at recorded rates (\$5 per
+million input and $30 per million output tokens where applicable), search costs and
+conservative charges. Some calls of unknown outcome retained the full reservation.
+The [action ledger](tables/v4_paid_runs.md) keeps an open reservation separate. No provider
+invoice was reconciled. The source records are private and the public tables are aggregates.
 
-### 1. V4 qualification runs: capped attempts at one end-to-end run
+### 1. V4 qualification attempts on one input
 
-- **Evidence type:** original diagnostic runs, not a registered study. Every run after the first is
-  also an amended rerun, because the code changed between runs.
-- **Changes after results:**
-  - Most runs were followed by a code correction before the next run: for example after Q02, Q05,
-    Q07, Q16, Q18, Q22, Q23, Q27 and Q32. The ledger records no code defect for Q14, Q17, Q21 or
-    Q31.
-  - Our agents wrote the corrections, and the ledger records them. Each paid run needed a fresh
-    one-use authorization under a $25 cap; the record names me as authorizing Q02 to Q04.
-  - After Q33 I prohibited another full rerun from the start, and asked for a bounded continuation
-    of P4, P5 and R1 instead (entry 2).
-- **Dates:** 2026-08-21 16:43 UTC (Q01) to 2026-08-24 04:35 UTC (Q33), from the timestamps of the
-  runs' evidence folders. Q10 to Q12 and Q24 have no folder in the ledger text, so they are dated by
-  their neighbours.
-- **Question:** can the frozen V4 pipeline complete one capped end-to-end run on one document? That
-  run was the plan's canonical smoke, to be recorded "strictly as `n=1`".
-- **Arms and models:** one arm, the V4 pipeline. GPT-5.5 ran every P stage. The grounding
-  adjudications were model submissions to the same provider, but the records used don't name their
-  model. Grounding also used two paid web-search providers.
-- **Set:** one born-digital pilot document, prepared into 70 deterministic units. It was used for
-  development only: the plan's five-run pilot and unseen holdout were never reached. The records
-  used don't say whether the document is public or synthetic.
-- **Scoring:** none for quality. Strict schema validation and fail-closed compilation decided
-  whether a run could go on, and no findings were rated.
-- **Registered result:** none registered. The ledger's own words for a typical run: "This is
-  non-counting and does not establish canonical n=1."
-  - 33 runs; none reached P5 or produced a dossier.
-  - The furthest stage reached was P4, by Q19, Q27, Q28, Q30 and Q32.
-  - Q32 completed 32 P4 primary batches before failing; P5, R1, the dossier and the signed record
-    did not complete.
-- **Cost:** $187.797340 in recorded liability across Q01 to Q33 (my arithmetic). It is a floor,
-  because Q11 is counted at its recorded P1 spend of $0.884700; its total is not recorded. At least
-  $2.811185 of it is conservative reserve for calls whose outcome was unknown (my arithmetic).
-  - By UTC day (my arithmetic): 2026-08-21, 4 runs, $1.492025; 2026-08-22, 13 runs, $23.551380;
-    2026-08-23, 13 runs, $134.210720; 2026-08-24, 3 runs, $28.543215.
-  - Q24's date is inferred: it falls between Q23, at 06:15Z, and Q25, at 09:13Z, on 2026-08-23.
-- **Limits:** one document and one model, with no quality measure. The runs are not independent
-  repetitions, because the code changed between them. Q11's total and four run dates are missing,
-  and submission counts are not stated for every run. The cause classes in
-  `data/v4_cause_classes.csv` are my grouping, not the ledger's; several of the fields they count as
-  model-written were fields our own schemas asked the model to write.
-- **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the sections on the capped runs).
+- **Evidence.** Thirty-four capped attempts from August 21 to August 24, 2026. The label
+  range Q01–Q33 now includes Q27a, a separate sandbox failure between Q27 and Q28.
+  Directory times supply the UTC dates, including those of Q10–Q12 and Q24.
+- **Changes after results.** Agents revised the code after many stops. Each paid attempt
+  required a fresh one-use authorization with a $25 ceiling. The ledger identifies me as
+  authorizing Q01–Q04. After Q33 I stopped full restarts and requested a checkpoint.
+- **Question and set.** Could one initial review finish on a pilot document divided into
+  70 units? The same input hash appears in all 34 summaries, C0 and the later E checkpoint.
+  The proposed five-run pilot and unseen holdout were never reached.
+- **Method.** GPT-5.5 handled the stages and grounding adjudications. Two search providers
+  supported grounding. Validation and compilation controlled progression. No quality rating
+  or efficacy verdict followed.
+- **Result.** No Q attempt got beyond P4. Q32 reached 32 terminal P4 batches, 31 accepted
+  on reconstruction. Q06 stopped before dispatch. Q21 and Q27a were operational connection
+  failures. Both count toward liability, neither measures analytical quality.
+- **Cost.** $188.084060 over the 34 attempts, of which 33 have positive amounts.
+  $184.318855 is exact under the recorded rates and $3.765205 conservative. Q11 incurred
+  $0.884700 and separately retained $0.450760 open. Q01, Q05, Q14, Q21 and Q27a were
+  wholly conservative (\$1.631680). Mixed rows also include conservatively counted searches.
+- **Counters.** The 928 submissions reported in Q summaries differ from 933 model accounting
+  events. Submission/event counts differ in Q11 (9/10), Q17 (30/31), Q24 (57/59) and Q29
+  (42/43). A reservation alone cannot establish dispatch, response or acceptance.
+- **Sources.** V4 executable program ledger, qualification summaries, diagnoses and meter
+  events. [Daily amounts](tables/v4_spend_by_day.md) · [Primary causes](tables/v4_cause_classes.md).
 
-### 2. V4 checkpointed run: one run and its paid continuations
+### 2. V4 checkpoint and continuations
 
-- **Evidence type:** one original diagnostic run, C0, and six amended paid continuations of its
-  unfinished end stages, C1 to C6.
-- **Changes after results:**
-  - Before C0: after Q33 I had barred another full rerun from the start. A later diagnostic found
-    that the preserved failure "is not a canonical suffix checkpoint" and that its objects "cannot
-    be losslessly recreated". The code gained an authenticated checkpoint after grounding, and a
-    separate audit was required "before any new paid execution". C0 then re-ran the stages
-    before P4 once, for $14.636285 (my arithmetic).
-  - C0 stopped at the output limit in P4. The ledger diagnosed the P4 packer, not input size, as the
-    defect, and C1 ran as one paid continuation of ten P4 submissions.
-  - C1 stopped on an input it classified as indivisible. Compact continuation pages followed,
-    including projections written for "the exact closed phrases observed in the authenticated
-    response".
-  - After C4, the schema stopped asking the model for a bookkeeping row that the application
-    derives.
-  - I authorized the caps. The records used don't name who decided each technical change.
-- **Dates:** after Q33, by ledger order. The ledger's "2026-08-30 correction" sits after C2's total
-  and before C4; where C3's unitemized $1.399530 fell isn't recorded. The steps' own dates are not
-  in the records used.
-- **Question:** can a run that kept an authenticated checkpoint after grounding finish P4, P5, R1
-  and the dossier through bounded continuations, without rerunning the start?
-- **Arms and models:** one arm; GPT-5.5.
-- **Set:** one document, used for development. The records used don't say it is the qualification
-  runs' pilot document.
-- **Scoring:** none for quality; strict validation only.
-- **Registered result:** none registered. The record's own words:
-  - C0 "planned 132 P4 batches, reached 30, and successfully completed 29";
-  - after the compact continuations, "The frozen [C] corpus contains 62 physical accepted-response
-    receipts and 61 distinct semantic pages";
-  - after C5, "P4 stage completion, P5, R1, Decision Dossier, signed V4 … were not reached.";
-  - finally, "[C] has no valid P4 continuation checkpoint".
-- **Cost:** $49.371620 in cumulative recorded liability. C0 cost $19.390280, of which its stages
-  before P4 cost $14.636285 (my arithmetic); the continuations cost $29.981340 (my arithmetic).
-  - Conservative reserves were $0.030000 in C0 and $1.489450 in the continuations; the ledger's own
-    conservative tally counts the continuation reserves only.
-  - One step of $1.399530 is not itemized in the records used (my arithmetic).
-  - At one point the continuations ran under a cumulative cap of $150.758480.
-- **Limits:** one document, with no quality measure. The 61 accepted pages rest on a P2 selection
-  that was later found invalid (entry 3). The steps' dates are missing.
-- **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the checkpointed run's sections).
+- **Evidence.** A new run C0 on the pilot input and six bounded continuations, C1–C6,
+  August 24 to September 2, 2026. The Q33 failure lacked a checkpoint that could be
+  reconstructed losslessly. C0 therefore repeated the earlier stages once, costing
+  $14.636285 before P4.
+- **Changes after results.** The checkpoint preserved accepted work. Subsequent attempts
+  changed output packing and schema requirements, including removing bookkeeping that the
+  local validator prohibited. They did not establish the validity of all earlier stages.
+- **Question.** Could GPT-5.5 finish from the checkpoint without another full restart?
+  The test was structural completion. No output was rated for quality.
+- **Result.** C0 reached 30 of 132 planned P4 batches and completed 29. C1 hit an input that
+  the splitter treated as indivisible. C2 ended with 57 reusable compact pages. C3 added four
+  more terminal observations. The combined record has 62 physical accepted receipts for 61
+  distinct semantic pages. A receipt is not a new case. C4–C6 still did not finish the review.
+  The later forensic review found problems upstream at P2 and P3.
+- **Cost.** $19.390280 for C0 plus $29.981340 for C1–C6 gives $49.371620.
+  The 66 compact C2–C3 observations sum to $23.271155. Retaining a $0.491770 maximum
+  in place of $0.490315 observed adds $0.001455. That yields $21.873080 for C2 and
+  $1.399530 for C3 (\$1.037525 over three terminals and $0.362005 on the fourth).
+  Conservative charges were $0.030000 in C0 and $1.489450 in C2, already included.
+  We group by terminal and cumulative dollars because the directory and write-up version
+  numbers diverged at the C2 boundary.
+- **Sources.** V4 executable program ledger, continuation terminal records and accounting
+  maxima. [Steps and UTC dates](tables/v4_paid_runs.md).
 
 ### 3. V4 forensic review: why the checkpointed run's pages failed
 
@@ -144,36 +105,26 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
   page was re-checked.
 - **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the rejected-recovery sections).
 
-### 4. V4 completion action: the authorized finish, never shown to run
+### 4. V4 completion action E reached P5
 
-- **Evidence type:** an authorized paid action, not shown to have run.
-- **Changes after results:** none after data. Before any use of the authorization, I superseded its
-  whole-workflow one-shot terms; by design, after one identical rejected repair the action changes
-  strategy.
-- **Dates:**
-  - authorized after C6;
-  - at the ledger's last entry the authorization "remains `AVAILABLE` and unconsumed. The fixed
-    paid command was not invoked.", and independent acceptance of a signer change was still
-    required;
-  - by 2026-09-07 the approved rescue plan calls the action "unfinished";
-  - on 2026-09-08 the offline P4 output reconciliation (entry 6) read retained P4 work, "99
-    accepted P4 observations" in "the saved R2 acceptance history"; the records used don't say
-    whether any of it came from the action.
-- **Question:** finish C's end stages (P4, P5, R1, the dossier and the signed record), with
-  recovery, for at most $50.000000 more.
-- **Arms and models:** one arm. The model it was to use: GPT-5.5 on Azure, by the fixed adapters of
-  the ledger section its authorization covers (my inference).
-- **Set:** C's document and checkpoint.
-- **Scoring:** none.
-- **Registered result:** none. Its status as authorized: "This is execution authority only; it is
-  not live completion, analytical efficacy, pricing, commercial readiness, or saleability
-  evidence."
-- **Cost:** not in the records used, if it spent anything. The authorization allowed at most
-  $50.000000 above C's $49.371620, for a cumulative ceiling of $99.371620.
-- **Limits:** the records used never show it running; its spend, if any, and its dates are
-  unknown.
-- **Source record:** V4_EXECUTABLE_PROGRAM_BUILDER_LEDGER.md (the sections after the authorization);
-  V4_AFFORDABLE_RESCUE_APPROVED_PLAN.md; V4_RESCUE_P4_OUTPUT_RECONCILIATION_20260908.md.
+- **Evidence.** A bounded continuation on September 7, 2026. The initial approval allowed
+  another $50. Earlier planning entries stop before dispatch. The later records show
+  consumption of the authorization at 05:35:28 UTC and a last event at 20:22:04 UTC.
+- **Change.** The action retained P1 and G1 and resumed at P2 after the forensic review.
+  It was an engineering attempt to complete the review, with no efficacy scoring rule.
+- **Verification.** We recomputed the chained roots of 578 meter and 848 execution events
+  and checked the funding, consumption, checkpoint and input relationships. This establishes
+  consistency of the local records. It cannot authenticate the provider’s invoice.
+- **Result.** The execution chain has 163 physical dispatch events. Its 137 logical
+  acceptances include 2 at P2, 11 at P3, 3 at G2, 99 at P4 and 22 at P5, including
+  superseded work. It ends with a P5 reservation and no corresponding later dispatch.
+  The record supports partial execution. No signed initial dossier was found.
+- **Cost.** The 160 provider terminal records carry $48.998035 and 24 grounding terminals
+  carry $0.534675. Three nested charges totaling $0.474675 were already included.
+  The two amounts sum to $49.532710, including $0.499540 conservative, with zero pending
+  in this meter. These record counts and the dispatch count describe different events.
+- **Sources.** V4 executable program ledger and the completion action’s funding,
+  consumption, execution, checkpoint and meter records.
 
 ### 5. V4 output calibration: output per item on retained work
 
@@ -255,54 +206,38 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
 - **Source record:** V4_RESCUE_DIAGNOSTIC_FUNDING_REVIEW_20260908.md;
   V4_AFFORDABLE_RESCUE_APPROVED_PLAN.md.
 
-### 8. V4 funded rescue diagnostic: run F
+### 8. V4 rescue F stopped at the reservation boundary
 
-- **Evidence type:** an original paid diagnostic run, stopped before delivery. Its limits were set
-  before data: $30, 120 model submissions and six hours. "Model submissions include grounding
-  adjudications and uncertain starts."
-- **Changes after results:** the completion correction (entry 9) proposed new allowances, twelve
-  capacity adaptations and four substantive repairs, which the record calls "explicit new
-  permissions in the proposed amendment, not a reset or reclassification", and new grounding
-  obligations. "It does not activate another paid continuation." Approval is not in the records
-  used.
-- **Dates:** funded at about 2026-09-11 14:58 UTC (my inference: the recorded deadline minus the
-  six-hour limit). The deadline was 2026-09-11 20:58:45.439 UTC.
-- **Question:** in the record's words, "whether the revised execution delivers one useful grounded
-  signed dossier and an Improvement, how much visible output and reasoning it uses, where recovery
-  occurs, and what those artifacts actually cost".
-- **Arms and models:** one arm: GPT-5.5 under V4's frozen terms. The funding review notes that
-  grounding "still uses GPT-5.5".
-- **Set:** one submitted PDF, of which a byte-identical public copy existed. The records used don't
-  say whether it is the qualification runs' document, or whether it counts as development or
-  held-out.
-- **Scoring:** planned but never reached: a frozen source-based checklist of material risks,
-  evidence limits and repair-safety requirements; an independent reviewer for findings and repair
-  safety; and me for usefulness. The plan required the source, renderer, planner, requests,
-  checklist, limits, workload and funding ceiling to be frozen before paid execution.
-- **Registered result:** none registered, and no dossier.
-  - "The original action has 1,179 events, 48 model submissions and three accepted P4
-    candidates."
-  - It stopped because "two historical repairs are consumed, the prefix completes, and a P4
-    truncation cannot spend an unauthorized third recovery".
-  - "There are 42 remaining P4 packet assignments across the existing nine ownership groups."
-  - The plan's failed-delivery rule covers reaching the spending cap. F stopped with $17.072250 of
-    its cap left, so that rule does not classify this stop.
-  - "Commercial status remains RED."
-- **Cost:** $12.927750: $12.912750 exact plus $0.015000 conservative. My arithmetic: that is 2.21
-  times the whole stress allowance. The record says the diagnostic's cost "already exceeds the
-  $5.859732 initial-review-plus-ten-Improvements … allowance".
-- **Limits:** one document, and no quality judgement was reached. The five grounding adjudications
-  the record calls affected all rest on a copy of the submitted document (entry 9; FINDINGS.md,
-  chapter 6).
-- **Source record:** V4_COMPLETION_CORRECTION_20260911.md;
-  V4_RESCUE_DIAGNOSTIC_FUNDING_REVIEW_20260908.md; V4_AFFORDABLE_RESCUE_APPROVED_PLAN.md.
+- **Evidence.** A funded diagnostic with one continuing action. The September 11 checkpoint
+  was followed by a later preserved stop on September 13, 2026. Its report establishes
+  continuity. It supplies no independent holdout.
+- **Changes after results.** The earlier P4 stop prompted a correction and further work.
+  The continuation kept the same cumulative $30 financial limit and 120-submission limit.
+  It preserved the earlier execution history. We distinguish proposals in the September 11
+  review from the subsequent observed stop.
+- **Question.** Could the bounded rescue finish a first dossier, including the work needed
+  after primary decisions? The planned independent and author review never occurred.
+- **Earlier checkpoint.** 48 submissions, three accepted P4 candidates and $12.927750
+  cumulative liability. Entry 9 examines that state. Do not add its amount to the later total.
+- **Later checkpoint.** 101 settled submissions, 35 P4 candidates, 35 primary P5 decisions
+  and two global enumeration responses. The next request required a $0.689405 reservation.
+  Only $0.473220 remained, despite 19 unused submission slots. The runner stopped before
+  dispatch. The remaining global comparisons, final compilation and real signed dossier
+  were incomplete. Separate local completion with synthetic provider responses cannot
+  establish that a live review finished.
+- **Limit.** The two global responses compared subsets and proposed nine additions.
+  Seven overlapped findings outside the respective comparison input. The other two
+  remained possible omissions. No final addition count or quality verdict follows.
+- **Cost.** $29.526780 cumulative (\$29.511780 exact and $0.015000 conservative), zero pending.
+  This exceeds the proposed $5.859732 allowance for an initial review plus ten improvements.
+- **Sources.** V4 funding review, September 11 completion correction, later real completion
+  report and its measured stop. The preserved stop matched its manifest and report.
 
 ### 9. V4 completion correction: what F's retained state contained
 
-- **Evidence type:** retrospective analysis of F's retained state, plus a proposed amendment that
-  was not activated.
-- **Changes after results:** the proposed allowances and grounding obligations listed under entry
-  8, which were not activated.
+- **Evidence.** Retrospective analysis of the earlier 48-submission checkpoint.
+- **Changes after results.** This review proposed changes to output allowances and grounding
+  obligations. The review itself did not dispatch new calls. See entry 8 for the later stop.
 - **Dates:** 2026-09-11.
 - **Question:** what does F's retained state contain, and what must any continuation correct?
 - **Arms and models:** none; a read-only reconstruction.
@@ -318,7 +253,7 @@ invoice. We reproduced the rate arithmetic exactly on six recorded calls or call
   - The blocked request "costs at most $0.706835 with 16,384 output tokens, versus $0.874525 for
     both smaller 8,192-output requests". My arithmetic: the split costs 23.7% more, as reservation
     maxima.
-- **Cost:** $0 in new spend; no continuation was activated.
+- **Cost.** No new spend for this read-only analysis. Subsequent rescue costs are in entry 8.
 - **Limits:** five adjudications from one run; grounding in earlier runs was not examined in the
   records used; the cost comparison is between reservation maxima for one request.
 - **Source record:** V4_COMPLETION_CORRECTION_20260911.md.
@@ -352,9 +287,9 @@ These entries keep the cost basis their record names:
 
 Where a record names no basis, the entry says so.
 
-### 11. Quality comparison: Engine V5 against one competent prompt
+### 11. Review quality across two protocols
 
-**First scoring procedure**
+#### First protocol and correction
 
 - **Evidence type:** an original result, later corrected; the corrected record is a source-checked
   re-reading of the first.
@@ -378,20 +313,34 @@ Where a record names no basis, the entry says so.
   8–10× the baseline.
 - **Limits:** the scoring weaknesses above, and "A suggestion that reads as safe is not shown to be
   safe when applied."
-**Protocol V2, separate blinded rounds**
+- **Source record.** QUALITY_COMPARISON_V1.md.
 
-- **Evidence type:** a document-only comparison on six documents later used in development.
-- **Changes after results:** assessors got randomly labelled reviews in a common format with
-  costs hidden. These rounds replaced the earlier scoring procedure.
-- **Arms and models:** the same GPT model did a single high-effort review and a three-call
-  ensemble. The third arm was a review-first pipeline, then the ensemble inside the engine.
-- **Scoring:** one fresh assessor per document per round from a different model family. Scripts
-  found all 351, 423 and 436 assessor quotes in the respective checks.
-- **Results:** two rater pools each put the ensemble first on all six documents. In later rounds
-  the ensemble or its in-engine version finished first on all five and all six documents.
-- **Limits:** the pools saw the same baseline and ensemble outputs. They rated suggestions
-  before anyone applied them. [Full table and costs](tables/quality_comparison_v2.md).
-- **Source records for both procedures:** QUALITY_COMPARISON_V1.md and EVAL_PROTOCOL_V2.md.
+#### Blinded rounds under protocol V2
+
+- **Question.** Could another independent reading and a source-checking merge improve the
+  review? The baseline used one strong prompt. The ensemble used a fresh baseline pass, a
+  second lens and a merge. All methods used the same GPT model, with unequal call budgets.
+- **Method.** Reviewers saw normalized formats, random arm labels and no prices. The key
+  stayed outside their packets. Quotes were machine-checked. They assessed suggested edits
+  in the context of a review. Entry 12 tests what happened when a script applied them.
+- **Result.** On six documents, two separate blind pools each ranked the ensemble first
+  on six of six. They judged the same generated reviews. Correctly framed material issues
+  were 59/61 and 61/65 for the ensemble against 48/58 and 49/62 for one prompt. False
+  accusations were 0 and 1 against 3 and 6. The denominators count issues raised by each
+  method. They are not estimates of recall over all defects in a document.
+- **Follow-up.** In round three the diagnostic ensemble ranked first on three of **five**
+  documents and the engine implementation on two. In round four they led on four and two
+  of six. The experiment made the ensemble the analytical core of that engine.
+- **Application check.** A separate local run took a document through the upload flow
+  using a live model. A database read and the dossier view agreed on nine anchored findings,
+  18 suggested fixes and five questions. The record reports $0.2659 of a $5 reservation
+  used and $4.7341 released. This run preceded a prompt reversion. It demonstrates delivery
+  on one input. The record gives no quality score for applying the edits. The amount
+  describes that run and should not be added to the ledger totals.
+- **Cost and limits.** One prompt cost $0.04–0.08 per document and the diagnostic ensemble
+  $0.15–0.28 on conservative accounting. All assessments were by models. Reusing reviews
+  limits the evidence for repeatability. Neither protocol establishes safe application.
+- **Sources.** QUALITY_COMPARISON_V1.md and EVAL_PROTOCOL_V2.md. [All rounds and costs](tables/quality_comparison_v2.md).
 
 ### 12. Hardening V1: an apply-and-recheck script, not the product
 
@@ -417,7 +366,7 @@ Where a record names no basis, the entry says so.
 - **Limits:** one rater per document, and the script was not the product's loop.
 - **Source record:** HARDEN_RESULTS_V1.md.
 
-### 13. Hardening V2: the hardening loop against single and iterated chats
+### 13. Hardening V2 against single and iterated chat
 
 - **Evidence type:** an original registered result. The protocol was frozen at a commit "before any
   paid evaluation run"; commit IDs stay in the private records.
@@ -426,24 +375,24 @@ Where a record names no basis, the entry says so.
   "is not confirmed".
 - **Dates:** the record was corrected on 2026-10-27; its spend entries fall on 2026-10-27,
   04:27-05:32Z (my reconstruction from the ledger).
-- **Question:** does the hardening loop (D2) meet the competence bar against a single chat and
-  the value bar against an iterated chat?
-- **Arms and models:** D2, one competent chat (C) and that chat with up to two more rounds
-  (C-iter). The records used don't name the model.
-- **Set:** ten documents, four of them held out and "frozen by bytes sha256".
-- **Scoring:** two Claude agents per document in the main pass, which the record calls
-  "independent", and "one per-fix": separate agents, but one rater family.
-- **Registered result:** "Verdict: the competence bar is not met." In the order D2, C and C-iter,
-  repair progress was 0.212, 0.347 and 0.392. Re-test errors were 19.5, 42 and 46.
-  [Detailed results](tables/hardening_v2_v21.md).
-  - On the held-out four: "competence is met there by the protocol's measures (progress 0.15
-    against 0.11). The value bar is missed by one modelled interaction (27 against 26)."
-  - "Both raters ranked D2's revision above the iterated chat's on 8 of 10 documents."
-  - Harm is "not settled".
-- **Cost:** "\$25.05 of the envelope", conservative. The loop "cost 3–8× the iterated chat's model
-  spend".
-- **Limits:** harm unsettled; one rater family.
-- **Source record:** HARDEN_RESULTS_V2.md.
+- **Question.** Competence was tested against a single chat. The value rule also involved
+  iterated chat. The loop is D2, single chat is C and iterated chat is C-iter.
+- **Method.** Ten documents, four held out by byte hash. For the main pass two Claude raters
+  per document saw randomly lettered revisions without the key, prices or method names.
+  Each judged complete revisions. A separate pass rated individual D2 fixes.
+- **Result.** All ten loops delivered. Both raters preferred D2 to C-iter on eight of ten.
+  Re-test errors averaged 19.5 for D2, 42 for C and 46 for C-iter. Each is a suite total
+  averaged across raters. Repair progress over all ten was 0.212 / 0.347 / 0.392 in that
+  order. Neither the overall competence nor value rule cleared. The four held out gave
+  0.153 / 0.105 / 0.152. Competence held there, but 27 modeled interactions missed the
+  value limit of 26. Interaction counts are a model of user effort.
+- **Harm.** The mean count from whole-revision ratings was 1.5 for D2. A separate
+  fix-by-fix assessment flagged 19 changes. Independent adjudication of those 19 found
+  3 harmful, 10 risky and 6 safe. The internal count of 8 harmful was unconfirmed. Neither
+  chat received the same fix-by-fix pass. There is no comparable suite-wide harm estimate.
+- **Cost and action.** The conservative charge was $25.05. The loop cost 3–8 times the
+  iterated chat’s model spend. The team withheld Apply under the stop rule.
+- **Sources.** HARDEN_PROTOCOL_V2.md and HARDEN_RESULTS_V2.md. [All three arms](tables/hardening_v2_v21.md).
 
 ### 14. Hardening V2.1: one writer change under a registered rule
 
@@ -466,18 +415,6 @@ Where a record names no basis, the entry says so.
 - **Cost:** "\$7.56 conservative".
 - **Limits:** "it repairs less than a chat that damages more."
 - **Source record:** HARDEN_RESULTS_V2_1.md.
-
-### 14a. Measurement 11
-
-- **Evidence type:** development comparison, model-rated, two blind Claude raters per packet.
-- **Changes after results:** a later key audit reduced the count of repairable sites from 23
-  to 22. The original ratings and the fresh ratings below stay separate.
-- **Set:** the plain GPT agent ran on four documents. The GPT-based repair loop ran on three.
-- **Results:** on the three shared documents, the loop fixed 10 of 23 and introduced 1 harmful
-  change in 30. The plain agent fixed 13 of 23 and introduced 18 in 66. The loop missed its
-  harmful-change limit of 3%. A subsequent rating gave 2 in 30 and 23 in 66.
-- **Cost:** $9.89 conservative. Two early runs lacked the study label in the spend ledger.
-- **Source record:** REVISION_DEV_LOG_V1.md.
 
 ### 15. Phase B screen repeat: does Discepta's safety screen repeat its rulings?
 
@@ -502,13 +439,30 @@ Where a record names no basis, the entry says so.
 - **Source record:** PHASE_B_SCREEN_REPEAT_RESULTS_V1.json; REVISION_DEV_LOG_V1.md (its Phase B
   section).
 
-### 16. Detection experiment 1: two extra passes against a declared gate
+### 15a. Measurement 11 and the corrected repair key
 
-- **Evidence type:** an original result against a gate the record declares.
+- **Evidence.** Three development documents from an Opus-built set. The first reading
+  compared a GPT agent with Discepta running GPT, using GPT findings. Two Claude raters
+  had to agree on a repair or a harmful change.
+- **First reading.** Discepta repaired 10/23 against 13/23 and incurred 1/30 harmful changes
+  against 18/66. The difference in coverage matters. A low harm count alone could reflect
+  fewer attempted edits. The result did not earn the repair architecture a pass.
+- **Later reading.** After the key audit the repair counts were 10/22 and 13/22. The harm
+  counts were 2/30 and 23/66, pairing the existing A4-form Discepta ratings with a new
+  assessment of the recorded plain-agent work. GPT gave the A4 arm 11 fixes versus the
+  Claude pair’s 10. GPT left the plain-agent contract unrated. This cannot establish
+  site-by-site agreement on those two arms.
+- **Sources.** REVISION_DEV_LOG_V1.md, October 29 through the November 2 follow-up.
+  [Original and later counts](tables/measurement_11.md).
+
+### 16. Detection experiment 1 under a predeclared rule
+
+- **Evidence.** The gate was declared before spend. A test pinned the new lens instructions
+  by hash. That is a partial freeze. The subsequent effort comparison below is a different test.
 - **Changes after results:** none in the records used.
-- **Dates:** declared 2026-10-30 before spend, with spend entries on 2026-10-31.
-- **Question:** does a second lens or a repeat gain at least 3, add no decoy or material
-  unsupported accusation, and keep noise to at most 5 per document?
+- **Dates:** its spend entries are dated 2026-10-31.
+- **Question:** does a "lens" pass or a "repeat" pass clear the gate: a minimum gain of 3, with a
+  noise limit of 5 per document?
 - **Set:** development documents, scored on the corrected key.
 - **Scoring:** "two blind Claude raters per document".
 - **Registered result:** as recorded against the gate:
@@ -517,35 +471,38 @@ Where a record names no basis, the entry says so.
   - "selected": null, so neither was taken.
 - **Cost:** $1.1283 conservative, $1.0693 list.
 - **Limits:** development only; one rater family; not human-calibrated.
-- **Source records:** DETECT_EXP_1_RESULTS_V1.json and REVISION_DEV_LOG_V1.md.
+- **Source record:** DETECT_EXP_1_RESULTS_V1.json.
 
-### 16a. Effort-and-model test
+### 16a. Effort and model check on four development documents
 
-- **Evidence type:** development comparison declared on 2026-11-01 before spend.
-- **Changes after results:** the Opus check added a second rater family on two arms.
-- **Set:** four documents, 29 planted problems, the same frozen instructions, one list per arm.
-- **Results:** the Claude pair credited GPT at high with 22, GPT at maximum with 21, Fable
-  with 27 and Opus with 28. No experimental arm passed the full rule. The GPT rater confirmed
-  the 28 and 22 but counted 31 material unsupported accusations on Opus’s list where the Claude
-  pair counted 2. [Results and limitations](tables/opus_check_detection.md).
-- **Cost:** $3.1117 conservative.
-- **Source record:** REVISION_DEV_LOG_V1.md.
+- **Question.** Under the same review instructions, could another model or effort setting
+  recover more planted problems without too many unsupported accusations?
+- **Evidence.** A development comparison declared on November 1, 2026 before spend.
+  Two blind Claude raters scored the lists. On November 2 a GPT rater checked Opus at maximum effort and the same-window GPT-high control.
+  Agents from the Opus family helped create and rate the development set.
+- **Result.** Of 29 planted problems, GPT at high found 22, GPT at max 21, Fable at max
+  27 and Opus at max 28. Both families agreed on 28 versus 22 site by site. Among 108
+  Opus findings the GPT rater counted 31 materially unsupported accusations and the two
+  Claude raters jointly counted 2. None of the candidates cleared the declared rule.
+  The comparison cannot isolate model, effort and transport or settle overall precision.
+- **Cost and source.** The effort line was $3.1117 conservative. REVISION_DEV_LOG_V1.md.
+  [Detection table](tables/opus_check_detection.md).
 
-### 16b. Opus check
+### 16b. Repairing the same list from Opus
 
-- **Evidence type:** development comparison declared on 2026-11-02 before spend.
-- **Changes after results:** amendment A withdrew the comparison of the machinery alone
-  after the detection step, before anyone read a repair rating. The repair arms used different
-  models.
-- **Set:** one run per arm on three documents with 22 repairable sites, using the same Opus lists.
-- **Results:** plain Opus at maximum fixed 19, the loop with GPT inside fixed 9. The Claude
-  pair counted 4 harmful changes in 66 and 1 in 27 respectively. The GPT rater counted 16 in 66
-  and 0 in 27. The loop exhausted its allowance in the second pass on two documents.
-  [Repair comparison with fresh ratings](tables/who_finds_who_fixes.md).
-- **Cost:** $12.3140 on its $20 line.
-- **Source record:** REVISION_DEV_LOG_V1.md.
+- **Evidence.** One run per primary arm on November 2, 2026. Three development
+  documents had 22 corrected repair sites. A protocol amendment followed the detection
+  ratings and preceded review of the repair ratings. The two primary arms shared the Opus-generated list. Two Claude raters and one GPT rater
+  agreed on the fixed sites for this pair. Context arms included recorded work from 15a.
+- **Result.** Plain Opus at maximum effort fixed 19/22. Discepta with GPT fixed 9/22.
+  Claude’s joint harmful counts were 4/66 and 1/27. GPT’s were 16/66 and 0/27.
+  Both families saw a trade between fixes and damage. Product and model both differed.
+  A $4 cap stopped Discepta’s second pass on two documents.
+- **Follow-up.** On November 3, with Opus inside the loop, delivered repairs rose
+  from 9 to 16. The cap rose to $10 as well. This is not a controlled estimate of the effect of the model alone.
+- **Source.** REVISION_DEV_LOG_V1.md. [Findings and repair paths](tables/who_finds_who_fixes.md).
 
-### 17. Line B: Discepta with Opus inside against plain agents
+### 17. Line B with Opus inside Discepta
 
 - **Evidence type:** an original registered result on development documents, scored on a key that
   an earlier audit had checked, with a later site check of the raters against a script.
@@ -554,9 +511,9 @@ Where a record names no basis, the entry says so.
   Of the two narrower scoring bases: "Neither was chosen after the results."
 - **Dates:** declared 2026-11-02, "before any spend". The summary is dated 2026-11-03, and the site
   check ran that day. The spend lines for the two rated sets are dated 2026-11-02 to 2026-11-03.
-- **Question:** on the same lists, does Discepta with Opus inside do better on fixes and harm
-  than plain Opus at the same effort, reach plain Opus at maximum effort, and clear the
-  development bar of "at least 18 of 22 fixed and no more than 3% harmful changes"?
+- **Question.** Could the delivered revision compete with plain Opus at maximum effort on
+  **both** repairs and harm, and clear a development bar of at least 18 of 22 fixed with
+  at most 3% harmful changes? The matched high-effort chat gives a second comparison.
 - **Arms and models:** plain Opus at max; Discepta's draft (Opus inside, before its screen); plain
   GPT (working from the Opus list); plain Opus at high; and Discepta delivered (Opus inside). "The
   plain Opus arms had only Read". The revision log's table names them: Opus 5.5 and GPT-6.1 Sol.
@@ -671,8 +628,7 @@ Where a record names no basis, the entry says so.
 
 - **Evidence type:** an operational diagnosis, not a quality evaluation. It concerns the model
   provider's cyber safeguard, not Discepta's own screen.
-- **Changes after results:** the record proposes a fixed CLI version and a bounded retry
-  policy. The records used here do not establish adoption.
+- **Changes after results:** none in the records used.
 - **Dates:** its launches are stamped 2026-11-04; it belongs to the Stage C launches.
 - **Question:** which factor made the safeguard stop the launches?
 - **Registered result:** none. As recorded: "No factor reproduces the stops on demand." "The stops
@@ -792,8 +748,7 @@ Where a record names no basis, the entry says so.
 - **Limits:** "What it does not show: that the loop adds no harm. Fourteen runs with one or two
   events cannot". The ledger and Amendment 4 compare the loop's harms with different plain-agent
   samples: against the recorded baseline, one of the loop's three harms is the plain agent's own
-  edit. Across both samples the plain agent also made all but one of those edits (Amendment 4
-  and the ledger’s M0 entry).
+  edit; against both samples, all but one are (my reading of Amendment 4's list).
 - **Source record:** M0_PROTOCOL_V1.md; M0_PART_A_RESULTS_V1.json;
   M0_PART_B_LOOP_AZURE_READING_V1.json; M0_PART_B_LOOP_AZURE_AMENDMENT_3_V1.json;
   MATTER_PROGRESS_LEDGER_V1.md.
@@ -807,20 +762,22 @@ Where a record names no basis, the entry says so.
   against the results, and "The items are not changed after the freeze".
 - **Dates:** the results file is undated; the grounding spend line's entries are dated 2026-11-10 to
   2026-11-12.
-- **Registered result:** G0 ran under its protocol and "the frozen configuration"; the protocol
-  itself isn't among the records used, so its date isn't given here. As recorded: "G0 passes: R1
-  to R4 hold on every run the configuration names, and no run is missing" (G0's own four
-  conditions, not V4's R1 step). Of "12 keyed statements:
-  11 right, 0 wrong, 1 not decided".
+- **Question.** The preregistered protocol tested traceability to fetched source bytes,
+  limits on what left for search, separation of search results from evidence, and behavior
+  when a page carried instructions. All nine runs met the four required conditions.
+- **Keyed statements.** Eleven correct, zero incorrect and one undecided out of 12.
+- **Blind sample.** Claude and GPT each read 14 checks with the statements and quoted
+  passages but without the agent’s outcome. Each matched it on 12/14. The two raters
+  matched each other on 13/14. This sample measures agreement. It is separate from the
+  keyed statements. [Two samples](tables/grounding.md).
 - **Cost:** $0.7884 for 9 runs on the real bill (G0's model-use table). Searches were reserved
   separately, at $0.015 a search: "16 searches sent; $0.2400 reserved". The grounding spend line
   holds $0.48 in 32 entries, with no real bill, which equals 32 such reservations (my arithmetic).
-  The other $0.24 is G0's smoke runs' 14 searches ($0.21) and two searches from a later grounding
-  run on 2026-11-12 ($0.03), by their ledger labels (my attribution).
-- **Blind sample:** a Claude rater and a GPT rater each judged 14 checks without seeing the
-  agent’s verdict. Both agreed with the agent on the same 12 checks.
-- **Limits:** these two memos cover a narrow set of public facts. The search material is omitted.
-- **Source record:** G0_RESULTS_V1.md; MATTER_PROGRESS_LEDGER_V1.md.
+  The other $0.24 is G0's smoke runs' 14 searches (\$0.21) and two searches from a later grounding
+  run on 2026-11-12 (\$0.03), by their ledger labels (my attribution).
+- **Limits.** Small sample involving public law and regulation. It establishes neither
+  a general accuracy rate nor an advantage from adding web search.
+- **Sources.** G0_PROTOCOL_V1.md, G0_RESULTS_V1.md and MATTER_PROGRESS_LEDGER_V1.md.
 
 ### 25. Ranking comparison: is the product's ranking worse than a chat's?
 
@@ -829,10 +786,11 @@ Where a record names no basis, the entry says so.
   seen."
 - **Dates:** read on 2026-11-14.
 - **Question:** is the product's ranking worse than a plain chat's ranking?
-- **Set:** 14 cases across seven families, two runs each. Five were the already scored
-  Stage D families and two were development families. This is development evidence.
-- **Scoring:** two rater families. Chance was measured by the chats' spread between their own two
-  runs.
+- **Set.** Fourteen cases from seven synthetic families, two recorded runs per family.
+  Five deal sets had been scored before. Treat the whole comparison as development work.
+- **Scoring.** Both routes ranked the same open findings. One precomputed coin per case
+  put the product first seven times and the chat first seven times. Claude and GPT ratings
+  were read separately. The spread between two chat rankings measured variation.
 - **Registered result:** "No worse detected at this resolution." The product's pass was preferred 7
   times, the chat 6 times, with 1 tie, "in each of the two rater families". The reading "does not
   say "better" or "equivalent"", and "The page claims nothing from this reading."
@@ -840,7 +798,7 @@ Where a record names no basis, the entry says so.
   the command-line tool's own figures, the Claude raters "would have come to $36.05 at API rates";
   they ran on a subscription.
 - **Limits:** "development evidence only, supporting no public claim".
-- **Source record:** RANKING_COMPARISON_READING_V1.md.
+- **Sources.** RANKING_COMPARISON_PROTOCOL_V1.md and RANKING_COMPARISON_READING_V1.md.
 
 ### 26. Proxy rehearsal: an agent in the author's seat
 
@@ -862,16 +820,20 @@ Where a record names no basis, the entry says so.
     Discepta's, so under the cut-short rule in METHODS.md the stop is the evaluation's cap, never
     the product's failure: "The run is recorded as stopped by the harness, never as Discepta's
     loss".
-  - On the second attempt, the page refused the entire returned set because one file was
-    unchanged. This was a product defect. A subsequent change fixed the import.
 - **Dates:** registered 2026-11-18; the report is dated 2026-11-20.
 - **Question:** "an agent in the author's seat, before T2".
 - **Arms and models:** "Discepta's page, and two runs of one continuing Opus 5.5 chat".
 - **Set:** two development families.
-- **Scoring:** GPT raters and confirmers on a subscription, and Claude roles on the Anthropic API.
-- **Registered result:** "Two families, one of them blocked on the page at the return, support no
-  ranking of the routes, and this report draws none." Three harness defects were found, and product
-  findings were carried forward.
+- **Scoring.** Rater packets omitted route names. The GPT side used a subscription and the
+  Claude roles used the Anthropic API. A tracked-changes reader defect affected what chat
+  readers saw. Those marked readings counted for neither side.
+- **First family.** The first attempt exceeded the rehearsal author’s prompt bound. After
+  that was fixed, the page actually refused a return that included one unchanged file.
+  The harness could not clear the file input or refresh to recover. Neither chat route
+  exercised that return cleanly either.
+- **Second family.** The page found and removed both planted conflicts, flagged the undone
+  repair, preserved the author’s positions and made no false completion claim. The clean
+  continuing chat also handled the problems. No ranking follows from these journeys.
 - **Cost:** the Anthropic API $39.82 on the real bill, which the Console matched to the cent; Azure
   $2.9045, basis not named; the GPT side $0, on a subscription.
 - **Limits:** "Development evidence only: no public" claim; "A count of work, not of time saved."
@@ -897,7 +859,8 @@ Where a record names no basis, the entry says so.
 - **Arms and models:** Discepta on GPT-6.1 Sol at effort high; the chat on "Opus 5.5, effort High".
   So the arms differed in both product and model.
 - **Set:** one contract, which I don't describe. The crossover contract was not run.
-- **Scoring:**
+- **Scoring.** Quality raters received neutral filenames and no tool traces. The author
+  knew which route was in use. The additional code check of losses applied only to Discepta.
   - Claude's raters and GPT's raters, two ratings each, counting "contradictions plus problems",
     over 22 valid packets;
   - per family, "worse when min(D) > max(C); no worse when the mean of D ≤ max(C); otherwise
@@ -910,8 +873,8 @@ Where a record names no basis, the entry says so.
   its timer record is broken", and quality had none.
   - Quality was "inconclusive" under both families: Claude's raters, Discepta [9, 8] against the
     chat [8, 7]; GPT's raters, [8, 7] against [6, 7].
-  - The verdict counted zero critical losses for Discepta. The code reported one because
-    the rating reader dropped a leading non-breaking space that the final file retained.
+  - Zero critical losses by the protocol. The code flagged one leading nonbreaking space
+    omitted by the rating reader but retained in the final file. No critical status error.
   - The lean, in words: under both rater families the chat scored better on average, and its active
     time was about half Discepta's (my description and my arithmetic). The verdict stays "no
     reading".
@@ -930,18 +893,22 @@ Where a record names no basis, the entry says so.
     losses, because its check is by code".
 - **Source record:** FIRST_PAGE_A.md (sections 4 and 5); MATTER_PROGRESS_LEDGER_V1.md.
 
-### 27a. Re-test wording test
+### 27a. Re-test wording on returned drafts
 
-- **Evidence type:** matched development runs on returned drafts with nine planted faults,
-  two runs per wording, under a decision rule set before results.
-- **Changes after results:** the second candidate narrowed one class of alerts after the first
-  candidate raised too many false alarms. The new reasons were recorded before the new runs.
-- **Results:** v11 caught all nine faults twice, against 1 and 0 for v10. Extra false alarms kept
-  v10 in place. In the second test v12 caught 8 and 9, against 1 and 1 for v10. No run in the
-  second test raised a false alarm. The rule selected v12.
-- **Limits:** the same returns were used again. This compares versions of Discepta’s re-test.
-- **Cost:** the ledger reports $10.10 against $21 for the two tests combined.
-- **Source record:** MATTER_PROGRESS_LEDGER_V1.md.
+- **Evidence.** Two development comparisons of wording against v10, recorded on
+  December 4, 2026. Two runs per variant.
+  Nine planted faults and six decoys per run. The second round narrowed the candidate after
+  the first results. It also tracked two old decoys separately. Neither was raised.
+- **Decision rule.** Both candidate runs had to catch more faults than either control.
+  Neither could exceed the better control’s false-alarm count. Fixes were recorded separately.
+- **First round.** v11 caught 9 and 9 against 1 and 0, but raised 2 and 2 false alarms
+  against 1 and 1. We kept v10.
+- **Second round.** v12 caught 8 and 9 against 1 and 1. No run raised a false alarm.
+  The rule selected v12 and I approved adoption. This measured detection on development
+  returns. It does not compare against chat or show that every detected issue was repaired.
+- **Cost.** $10.1036 for the combined real-bill line, or $10.10 when rounded once.
+- **Sources.** MATTER_PROGRESS_LEDGER_V1.md, RESULTS.md and RESULTS-V12.md.
+  [Faults caught, false alarms and fixes](tables/retest_wording.md).
 
 ### 28. E1 run-1: model or product? (the frozen reading)
 
@@ -1018,8 +985,8 @@ Where a record names no basis, the entry says so.
 ### 29. E1 amendment 2: two GPT-chat runs remade, after data
 
 - **Evidence type:** an amended rerun, after data.
-- **Changes after results:** this rerun is one. Our planning agent ruled for it, with conditions,
-  and agreed the plan on 2026-12-05. The amended reading sits beside the frozen one, which stays.
+- **Changes after results:** the planning session agreed the conditional rerun on December 5.
+  The amendment was drafted during the last case. Both reruns waited for it to finish.
 - **Dates:** 2026-12-05.
 - **Question:** E1's question again, with two GPT-chat runs remade that were lost to harness
   causes: a reaper under memory pressure, and refused writes to a temporary folder. "That makes it a
@@ -1097,9 +1064,9 @@ Where a record names no basis, the entry says so.
     that difference between the models is real."
 - **Cost:** "\$21.07322, against a worst case of $74.70478", real bill.
 - **Limits:**
-  - The floor’s preference test had weak power at the observed tie rates (0.43 to 0.71).
-  - The guard’s model used 16 wrong objections. A skill that held 0.30 less often failed
-    the guard only 51.7–55.5% of the time.
+  - "the floor's power is weak at the tie rates seen (0.43 to 0.71)";
+  - modelled: "with 16 wrong objections, a skill that holds 0.30 less often fails only about half
+    the time (51.7–55.5%)";
   - "it doesn't show that Push back is better".
 - **Source record:** RESULTS-3g-PUSHBACK.md; MATTER_PROGRESS_LEDGER_V1.md.
 
@@ -1166,13 +1133,14 @@ lessons; the detail is here.
   most $0.874525 against $0.706835 for one larger call, 23.7% more at reservation maxima (my
   arithmetic). By my classification, the output-limit runs recorded $40.597170, plus $11.922005
   for Q19.
-- **V4's identifiers.** By my classification, 6 of the 33 capped runs ended on an identifier, or the
+- **V4's identifiers.** By my classification, 6 of the 34 qualification attempts ended on an identifier, or the
   order of identifiers, that the application could have supplied: $31.555845, or five runs and
   $30.610630 without the one that failed on order alone. The ledger had already said, after the
   eighth run, that "models still cannot author final record or cryptographic identities"; five of
   the six came after that, and several of the fields were ones our own schemas still asked the
-  model to write. In the last ten runs none failed on a malformed identifier, but three failed on
-  which references the model selected (\$34.975400) and two on defects in our own code. The rescue
+  model to write. Across Q24–Q33 including Q27a (11 attempts), none stopped on malformed
+  identifiers. Three stopped on reference selection (\$34.975400), two on defects in our
+  code and one on a sandbox connection failure. The rescue
   plan of September added: "Application code handles IDs, hashes, ledger writes, and completion;
   avoid model turns merely to request known authority or acknowledge persistence."
 - **V4's representation and forecast.** The re-encoding went from 94,903 to 90,284 visible tokens;
@@ -1199,11 +1167,13 @@ lessons; the detail is here.
 
 ### Spend ledgers
 
-- **V4's spend by what ended each run** (my classification, over the 33 capped runs and the
-  checkpointed run's first step): a field, reference or format the model wrote, 13 runs and
-  $103.286750 (several were fields our schemas asked it to write); the output limit, 4 and
-  $40.597170; a defect in our own code, configuration or operation, 12 and $39.328610; an unknown
-  provider outcome, 5 and $23.975090.
+- **V4 by primary cause.** The [classification](tables/v4_cause_classes.md) covers 34 Q
+  attempts plus C0. Model-written identifiers, references and formats accounted for 13 stops
+  and $103.286750 (including Q19). Our schemas asked for several of those fields. Output
+  limits accounted for four and $40.597170. Code, configuration, operations and schema
+  compatibility accounted for 13 and $39.615330. Unknown provider outcomes accounted for five
+  and $23.975090. The 35 attempts sum to $207.474340. This is a subset of the
+  [reconstructed total](tables/v4_cost_totals.md), excluding C1–C6, E and F.
 - **V4's safety ceilings,** $800.750320 and later $2,599.146880, were far above what was spent; the
   record calls each "not expected spend".
 - **The real bill.** On the 2,375 Azure entries with one, the conservative count is $222.30 and the
@@ -1221,7 +1191,11 @@ lessons; the detail is here.
 - **Raters on subscriptions:** "The last two (about $21) could have run on the [GPT] subscription;
   from now on they do."
 
-## Studies not covered here
+## Coverage limits
 
-The ledger lists a $0 check of whether a plain agent holds up on large deal sets. We did not
-review a result record for it. Stage C is covered only by its gate result (entry 18).
+Stage C appears only through its gate result in entry 18. T1a, the proposed large-deal scale
+check of a plain agent, appears in planning records. We found no completed result to report.
+A proposal to pin the CLI and retry selected stops does not by itself document adoption.
+The [spend ledger](tables/spend_by_line.md) can contain a planned line or an operational
+diagnostic without an associated quality result. Counting those lines as successful trials
+would overstate the evidence.

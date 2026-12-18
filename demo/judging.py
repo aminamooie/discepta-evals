@@ -50,6 +50,15 @@ class Judged:
         """Every item rated by every family: no run cut short, no rating missing."""
         return not self.cut_short and self.ledger.complete
 
+    @property
+    def conclusion(self) -> str | None:
+        """Only a complete synthetic run can have a study-level verdict."""
+        return self.reading.verdict if self.complete else None
+
+    @property
+    def scope(self) -> str:
+        return "COMPLETE • synthetic" if self.complete else "INCOMPLETE • diagnostic only"
+
 
 def cut_short_runs(items: Sequence[Item], settings: Settings) -> tuple[CutShort, ...]:
     """Every run the evaluation's limit stopped, with what it needed."""

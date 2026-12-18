@@ -2,7 +2,7 @@
 
 ### E1: every measure by case and reader
 
-Population: E1 (run-1 ended 2026-12-05): every measure by case and reader, two drafts per arm (r1, r2); the two GPT chat columns marked amended come from amendment 2 (written after the data), which changed only the GPT chat's values (two remade runs); every other column is the frozen run-1 value.
+Population: E1 (run-1 ended 2026-12-05): every measure by case and reader, two drafts per arm (r1, r2); the two GPT chat columns marked amended come from amendment 2 (drafted after earlier results while the last case was running), which changed only the GPT chat's values (two remade runs); every other column is the frozen run-1 value.
 
 Basis: direction as recorded (higher or lower is better; descriptive rows and original-key rows never decide); readers are the Claude family, the GPT family, or code; NA = no reading; the fresh contract has no key; extracted by script from the readings.
 

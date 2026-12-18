@@ -119,3 +119,40 @@ def test_the_demo_lists_its_cut_short_run_and_its_failed_rating(frozen_dir: Path
     reading = {row["measure"]: row["value"] for row in rows_of(frozen_dir / "reading.csv")}
     assert (reading["runs cut short"], reading["missing ratings"]) == ("1", "1")
     assert reading["run"] == "INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"
+
+    for name in ("reading.csv", "family_readings.csv"):
+        assert {row["scope"] for row in rows_of(frozen_dir / name)} == {
+            "INCOMPLETE • diagnostic only"
+        }
+    assert reading["verdict"] == "WITHHELD"
+    assert reading["available-sample reading after harm gate"] == "inconclusive"
+
+
+def test_complete_run_has_a_study_conclusion() -> None:
+    judged = judge(generate(COMPLETE), COMPLETE)
+    assert judged.complete
+    assert judged.conclusion == judged.reading.verdict
+    report = report_for(COMPLETE, judged)
+    assert "COMPLETE • synthetic" in report
+    assert "WITHHELD" not in report
+
+
+def test_even_a_directional_available_sample_cannot_become_a_study_verdict() -> None:
+    missing = judge(
+        generate(COMPLETE), COMPLETE, failing_on("item-05", "strict-on-harm", "missing")
+    )
+    assert not missing.cut_short
+    for possible in ("better", "worse", "held", "inconclusive"):
+        trial = replace(missing, reading=replace(missing.reading, verdict=possible))
+        assert trial.conclusion is None
+        assert "Verdict      WITHHELD" in report_for(COMPLETE, trial)
+
+
+def test_cut_short_alone_forces_withholding_even_with_a_full_rating_ledger() -> None:
+    clean = judge(generate(COMPLETE), COMPLETE)
+    # A stoppage elsewhere is sufficient, independently of ledger completeness.
+    stop = judge(generate(DEFAULT), DEFAULT).cut_short
+    assert stop
+    trial = replace(clean, cut_short=stop)
+    assert trial.ledger.complete
+    assert trial.conclusion is None

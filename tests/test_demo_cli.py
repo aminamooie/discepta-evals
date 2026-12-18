@@ -42,6 +42,9 @@ def test_run_prints_the_report_and_writes_every_table(
     assert cli.main(["run", "--out", str(tmp_path)]) == 0
     printed = capsys.readouterr().out
     assert "reproduces no historical result" in printed
+    assert printed.index("INCOMPLETE • diagnostic only") < printed.index("Readings")
+    assert "Verdict      WITHHELD" in printed
+    assert "strict-on-completeness: better" in printed
     for family in DEFAULT.family_names:
         assert f"{family}: " in printed
     for heading in ("Cut short", "Readings", "Harm gate", "Verdict", "Run          INCOMPLETE"):

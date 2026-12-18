@@ -4,7 +4,7 @@
 
 Population: Hardening V2 (ten documents, four of them held out and frozen by bytes; two Claude agents per document; corrected 2026-10-27) and Hardening V2.1 (six documents).
 
-Basis: values as recorded, the two raters' means. D2 is the hardening loop, C the competent single chat, C-iter that chat with up to two more rounds. Progress pools fixed plus half of partly fixed over material and decision problems. V2's harm is "not settled", and its three harm figures are different measures, never one count: the main pass rates whole revisions beside each other (1.5 harmful D2 changes, the raters' mean); the per-fix pass rates each applied D2 fix alone (19 rated harmful); an independent adjudication re-judged those 19 (3 harmful, 10 risky, 6 safe). The chat arms have no per-fix rating, and the same independent review found most of the chats' harmful-rated changes risky rather than established harm, so the record draws no whole-suite harm comparison. V2.1's change was reverted by its pre-registered rule.
+Basis: values as recorded, the two raters' means. D2 is the hardening loop, C the competent single chat, C-iter that chat with up to two more rounds. Interactions are modelled, not observed. Introduced problems count material problems separately from harmful edits. Progress pools fixed plus half of partly fixed over material and decision problems. V2's harm is "not settled", and its three harm figures are different measures, never one count: the main pass rates whole revisions beside each other (1.5 harmful D2 changes, the raters' mean); the per-fix pass rates each applied D2 fix alone (19 rated harmful); an independent adjudication re-judged those 19 (3 harmful, 10 risky, 6 safe). The chat arms have no per-fix rating, and the same independent review found most of the chats' harmful-rated changes risky rather than established harm, so the record draws no whole-suite harm comparison. V2.1's change was reverted by its pre-registered rule.
 
 | study | measure | arm_or_pass | value |
 | --- | --- | --- | --- |
@@ -17,6 +17,9 @@ Basis: values as recorded, the two raters' means. D2 is the hardening loop, C th
 | V2 | re-test errors (all ten documents) | D2 (the hardening loop) | 19.5 |
 | V2 | re-test errors (all ten documents) | C (the single chat) | 42 |
 | V2 | re-test errors (all ten documents) | C-iter (the iterated chat) | 46 |
+| V2 | new material problems (all ten documents) | D2 (the hardening loop) | 0 |
+| V2 | new material problems (all ten documents) | C (the single chat) | 12 |
+| V2 | new material problems (all ten documents) | C-iter (the iterated chat) | 13 |
 | V2 | documents where both raters ranked D2's revision above C-iter's | D2 (the hardening loop) | 8 of 10 |
 | V2 | loops that ran to completion and delivered | D2 (the hardening loop) | 10 of 10 |
 | V2 | harmful changes (main pass: whole revisions rated side by side) | D2 (the hardening loop) | 1.5 |
@@ -26,7 +29,37 @@ Basis: values as recorded, the two raters' means. D2 is the hardening loop, C th
 | V2 | those 19 fixes on independent adjudication | D2 (the hardening loop) | 3 harmful, 10 risky, 6 safe |
 | V2 | those 19 fixes on our own adjudication (not confirmed) | D2 (the hardening loop) | 8 harmful, 9 risky, 2 safe |
 | V2 | modelled interactions (all ten documents) | D2 (the hardening loop) | 120 |
+| V2 | modelled interactions (all ten documents) | C (the single chat) | 30 |
 | V2 | modelled interactions (all ten documents) | C-iter (the iterated chat) | 62 |
+| V2 | repair progress (familiar six) | D2 (the hardening loop) | 0.244 |
+| V2 | repair progress (familiar six) | C (the single chat) | 0.477 |
+| V2 | repair progress (familiar six) | C-iter (the iterated chat) | 0.521 |
+| V2 | harmful changes main pass (familiar six) | D2 (the hardening loop) | 0.5 |
+| V2 | harmful changes main pass (familiar six) | C (the single chat) | 8 |
+| V2 | harmful changes main pass (familiar six) | C-iter (the iterated chat) | 9 |
+| V2 | new material problems (familiar six) | D2 (the hardening loop) | 0 |
+| V2 | new material problems (familiar six) | C (the single chat) | 8 |
+| V2 | new material problems (familiar six) | C-iter (the iterated chat) | 7.5 |
+| V2 | re-test errors (familiar six) | D2 (the hardening loop) | 14 |
+| V2 | re-test errors (familiar six) | C (the single chat) | 28.5 |
+| V2 | re-test errors (familiar six) | C-iter (the iterated chat) | 32 |
+| V2 | modelled interactions (familiar six) | D2 (the hardening loop) | 93 |
+| V2 | modelled interactions (familiar six) | C (the single chat) | 18 |
+| V2 | modelled interactions (familiar six) | C-iter (the iterated chat) | 36 |
+| V2 | harmful changes main pass (held-out four) | D2 (the hardening loop) | 1 |
+| V2 | harmful changes main pass (held-out four) | C (the single chat) | 4.5 |
+| V2 | harmful changes main pass (held-out four) | C-iter (the iterated chat) | 8.5 |
+| V2 | new material problems (held-out four) | D2 (the hardening loop) | 0 |
+| V2 | new material problems (held-out four) | C (the single chat) | 4 |
+| V2 | new material problems (held-out four) | C-iter (the iterated chat) | 5.5 |
+| V2 | re-test errors (held-out four) | D2 (the hardening loop) | 5.5 |
+| V2 | re-test errors (held-out four) | C (the single chat) | 13.5 |
+| V2 | re-test errors (held-out four) | C-iter (the iterated chat) | 14 |
+| V2 | modelled interactions (held-out four) | D2 (the hardening loop) | 27 |
+| V2 | modelled interactions (held-out four) | C (the single chat) | 12 |
+| V2 | modelled interactions (held-out four) | C-iter (the iterated chat) | 26 |
+| V2 | documents above C-iter under both raters (familiar six) | D2 (the hardening loop) | 5 of 6 |
+| V2 | documents above C-iter under both raters (held-out four) | D2 (the hardening loop) | 3 of 4 |
 | V2.1 | repair progress | before the change | 0.115 |
 | V2.1 | repair progress | after the change | 0.152 |
 | V2.1 | harmful changes (the raters' mean) | before the change | 0 |
