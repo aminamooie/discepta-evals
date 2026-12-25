@@ -1,14 +1,62 @@
-# From Repair Dossiers to Document Agents: What Our Evaluations Changed
+# discepta-evals
 
-**[Watch The Other Side (3:55)](https://discepta.com/)** · The film follows a fictional deal through
+**When is an AI product worth more than a plain chat with the same model?**
+
+Anyone who builds on a frontier model has to face this question. I asked it of my own product.
+[Discepta](https://discepta.com/) is a workspace where AI agents stress-test high-stakes documents,
+such as contracts and investment memos, and propose repairs. From August to December 2026 I
+compared it with plain chats and general-purpose agents, including head-to-head tests on the same
+model, and let the results decide what to build next.
+
+The results changed the product. A long chain of fixed review steps gave way to one agent in a
+workspace that keeps the documents, the evidence and the author's decisions together. This
+repository shares the lessons, the data behind them and a small demonstration of the method that
+runs offline.
+
+[What it taught me](#what-it-taught-me) · [Try a repair decision](#which-edits-would-you-deliver) · [Run the demo](#quick-start) · [Read the full findings](FINDINGS.md)
+
+**[Watch The Other Side (3:55)](https://discepta.com/)** to follow a fictional deal through
 Discepta. The studies below report what we measured.
 
-We built Discepta to stress-test consequential documents, propose repairs, and help authors carry
-their decisions through successive revisions. Would a strong model do just as well in a plain chat?
-I ran comparisons against the same models, tracked repairs and harm separately, and changed the
-product when the evidence called for it. In this record, “we” means me and my AI agents.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="tables/who_finds_who_fixes-small-dark.svg">
+  <source media="(max-width: 600px)" srcset="tables/who_finds_who_fixes-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="tables/who_finds_who_fixes-dark.svg">
+  <img src="tables/who_finds_who_fixes.svg" alt="Repairing more and harming less are separate goals. Five AI setups worked from the same list of problems in the same three documents. The goal was at least 18 repairs with at most 3% harmful edits, and no setup reached it. GPT agent: 18 of 22 planted problems repaired, 10 of 77 edits harmful (13%). Claude Opus agent, maximum effort: 19 of 22 planted problems repaired, 4 of 66 edits harmful (6.1%). Discepta, before its safety check: 18 of 22 planted problems repaired, 2 of 58 edits harmful (3.4%). Claude Opus agent, high effort: 17 of 22 planted problems repaired, 1 of 50 edits harmful (2%). Discepta, final draft: 16 of 22 planted problems repaired, 0 of 47 edits harmful (0%).">
+</picture>
 
-**[Read the findings](FINDINGS.md)** · [Try a repair decision](#which-edits-would-you-deliver) · [Run the offline demo](#quick-start) · [See all 43 milestones](tables/product_timeline.md)
+An agent that fixes more problems can also do more damage, and an agent that never does damage can
+leave problems open. One score hides that. So I count useful repairs and harmful edits separately,
+and I set the goal for both before the test.
+
+## What it taught me
+
+These lessons should help anyone who builds a product on top of a language model.
+
+1. **A plain chat is a hard opponent.** With Claude Opus on both sides, the chat came out ahead in
+   8 of 55 comparisons and Discepta in 1. The rest showed no clear lead
+   ([table](tables/e1_like_for_like.md)). If you build on a model, test against the model alone.
+2. **A better review is not yet a better document.** Two groups of AI raters ranked a three-call
+   review first on all six documents ([table](tables/quality_comparison_v2.md)). When a script then
+   applied such suggestions, 27 of its 59 changes did harm ([table](tables/harden_v1_totals.md)).
+   Since then I have scored the edited document as well as the review.
+3. **Safer editing can mean fewer repairs.** Across ten documents, AI raters found no new serious
+   problems after Discepta's repair loop and 12 after a plain chat. The loop also repaired less
+   ([table](tables/hardening_v2_v21.md)).
+4. **A safety check can block good work too.** In one test, Discepta's check removed two harmful
+   edits and two good repairs ([table](tables/who_finds_who_fixes.md)). In the figure above, that is
+   the step from 18 repairs to 16.
+5. **Extra steps must earn their place.** On five document sets that I had kept aside, an engine with
+   fixed stages repaired 30 of 33 problems. The other approaches averaged 28.5 to 30.5
+   ([table](tables/stage_d_sealed.md)). I retired the stages.
+6. **A few words can change the result.** New instructions for checking a returned draft caught 8 and
+   then 9 of 9 planted faults, up from 1, with no false alarms ([table](tables/retest_wording.md)).
+   I had rejected an earlier wording that caught all nine but raised more false alarms.
+7. **An approval button is a design decision.** "Use recommended draft" once accepted choices that
+   only the model had made. A recorded choice that the author's brief doesn't settle now waits for
+   the author ([example](#from-one-test-result-to-a-product-change)).
+
+## How the results changed the product
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="tables/product_timeline-small-dark.svg">
@@ -19,31 +67,19 @@ product when the evidence called for it. In this record, “we” means me and m
 
 [The full timeline](tables/product_timeline.md) lists all 43 rows. The figure shows 14 milestones from August through December 2026.
 
-## What the evaluations found
-
-| Result | What changed |
-|---|---|
-| **[Better-framed reviews](tables/quality_comparison_v2.md)**. Two blind rater pools ranked a three-call review first on all six documents, ahead of a strong single prompt. Both pools saw the same GPT outputs. | We kept the independent second reading and the check against the source. The two pools counted 0 and 1 false accusations for the combined review, versus 3 and 6 for the single prompt. |
-| **[A good suggestion could still damage the draft](tables/harden_v1_totals.md)**. A script that guessed how to apply suggestions and ignored their conditions made 27 harmful changes in 59 edits. The same script applied a chat’s edits with 6 harmful changes in 108. | We began scoring the delivered file. In [one development run](tables/who_finds_who_fixes.md), a safety screen removed two harmful edits and two valid repairs. The missing GPT ratings prevented a joint verdict. |
-| **[Fewer harmful edits, fewer repairs](tables/measurement_11.md)**. On three development documents, two Claude raters agreed on 1 harmful edit in 30 for Discepta with GPT, against 18 in 66 for plain GPT. They credited 10 repairs versus 13. | We kept both readings. A revised answer key and a different rating procedure changed the harm counts to 2 in 30 and 23 in 66 on the same work. |
-| **[More accurate re-tests](tables/hardening_v2_v21.md)**. Across ten documents, the hardening loop averaged 19.5 re-test errors, versus 42 for a single chat and 46 for an iterated chat. | On [returned drafts](tables/retest_wording.md), we adopted wording that caught 8 and 9 of 9 planted faults with no false alarms, up from 1 and 1. We rejected wording that caught all nine twice but raised false alarms. |
-| **[No general advantage over a strong agent](tables/stage_d_sealed.md)**. The staged engine repaired 30 of 33 issues on five sealed sets. The other approaches averaged 28.5 to 30.5. | We retired the stages in favor of a single agent loop in a stateful workspace. A [later comparison](tables/e1_like_for_like.md) favored Opus chat in 8 of 55 comparisons and Discepta in 1. Seven of those nine leads relied on Claude ratings alone. Missing drafts prevented a verdict on the original GPT comparison. |
-
-## Where the product went
-
 Strong frontier models supply the reasoning. Discepta keeps versions, evidence links, author
 decisions and unresolved issues together. Agents interpret the words and propose repairs.
 Code checks exact quotations and file identity. When an edited draft comes back, the workspace
 lets an author trace each decision and see what changed.
 
 In a [returning-author rehearsal](FINDINGS.md#9-returning-authors), Discepta caught both planted
-problems and a reversed repair. A continuing chat handled them too. We have yet to establish a
+problems and a reversed repair. A continuing chat handled them too. I have yet to establish a
 general advantage on large recurring matters or a time saving for professionals.
 
 ## Which edits would you deliver?
 
 [Open `examples/repairs.html` locally](examples/repairs.html) after cloning or downloading the
-repository. The page starts at the study's original limits. We wanted at least **18 of 22**
+repository. The page starts at the study's original limits. I wanted at least **18 of 22**
 problems repaired and **at most 3%** harmful edits. No result met both under the two Claude
 raters. Try allowing 3.5%. The unscreened draft clears the new bar with two harmful edits.
 Then try requiring zero harm and 16 repairs. Only the delivered revision clears that bar.
@@ -71,17 +107,17 @@ INCOMPLETE: 1 run cut short, 1 of 78 ratings missing
 Verdict      WITHHELD • incomplete synthetic study
 ...
 Tables written to demo/output
-All 47 tables and figures match their data.
+All 51 tables and figures match their data.
 ```
 
 The default run is incomplete on purpose, so it withholds its verdict
 ([demo/README.md](demo/README.md) explains each step).
 
-## How we evaluated
+## How I evaluated
 
-We used same-model comparisons against plain chat, cross-model detection and repair tests,
+I used same-model comparisons against plain chat, cross-model detection and repair tests,
 and separate Claude and GPT ratings. Some studies used blind packets, repeated ratings,
-held-out families and frozen rules. We checked script output and adjudicated disputed
+held-out families and frozen rules. My agents and I checked script output and adjudicated disputed
 answer keys. [Methods by study](METHODS.md) shows which controls applied.
 
 The [twelve chapters](FINDINGS.md) keep the negative results, incomplete runs, costs and
@@ -90,9 +126,10 @@ was reused. Historical documents and prompts are excluded. Only the synthetic
 demonstration and calculations on published aggregates are reproducible from this package.
 
 The [study catalogue](STUDIES.md) gives the populations, costs and caveats behind the results.
-The two groups of raters were AI models. No lawyer rated these studies.
+The two groups of raters were AI models. No lawyer rated these studies. In the longer documents,
+“we” means me and my AI agents.
 
-## One failure, start to finish
+## From one test result to a product change
 
 **A synthetic reenactment.** The agreement, the brief and the edit below are invented. They follow
 the documented sequence of change K in E1 ([chapter 8](FINDINGS.md#8-findings-that-became-safeguards-change-k-and-use-recommended-draft));

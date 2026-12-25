@@ -33,8 +33,10 @@ from pathlib import Path
 
 if __package__:
     from .e1 import ComparisonChart
+    from .goal_chart import GoalChart
 else:
     from e1 import ComparisonChart
+    from goal_chart import GoalChart
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = "tables"
@@ -680,7 +682,7 @@ class TimelineChart:
         )
 
 
-Entry = Table | Bars | ReturnChart | ComparisonChart | TimelineChart
+Entry = Table | Bars | ReturnChart | ComparisonChart | GoalChart | TimelineChart
 
 
 # One line per table or figure: Table(source, title[, note]) or
@@ -710,6 +712,10 @@ REGISTRY: tuple[Entry, ...] = (
     Table(
         "data/opus_check_detection.csv", "Effort-and-model test: planted problems found, by model"
     ),
+    GoalChart("data/who_finds_who_fixes.csv"),
+    GoalChart("data/who_finds_who_fixes.csv", dark=True),
+    GoalChart("data/who_finds_who_fixes.csv", small=True),
+    GoalChart("data/who_finds_who_fixes.csv", dark=True, small=True),
     Table(
         "data/who_finds_who_fixes.csv",
         "Who finds, who fixes: repairs and harm by list and repairer",

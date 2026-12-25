@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="612" viewBox="0 0 960 612" role="img" aria-labelledby="title desc">
+<title id="title">Repairing more and harming less are separate goals</title>
+<desc id="desc">Repairing more and harming less are separate goals. Five AI setups worked from the same list of problems in the same three documents. The goal was at least 18 repairs with at most 3% harmful edits, and no setup reached it. GPT agent: 18 of 22 planted problems repaired, 10 of 77 edits harmful (13%). Claude Opus agent, maximum effort: 19 of 22 planted problems repaired, 4 of 66 edits harmful (6.1%). Discepta, before its safety check: 18 of 22 planted problems repaired, 2 of 58 edits harmful (3.4%). Claude Opus agent, high effort: 17 of 22 planted problems repaired, 1 of 50 edits harmful (2%). Discepta, final draft: 16 of 22 planted problems repaired, 0 of 47 edits harmful (0%).</desc>
+<rect x="0.5" y="0.5" width="959" height="611" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="24" y="38" font-size="21" fill="#1f2328" font-weight="650">Repairing more and harming less are separate goals</text>
+<text x="24" y="64" font-size="14" fill="#59636e">Five AI setups worked from the same list of problems in the same three documents. None of them reached the goal.</text>
+<circle cx="31" cy="87.5" r="6" fill="#257de0"/>
+<text x="44" y="92" font-size="14" fill="#1f2328">Discepta</text>
+<circle cx="128" cy="87.5" r="6" fill="#f47230"/>
+<text x="141" y="92" font-size="14" fill="#1f2328">General-purpose agent</text>
+<path d="M74 524H926" stroke="#59636e"/>
+<text x="66" y="528.5" font-size="13" fill="#59636e" text-anchor="end">0%</text>
+<path d="M74 383.286H926" stroke="#e4e8ec"/>
+<text x="66" y="387.786" font-size="13" fill="#59636e" text-anchor="end">5%</text>
+<path d="M74 242.571H926" stroke="#e4e8ec"/>
+<text x="66" y="247.071" font-size="13" fill="#59636e" text-anchor="end">10%</text>
+<text x="74" y="544" font-size="13" fill="#59636e" text-anchor="middle">13</text>
+<text x="168.667" y="544" font-size="13" fill="#59636e" text-anchor="middle">14</text>
+<text x="263.333" y="544" font-size="13" fill="#59636e" text-anchor="middle">15</text>
+<text x="358" y="544" font-size="13" fill="#59636e" text-anchor="middle">16</text>
+<text x="452.667" y="544" font-size="13" fill="#59636e" text-anchor="middle">17</text>
+<text x="547.333" y="544" font-size="13" fill="#59636e" text-anchor="middle">18</text>
+<text x="642" y="544" font-size="13" fill="#59636e" text-anchor="middle">19</text>
+<text x="736.667" y="544" font-size="13" fill="#59636e" text-anchor="middle">20</text>
+<text x="831.333" y="544" font-size="13" fill="#59636e" text-anchor="middle">21</text>
+<text x="926" y="544" font-size="13" fill="#59636e" text-anchor="middle">22</text>
+<rect x="547.333" y="439.571" width="378.667" height="84.4286" fill="#0a7d1c" fill-opacity="0.13" stroke="#0a7d1c" stroke-dasharray="5 4"/>
+<text x="736.667" y="466.286" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="650">The goal, still empty</text>
+<text x="736.667" y="486.286" font-size="14" fill="#1f2328" text-anchor="middle">at least 18 problems repaired,</text>
+<text x="736.667" y="506.286" font-size="14" fill="#1f2328" text-anchor="middle">at most 3% of the edits harmful</text>
+<text x="74" y="118" font-size="13" fill="#59636e">Harmful edits, share of all edits</text>
+<text x="926" y="566" font-size="13" fill="#59636e" text-anchor="end">Problems repaired, of 22</text>
+<circle cx="547.333" cy="158.508" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="531.333" y="154.508" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">GPT agent</text>
+<text x="531.333" y="171.508" font-size="14" fill="#59636e" text-anchor="end">18 repaired, 10 of 77 edits harmful</text>
+<circle cx="642" cy="353.437" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="626" y="349.437" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">Claude Opus agent, maximum effort</text>
+<text x="626" y="366.437" font-size="14" fill="#59636e" text-anchor="end">19 repaired, 4 of 66 edits harmful</text>
+<circle cx="547.333" cy="426.956" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="531.333" y="422.956" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">Discepta, before its safety check</text>
+<text x="531.333" y="439.956" font-size="14" fill="#59636e" text-anchor="end">18 repaired, 2 of 58 edits harmful</text>
+<circle cx="452.667" cy="467.714" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="436.667" y="463.714" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">Claude Opus agent, high effort</text>
+<text x="436.667" y="480.714" font-size="14" fill="#59636e" text-anchor="end">17 repaired, 1 of 50 edits harmful</text>
+<circle cx="358" cy="524" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="342" y="502" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">Discepta, final draft</text>
+<text x="342" y="519" font-size="14" fill="#59636e" text-anchor="end">16 repaired, 0 of 47 edits harmful</text>
+<text x="24" y="594" font-size="13" fill="#59636e">One run per setup, on documents used during development. An edit counts as harmful when both AI raters say so. Source: data/who_finds_who_fixes.csv</text>
+</g></svg>
