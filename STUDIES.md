@@ -25,10 +25,10 @@ For the lessons, read [FINDINGS.md](FINDINGS.md) first. [GLOSSARY.md](GLOSSARY.m
 | | **A review-and-repair engine** | |
 | 11 | [Is a three-call review better than one prompt?](#11-is-a-three-call-review-better-than-one-prompt) | Yes, on 6 of 6 documents |
 | 12 | [Applying the suggestions with a script](#12-applying-the-suggestions-with-a-script) | 27 of 59 edits did harm |
-| 13 | [The repair loop against a chat](#13-the-repair-loop-against-a-chat) | Fewer new problems, but it repaired less overall |
+| 13 | [The repair loop against a chat](#13-the-repair-loop-against-a-chat) | Fewer new serious problems, but it repaired less overall |
 | 14 | [One change to the writer](#14-one-change-to-the-writer) | More repairs, more harm: taken back |
 | 15 | [Does the safety check repeat itself?](#15-does-the-safety-check-repeat-itself) | Not always: 4 of 52 changed |
-| 15a | [Repairs with GPT inside](#15a-repairs-with-gpt-inside) | Fewer repairs, far less harm |
+| 15a | [Repairs with GPT inside](#15a-repairs-with-gpt-inside) | Fewer repairs, far fewer harmful edits |
 | 16 | [Two extra passes to find more problems](#16-two-extra-passes-to-find-more-problems) | Not worth it |
 | 16a | [Which model finds the most?](#16a-which-model-finds-the-most) | Opus, 28 of 29 |
 | 16b | [Repairing from Opus's list](#16b-repairing-from-opuss-list) | A trade |
@@ -39,17 +39,17 @@ For the lessons, read [FINDINGS.md](FINDINGS.md) first. [GLOSSARY.md](GLOSSARY.m
 | 21 | [The test on five unseen deals](#21-the-test-on-five-unseen-deals) | No advantage |
 | 22 | [The return of an edited draft, checked without a model](#22-the-return-of-an-edited-draft-checked-without-a-model) | The mechanics work |
 | | **One agent in a workspace** | |
-| 23 | [Is the new loop as good as a plain agent?](#23-is-the-new-loop-as-good-as-a-plain-agent) | Same repairs, open question on harm |
+| 23 | [Is the new loop as good as a plain agent?](#23-is-the-new-loop-as-good-as-a-plain-agent) | Almost as many repairs either way, open question on harm |
 | 24 | [Checking facts against public sources](#24-checking-facts-against-public-sources) | 11 of 12 right, none wrong |
 | 25 | [Which finding comes first?](#25-which-finding-comes-first) | 7 to 6, no difference shown |
 | 26 | [An AI agent as the user](#26-an-ai-agent-as-the-user) | It found a bug in my product |
 | 27 | [I was the user](#27-i-was-the-user) | No verdict, leaning to the chat |
 | 27a | [Re-checking a returned draft](#27a-re-checking-a-returned-draft) | From 1 to 8 and 9 of 9 mistakes found |
 | 28 | [The product or the model?](#28-the-product-or-the-model) | With Opus on both sides, the chat led 8 to 1, but not on the new contract |
-| 29 | [Two lost chat runs, repeated](#29-two-lost-chat-runs-repeated) | With GPT, Discepta led 4 to 0 on one set |
-| 30 | [The harmful edit, after the fix](#30-the-harmful-edit-after-the-fix) | No harmful edit left in that draft |
-| 31 | [Answering a user's objection](#31-answering-a-users-objection) | No large shortfall against a chat |
-| 32 | [Does Push back lead to a better result?](#32-does-push-back-lead-to-a-better-result) | Yes, against a user without it |
+| 29 | [Two lost chat runs, repeated](#29-two-lost-chat-runs-repeated) | With GPT, Discepta led 4 to 0 on one development set |
+| 30 | [The harmful edit, after the fix](#30-the-harmful-edit-after-the-fix) | The raters found no harmful edit in the new draft |
+| 31 | [Answering a user's objection](#31-answering-a-users-objection) | No large shortfall found against a chat |
+| 32 | [Does Push back lead to a better result?](#32-does-push-back-lead-to-a-better-result) | For scripted users yes, but the design decides much of it |
 
 The same story as a timeline, with the change that followed each study:
 [tables/product_timeline.md](tables/product_timeline.md).
