@@ -212,8 +212,8 @@ class GoalChart:
                 _line(
                     24,
                     at.height - 18,
-                    "One run per setup, on documents used during development. An edit counts as "
-                    f"harmful when both AI raters say so. Source: {self.source}",
+                    "One run each, on development documents. An edit is harmful if both AI raters "
+                    f"say so. Source: {self.source}",
                     13,
                     muted,
                 )
