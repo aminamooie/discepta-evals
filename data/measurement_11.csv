@@ -1,5 +1,5 @@
-# Measurement 11 on three development documents. The later key removed one site. Both Claude raters must agree. These are repeated readings of recorded work.
-# The A4-form ratings for Discepta already existed at the later comparison. Only the plain agent received fresh ratings in that comparison. A separate GPT rater could not rate the plain-agent contract.
+# Study 15a. Two readings of the same work on three development documents. In the later one, a planted problem with a wrong key is gone, and the plain agent's edits were rated again.
+# An edit counts as harmful when both Claude raters say so. The GPT rater couldn't rate one of the plain agent's documents, so its ratings aren't in this table.
 reading,arm,sites_fixed,repair_sites,harmful_changes,applied_changes,rating_basis
 original,Discepta with GPT,10,23,1,30,original
 original,plain GPT agent,13,23,18,66,original

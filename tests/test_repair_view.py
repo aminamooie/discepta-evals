@@ -8,7 +8,7 @@ import pytest
 from tools import repair_view as view
 
 
-def test_selects_only_the_five_line_b_arms() -> None:
+def test_selects_only_the_five_setups_of_study_17() -> None:
     arms = view.load(view.ROOT / view.SOURCE)
     assert [(a.fixed, a.harmful, a.applied) for a in arms] == [
         (19, 4, 66),
@@ -20,6 +20,23 @@ def test_selects_only_the_five_line_b_arms() -> None:
     assert [a.result() for a in arms] == ["Too much harm"] * 3 + ["Too few repairs"] * 2
     assert [a.result(16, 0) for a in arms].count("Meets both") == 1
     assert [a.result(17, 30) for a in arms].count("Meets both") == 1
+
+
+def test_the_readme_names_who_passes() -> None:
+    arms = view.load(view.ROOT / view.SOURCE)
+
+    def passes(minimum: int, tenths: int) -> list[str]:
+        return [a.label for a in arms if a.result(minimum, tenths) == "Meets both"]
+
+    assert passes(18, 30) == []
+    assert passes(17, 30) == ["Opus agent, high effort"]
+    assert passes(16, 0) == ["Discepta, final draft"]
+    readme = " ".join((view.ROOT / "README.md").read_text(encoding="utf-8").split())
+    assert (
+        "With the limits that I had set, nobody passes. Ask for 17 repairs instead of 18, and a "
+        "plain Opus agent does. Ask for 16 and no harm at all, and only Discepta's final draft "
+        "does."
+    ) in readme
 
 
 def test_ratio_is_inclusive_and_unrounded() -> None:

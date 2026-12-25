@@ -8,8 +8,10 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
-# The README's walk-through of a refused manifest
+# What the examples in the guides write
 scratch/
+/blindtest-example/
+/my-test/
 
 # Editors and operating systems
 .DS_Store

@@ -69,7 +69,7 @@ def test_a_changed_setting_is_refused(frozen_dir: Path) -> None:
     manifest = json.loads(path.read_text(encoding="utf-8"))
     manifest["settings"]["alpha"] = "0.10"
     path.write_bytes(manifest_bytes(manifest))
-    with pytest.raises(ManifestChangedError, match="changed after the freeze"):
+    with pytest.raises(ManifestChangedError, match="changed since it was locked"):
         load_frozen(frozen_dir)
 
 

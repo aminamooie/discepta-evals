@@ -21,8 +21,8 @@ AGREE = "agree"
 DISPUTE = "dispute"
 MISSING = "missing"
 CUT_SHORT = "cut short"
-ONE_SIDED = "one family prefers an arm, the other neither"
-OPPOSITE = "the families prefer opposite arms"
+ONE_SIDED = "one prefers a version, the other neither"
+OPPOSITE = "each prefers a different version"
 
 
 @dataclass(frozen=True)

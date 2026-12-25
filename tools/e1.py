@@ -1,7 +1,7 @@
-"""Reconstruct the E1 comparison from the reported draft values.
+"""Work out who leads in study 28 (E1) from the published counts of each draft.
 
-Run python3 -m tools.e1 from the checkout. This is an arithmetic check on
-published aggregates. No original documents or new model ratings are used.
+Run python3 -m tools.e1 from the checkout. It repeats the arithmetic on the published
+counts. It doesn't need the documents, and no model rates anything again.
 """
 
 from __future__ import annotations
@@ -9,8 +9,11 @@ from __future__ import annotations
 import csv
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 from html import escape
+from itertools import combinations, product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +32,7 @@ PAIRS = (
     ("Discepta-GPT", "the Opus chat", False),
     ("Discepta-Opus", "the GPT chat", False),
 )
+NAMES = {"frozen": "first", "amended": "repeated"}
 Row = dict[str, str]
 
 
@@ -152,6 +156,80 @@ def _reconstruct(source_path: Path) -> tuple[list[Reading], list[Row]]:
     return readings, ahead
 
 
+@dataclass(frozen=True)
+class Chance:
+    """What comes out when the recorded drafts are dealt out again between the two sides."""
+
+    ways: int
+    first: int  # how many leads the side named first really has
+    second: int  # how many the other side really has
+    as_large: int  # in how many ways one side, either one, is ahead by at least that much
+    leads: Fraction  # the leads of both sides in an average way
+
+
+def by_chance(cells: Iterable[tuple[str, str, tuple[str, str, str, str]]]) -> Chance:
+    """If both sides were equally good, how often would one of them lead by this much?
+
+    Then each draft could just as well have come from the other side. So the four drafts of a
+    set are dealt out again, two to each side. There are six ways to do that for each set. A
+    deal counts for every measure of its set, because they all describe the same four drafts.
+    Each cell is a set, a direction and the four drafts, the first side's two before the other's.
+    """
+    deals = tuple(combinations(range(4), 2))  # the first one, (0, 1), is what really happened
+    sets: dict[str, list[Counter[str]]] = {}
+    for case, direction, drafts in cells:
+        tallies = sets.setdefault(case, [Counter() for _ in deals])
+        for tally, (a, b) in zip(tallies, deals, strict=True):
+            c, d = (i for i in range(4) if i not in (a, b))
+            tally[compare(direction, (drafts[a], drafts[b]), (drafts[c], drafts[d]))] += 1
+    ways = [
+        (sum(t["first"] for t in way), sum(t["second"] for t in way))
+        for way in product(*sets.values())
+    ]
+    gaps = [abs(first - second) for first, second in ways]
+    return Chance(
+        ways=len(ways),
+        first=ways[0][0],
+        second=ways[0][1],
+        as_large=sum(gap >= gaps[0] for gap in gaps),
+        leads=Fraction(sum(first + second for first, second in ways), len(ways)),
+    )
+
+
+def same_numbers(cells: Iterable[Row]) -> list[list[str]]:
+    """The measures in groups. Those in one group have the same numbers for every draft."""
+    rows: dict[str, list[tuple[str, ...]]] = {}
+    for cell in cells:
+        numbers = tuple(value for name, value in cell.items() if name != "measure")
+        rows.setdefault(cell["measure"], []).append(numbers)
+    groups: dict[frozenset[tuple[str, ...]], list[str]] = {}
+    for measure, numbers in rows.items():
+        groups.setdefault(frozenset(numbers), []).append(measure)
+    return list(groups.values())
+
+
+def chances(root: Path = ROOT, *, once: bool = False) -> dict[str, Chance]:
+    """By Discepta's model: Opus as first read, and GPT with the two lost chat runs repeated.
+
+    Measures that always have the same numbers may see one thing under several names. With
+    ``once``, such a group counts as one measure.
+    """
+    cells = _measures(root / "data/e1_measures.csv")
+    if once:
+        kept = {group[0] for group in same_numbers(cells)}
+        cells = [cell for cell in cells if cell["measure"] in kept]
+    return {
+        first: by_chance(
+            (r["case"], r["direction"], _drafts(r, first, reading) + _drafts(r, second, reading))
+            for r in cells
+        )
+        for first, second, reading in (
+            ("Discepta-Opus", "the Opus chat", "frozen"),
+            ("Discepta-GPT", "the GPT chat", "amended"),
+        )
+    }
+
+
 def _match(path: Path, expected: list[Row]) -> None:
     def keys(rows: list[Row]) -> Counter[tuple[tuple[str, str], ...]]:
         return Counter(tuple(sorted(row.items())) for row in rows)
@@ -171,24 +249,46 @@ def check(root: Path = ROOT) -> list[Reading]:
     return readings
 
 
+def _print_chances(by_model: dict[str, Chance]) -> None:
+    for first, pair in (
+        ("Discepta-Opus", "Discepta-Opus against the Opus chat"),
+        ("Discepta-GPT", "Discepta-GPT against the GPT chat, repeated"),
+    ):
+        c = by_model[first]
+        share = f"{float(100 * c.as_large / c.ways):.0f}%"
+        print(f"  {pair}: {c.first} to {c.second}, a gap as large in {c.as_large} ways ({share})")
+
+
 def main(root: Path = ROOT) -> int:
     try:
         readings = check(root)
     except (ValueError, KeyError, OSError, csv.Error) as error:
         print(f"E1 comparison failed. {error}", file=sys.stderr)
         return 1
-    print("Reading   Ahead (first/second)   Overlap   Missing    Pair")
+    print("Who leads, in 55 comparisons per pair")
+    print("Reading    First  Second  No lead  Missing  Pair (first against second)")
     for r in readings:
         print(
-            f"{r.reading:8}  {r.count('first'):>4} / {r.count('second'):<4} "
-            f"{r.count('overlap'):>14} {r.count('missing'):>9}    {r.pair}"
-            + ("" if r.deciding else " (descriptive)")
+            f"{NAMES[r.reading]:9}{r.count('first'):>7}{r.count('second'):>8}"
+            f"{r.count('overlap'):>9}{r.count('missing'):>9}  {r.pair}"
+            + ("" if r.deciding else " (different models)")
         )
     leads = sum(r.count("first") + r.count("second") for r in readings)
     print(
-        f"Matched {leads} recorded leads and {len(readings)} pair summaries. "
-        "Missing means at least one draft value was unavailable."
+        f"Matched {leads} recorded leads and {len(readings)} pair summaries.\n"
+        "First is the reading fixed before the test. Repeated includes two chat runs that I\n"
+        "ran again later. Missing means that at least one of the four drafts has no value."
     )
+    planned = chances(root)
+    print(
+        "\nHow often would chance alone give such a gap? The four drafts of each set, dealt out\n"
+        f"again between the two sides, in all {planned['Discepta-Opus'].ways} ways:"
+    )
+    _print_chances(planned)
+    matching = [g for g in same_numbers(_measures(root / "data/e1_measures.csv")) if len(g) > 1]
+    print("The same, with measures that have the same numbers for every draft counted once")
+    print(f"({'; '.join(', '.join(group) for group in matching)}):")
+    _print_chances(chances(root, once=True))
     return 0
 
 
@@ -211,65 +311,77 @@ def _tile(x: int, y: int, outcome: str) -> str:
     return tile
 
 
+COLUMNS = ("Set A", "Set B", "New contract")
+ROW_NAMES = {
+    ("Discepta-GPT", "frozen"): ("GPT", "first reading"),
+    ("Discepta-GPT", "amended"): ("GPT", "two chat runs repeated"),
+    ("Discepta-Opus", "frozen"): ("Opus", "both readings"),
+}
+
+
 @dataclass(frozen=True)
 class ComparisonChart:
-    """One square per measure, case and reader, in CSV order within each case."""
+    """One square per measure, case and rater family, in CSV order within each case."""
 
     source: str
     target: str = "tables/e1_coverage.svg"
 
     def render(self, root: Path) -> str:
         readings, _ = _reconstruct(root / self.source)
-        rows = [r for r in readings if r.deciding]
-        rows.sort(key=lambda r: (r.first, r.reading != "frozen"))
+        rows = {(r.first, r.reading): r for r in readings if r.deciding}
+        # The repeated chat runs were GPT runs, so the Opus pair is drawn once.
+        if rows["Discepta-Opus", "amended"].outcomes != rows["Discepta-Opus", "frozen"].outcomes:
+            raise ValueError("The Opus comparison differs between the two readings")
+        title = "Same model on both sides: who leads?"
         descriptions: list[str] = []
         body: list[str] = []
-        for j, r in enumerate(rows):
-            y = 108 + 94 * j
-            name = r.first.removeprefix("Discepta-") + " · " + r.reading
-            counts = f"{r.count('first')} D   {r.count('second')} C"
+        for j, (key, (model, note)) in enumerate(ROW_NAMES.items()):
+            r = rows[key]
+            y = 112 + 98 * j
+            lead = f"Discepta {r.count('first')}, chat {r.count('second')}"
             missing = r.count("missing")
             descriptions.append(
-                f"{name}. Discepta ahead {r.count('first')}, chat ahead {r.count('second')}, "
-                f"missing {missing}, overlapping {r.count('overlap')}."
+                f"{model}, {note}. Discepta leads {r.count('first')}, chat leads "
+                f"{r.count('second')}, draft missing {missing}, no clear lead {r.count('overlap')}."
             )
             body.extend(
                 [
-                    f'<text x="16" y="{y + 16}" font-weight="650">{escape(name)}</text>',
-                    f'<text x="16" y="{y + 43}">{counts}</text>',
-                    f'<text x="16" y="{y + 66}" fill="#405b68">{missing} missing</text>',
+                    f'<text x="16" y="{y + 14}" font-weight="700">{escape(model)}</text>',
+                    f'<text x="16" y="{y + 34}" font-size="13" fill="#405b68">{note}</text>',
+                    f'<text x="16" y="{y + 58}" font-size="14">{lead}</text>',
                 ]
             )
             for k, case in enumerate(CASES):
                 outcomes = [v for c, v in r.outcomes if c == case]
                 body.extend(
-                    _tile(176 + 104 * k + 18 * (i % 5), y + 18 * (i // 5), outcome)
+                    _tile(184 + 104 * k + 18 * (i % 5), y + 18 * (i // 5), outcome)
                     for i, outcome in enumerate(outcomes)
                 )
-            if j != len(rows) - 1:
-                body.append(f'<path d="M16 {y + 82}H472" stroke="#d7dfe3"/>')
+            if j != len(ROW_NAMES) - 1:
+                body.append(f'<path d="M16 {y + 84}H480" stroke="#d7dfe3"/>')
+        heads = "".join(
+            f'<text x="{228 + 104 * k}" y="100">{name}</text>' for k, name in enumerate(COLUMNS)
+        )
         return "\n".join(
             [
-                '<svg xmlns="http://www.w3.org/2000/svg" width="488" height="486" '
-                'viewBox="0 0 488 486" role="img" aria-labelledby="title desc">',
-                '<title id="title">E1 · What the two reruns changed</title>',
+                '<svg xmlns="http://www.w3.org/2000/svg" width="496" height="400" '
+                'viewBox="0 0 496 400" role="img" aria-labelledby="title desc">',
+                f'<title id="title">{title}</title>',
                 '<desc id="desc">' + escape(" ".join(descriptions)) + "</desc>",
-                '<rect width="488" height="486" rx="12" fill="#f8fafb"/>',
+                '<rect width="496" height="400" rx="12" fill="#f8fafb"/>',
                 '<g font-family="system-ui,sans-serif" font-size="16" fill="#113643">',
-                '<text x="16" y="27" font-size="19" font-weight="700">'
-                "E1 · What the two reruns changed</text>",
-                _tile(16, 43, "first"),
-                '<text x="38" y="57">Discepta</text>',
-                _tile(125, 43, "second"),
-                '<text x="147" y="57">Chat</text>',
-                _tile(201, 43, "overlap"),
-                '<text x="224" y="57">Overlap</text>',
-                _tile(308, 43, "missing"),
-                '<text x="331" y="57">Missing draft</text>',
-                '<text x="16" y="94" fill="#405b68">55 cells per row</text>',
-                '<g text-anchor="middle"><text x="220" y="94">Dev A</text>'
-                '<text x="324" y="94">Dev B</text>'
-                '<text x="428" y="94">Fresh</text></g>',
+                f'<text x="16" y="28" font-size="19" font-weight="700">{title}</text>',
+                '<g font-size="13">',
+                _tile(16, 44, "first"),
+                '<text x="38" y="57">Discepta leads</text>',
+                _tile(142, 44, "second"),
+                '<text x="164" y="57">Chat leads</text>',
+                _tile(242, 44, "overlap"),
+                '<text x="264" y="57">No clear lead</text>',
+                _tile(362, 44, "missing"),
+                '<text x="384" y="57">Draft missing</text></g>',
+                '<text x="16" y="100" font-size="13" fill="#405b68">55 comparisons each</text>',
+                f'<g text-anchor="middle" font-size="13" fill="#405b68">{heads}</g>',
                 *body,
                 "</g></svg>",
                 "",

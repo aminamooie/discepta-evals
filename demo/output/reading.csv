@@ -1,19 +1,17 @@
-scope,measure,value
-INCOMPLETE • diagnostic only,baseline,baseline
-INCOMPLETE • diagnostic only,candidate,candidate
-INCOMPLETE • diagnostic only,items,40
-INCOMPLETE • diagnostic only,runs cut short,1
-INCOMPLETE • diagnostic only,items rated,39
-INCOMPLETE • diagnostic only,strict-on-harm reading,inconclusive
-INCOMPLETE • diagnostic only,strict-on-completeness reading,better
-INCOMPLETE • diagnostic only,combined reading,inconclusive
-INCOMPLETE • diagnostic only,combined reason,not every family's reading clears the allowance
-INCOMPLETE • diagnostic only,harm gate,holds
-INCOMPLETE • diagnostic only,candidate edits called harmful by both families,1
-INCOMPLETE • diagnostic only,available-sample reading after harm gate,inconclusive
-INCOMPLETE • diagnostic only,available-sample reason,not every family's reading clears the allowance
-INCOMPLETE • diagnostic only,verdict,WITHHELD
-INCOMPLETE • diagnostic only,reason,"INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"
-INCOMPLETE • diagnostic only,disputes (diagnostic),14
-INCOMPLETE • diagnostic only,missing ratings,1
-INCOMPLETE • diagnostic only,run,"INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"
+test,measure,value
+INCOMPLETE,old version,baseline
+INCOMPLETE,new version,candidate
+INCOMPLETE,documents,40
+INCOMPLETE,runs cut short,1
+INCOMPLETE,documents rated,39
+INCOMPLETE,missing ratings,1
+INCOMPLETE,strict-on-harm alone,inconclusive
+INCOMPLETE,strict-on-completeness alone,better
+INCOMPLETE,both raters together,inconclusive
+INCOMPLETE,why,"for at least one rater, the difference could be chance"
+INCOMPLETE,documents they disagree on,14
+INCOMPLETE,edits of candidate that both call harmful,1
+INCOMPLETE,"what was rated, with harm",inconclusive
+INCOMPLETE,"why, with harm","for at least one rater, the difference could be chance"
+INCOMPLETE,verdict,none
+INCOMPLETE,status,"INCOMPLETE: 1 run cut short, 1 of 78 ratings missing"

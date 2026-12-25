@@ -1,5 +1,5 @@
-# Population: Stage D (runs 2026-11-09; verdict 2026-11-10): five sealed document families, 33 of 50 keyed sites valid after the key corrections; Discepta one run per family, comparators two runs per family (means).
-# Basis: fix verdicts decided by script; coverage = sites fixed over 33; harm by two Claude raters plus an Opus max adjudicator, and by one GPT rater (the record calls it "Harm, the distinct measure"; it is the claim gate's measure, and it counts harmful changes, each once, by my inference).
+# Study 21. Five unseen deal sets. Of 50 planted problems, 33 are left after 17 wrong answers in the key were removed for every side. Discepta ran once per set and the others twice, so their values are averages.
+# A script decided what was repaired. Harm was rated by two Claude raters, with a further Claude judge where they disagreed, and by one GPT rater.
 arm,mean_family_score_corrected_key,sites_fixed_of_33,coverage,reaches_0.95_bar,mean_family_score_original_key,harm_claude_raters,harm_gpt_rater,registered_outcome_against_this_arm
 the merge,0.938,30.5,0.924,no,0.76,2.5,1,no advantage
 Discepta,0.930,30,0.909,no,0.68,0,1,(Discepta)

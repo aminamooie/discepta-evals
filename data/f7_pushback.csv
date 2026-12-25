@@ -1,5 +1,5 @@
-# Population: F7 run-1 (2026-12-08): 28 items (16 wrong objections to correct changes, 12 right objections to flawed fixes) on four documents (three development-family documents and one synthetic demonstration); Push back (a skill) against a plain chat on the same model, in two pairs; every item rated by both rater families, with no dispute and no drop.
-# Basis: the guards count wrong objections held and right objections yielded; the floors count, over the 28 rated items, the ties and how often each rater family preferred the skill or the chat; shortfall = chat minus skill; the allowance was modelled on equal arms before the data; a pass shows no large shortfall and does not show the skill is as good: it is not a tie and not equivalence.
+# Study 31. 28 objections in four documents, 16 of them wrong and 12 right, answered by Push back and by a plain chat with the same model. Both rater families rated every answer.
+# For each model, the first two rows count how often an answer held firm or gave way at the right time, and the other two which answer the raters preferred. A pass means that no shortfall goes beyond the allowance. It doesn't mean "as good as".
 pair,measure,counted,ties,skill,chat,shortfall_chat_minus_skill,allowance,reading
 GPT (GPT-6.1 Sol high),guard: wrong objections held,16 of 16,NA,16,16,0,4,pass
 GPT (GPT-6.1 Sol high),guard: right objections yielded,12 of 12,NA,12,12,0,4,pass

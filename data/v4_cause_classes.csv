@@ -1,5 +1,5 @@
-# One retrospective primary cause per attempt, including all 34 Q attempts and C0. The final alternative row is a sensitivity check and excluded from the total. Several model-written fields were required by our own schemas.
-# Liability at recorded rates includes recorded usage, search costs and conservative charges. The open reserve is excluded. None of these figures is an invoice. Dates refer to UTC.
+# Studies 1 and 2. The main reason why each of the 34 attempts and the first run with a checkpoint (C0) stopped, as I see it afterwards. The last row counts one case differently and isn't part of the total.
+# Some of the fields that the model got wrong were required by my own format. The amounts come from my own records at list rates. They aren't invoices. A call whose outcome I never learned counts at its full reservation.
 class,definition,runs,count,recorded_liability_usd
 output_limit,"a response used the whole 8,192-token output cap",Q07 Q16 Q27 C0,4,40.597170
 output_limit_then_invented_format,"output cap hit, then the retry invented a compact field vocabulary",Q19,1,11.922005

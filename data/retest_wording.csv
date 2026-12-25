@@ -1,5 +1,5 @@
-# Two independent candidate decisions. The control was rerun in each comparison. Each row covers nine planted faults and six decoys on development returns. Two old decoys tracked separately in round two were never raised there.
-# Both candidate runs had to catch more than either control and neither could exceed the lower control false-alarm count. Repairs are descriptive only. Caught and fixed are separate measures.
+# Study 27a. Every run had nine planted problems and six decoys. The old wording was in use, and the broad and the narrow one were new. Each wording ran twice per round.
+# My rule: both runs must find more than both runs of the old wording, with no more false alarms than its better run. To find a mistake isn't yet to repair it, so the table counts both.
 comparison,wording,repeat,caught_of_9,false_alarms_of_6,fixed_of_9,decision
 1,v10,1,1,1,1,control
 1,v10,2,0,1,0,control

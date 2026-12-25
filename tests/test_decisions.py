@@ -65,7 +65,7 @@ def test_each_return_round_has_its_own_controls_and_catches_do_not_imply_adoptio
     assert rows[6]["fixed_of_9"] == "9"
     graphic = ElementTree.fromstring(ReturnChart("data/retest_wording.csv").render(ROOT))
     text = " ".join(graphic.itertext())
-    for phrase in ("8  and  9", "Reject", "Adopt", "2  and  2"):
+    for phrase in ("8  and  9", "Rejected", "Adopted", "2  and  2"):
         assert phrase in text
 
 

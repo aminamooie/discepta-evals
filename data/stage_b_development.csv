@@ -1,5 +1,5 @@
-# Population: Stage B (notes of 2026-11-09) on development families A and B, which Discepta was developed on ("not claim evidence"); plain arms are the mean of 2 runs, Discepta 1 run; rated blind.
-# Basis: fixed counts on the corrected key and on the original key; harm counts per rater family as recorded (the column is headed Harm; its one non-zero cell is noted as "one harmful change in one run, Claude raters"); list price in USD and minutes, per run.
+# Study 18. Two development sets, A and B. Discepta ran once and the plain agents twice, so their values are averages. The raters were blind. Every set is shown with the corrected and with the original answer key.
+# The one harmful edit was seen by the Claude raters in one run. Prices are list prices for one run. I had built Discepta on these sets, so they say nothing about how good it is.
 arm,devA_fixed_corrected,devA_sites_corrected,devA_fixed_original,devA_sites_original,devB_fixed_corrected,devB_sites_corrected,devB_fixed_original,devB_sites_original,harm_claude,harm_gpt,list_usd_per_run,minutes_per_run
 Discepta,8,9,9,10,7,7,9,10,0,0,9.88,35
 GPT high,8.5,9,9,10,7,7,7,10,0,0,0.38,5

@@ -24,6 +24,7 @@ def root(tmp_path: Path) -> Path:
     shutil.copytree(REPO / "data", tmp_path / "data")
     shutil.copytree(REPO / "demo" / "output", tmp_path / "demo" / "output")
     shutil.copytree(REPO / "tables", tmp_path / "tables")
+    shutil.copy(REPO / "STUDIES.md", tmp_path)
     return tmp_path
 
 
@@ -161,6 +162,7 @@ def test_the_readme_embeds_every_version_and_its_alt_text_is_the_figure_in_words
             'srcset="tables/product_timeline-dark.svg">',
             f'  <img src="tables/product_timeline.svg" alt="{alt}">',
             "</picture>",
+            "</p>",
             "",
             f"[The full timeline](tables/product_timeline.md) lists all {len(load(REPO))} rows.",
         ]
@@ -172,7 +174,7 @@ def test_the_readme_embeds_every_version_and_its_alt_text_is_the_figure_in_words
         f"Of the {len(hero)} evaluations shown",
         f"{count['product changed']} changed the product",
         f"{count['held back or dropped']} held something back or dropped it",
-        f"{count['testing changed']} changed how we test",
+        f"{count['testing changed']} changed how I test",
         f"{count['no change recorded']} recorded no change",
     ):
         assert phrase in alt

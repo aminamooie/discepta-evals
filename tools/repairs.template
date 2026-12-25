@@ -46,32 +46,32 @@ h3{grid-column:1;align-self:center}.result{grid-column:2;grid-row:1;text-align:r
 @media print{nav,input{display:none}.tools{padding:10px}section{break-inside:avoid}*{print-color-adjust:exact}}
 </style></head>
 <body><main>
-<header><div class="small">Discepta evaluations &nbsp; / &nbsp; Line B</div>
+<header><div class="small">Discepta evaluations &nbsp; / &nbsp; Study 17</div>
 <h1>Which edits would you deliver?</h1>
-<p>One screen caught both harmful edits in a draft. It also cost two valid repairs. We set a minimum for repairs and a separate ceiling for harm before the study. <b>None of the five results met both.</b></p>
-<p>Move either limit to see what would change. The counts stay fixed.</p></header>
-<section aria-label="Compare five recorded outcomes">
+<p>Five AI setups worked on the same three documents, with 22 planted problems and the same list of problems to repair. Each row below shows one setup: how many problems it repaired, and how many of its edits did harm.</p>
+<p>Before the test I set two limits: at least 18 of the 22 problems repaired, and at most 3% of the edits harmful. <b>Nobody met both.</b> What would you ask for? Move the limits and see who passes. The counts stay the same.</p></header>
+<section aria-label="Five setups and two limits">
 <div class="tools">
-<div><label for="minimum">Minimum repairs <output id="minOut" for="minimum">18 / 22</output></label>
+<div><label for="minimum">Repair at least <output id="minOut" for="minimum">18 of 22</output></label>
 <input type="range" min="0" max="22" value="18" id="minimum"></div>
-<div><label for="limit">Maximum harmful edits <output id="maxOut" for="limit">3.0%</output></label>
+<div><label for="limit">Harmful edits, at most <output id="maxOut" for="limit">3.0%</output></label>
 <input type="range" min="0" max="15" value="3" step=".1" id="limit"></div></div>
-<nav aria-label="Example limits">
-<button data-preset="18,30" aria-pressed="true">Study thresholds</button>
-<button data-preset="16,0" aria-pressed="false">16 repairs, zero harm</button>
+<nav aria-label="Limits to try">
+<button data-preset="18,30" aria-pressed="true">My limits: 18 repairs, 3%</button>
+<button data-preset="16,0" aria-pressed="false">16 repairs, no harm</button>
 <button data-preset="17,30" aria-pressed="false">17 repairs, 3%</button>
 <button data-preset="18,35" aria-pressed="false">18 repairs, 3.5%</button></nav>
-<div id="banner" role="status"><span id="total">@@COUNT@@ of 5 meet both</span><span id="mode">Study thresholds · Claude ratings only</span></div>
-<div class="labels"><span>Recorded result</span><span>Repairs · 0 to 22</span><span>Harm · 0 to 15%</span><span>At these limits</span></div>
+<div id="banner" role="status"><span id="total">@@COUNT@@ of 5 meet both</span><span id="mode">My limits in the study</span></div>
+<div class="labels"><span>Setup</span><span>Repaired, of 22</span><span>Harmful edits</span><span>With these limits</span></div>
 @@ROWS@@
 </section>
-<noscript>The counts below the sliders show the original thresholds. To test a different pair, enable JavaScript locally.</noscript>
-<aside>Black marks show your limits. Each repair bar spans 22 planted problems. Harm is the share of that revision’s applied changes, on a 0 to 15% scale. Decisions use the exact fractions. For example, 2 of 58 exceeds 3.4% and clears 3.5%.</aside>
-<div class="end"><div><h2>What the screen changed</h2>
-<p>Compare the Discepta draft with the delivered revision. Both used Opus. Screening cut 58 edits to 47. Compare the delivery with the matched high-effort Opus chat and the difference is one repair and one harmful edit. The maximum-effort chat is a separate comparison.</p></div>
-<div><h2>Why the verdict stays open</h2>
-<p>These are agreement counts from two Claude raters on three development documents, one run per arm. The GPT rater returned incomplete ratings on different documents. The study required both rater families. Changing either threshold here cannot settle that question.</p></div></div>
-<footer><a href="../data/who_finds_who_fixes.csv">Source counts</a><a href="../STUDIES.md#17-line-b-with-opus-inside-discepta">Study 17</a><a href="../FINDINGS.md#3-fixes-and-damage-as-separate-measures">Including newly introduced problems</a><a href="../README.md">Overview</a></footer>
+<noscript>To move the limits, this page needs JavaScript. Without it you see the counts with my own limits.</noscript>
+<aside>The black marks show the limits. The bars for repairs go from 0 to 22, the bars for harm from 0 to 15% of the edits. The page compares exact fractions: 2 of 58 is 3.45%, so it fails at 3.4% and passes at 3.5%.</aside>
+<div class="end"><div><h2>What the safety check did</h2>
+<p>Compare the two rows for Discepta, both with Claude Opus inside. Its safety check cut 58 edits to 47. Both harmful ones are gone, and so are two good repairs. Next to a plain Opus agent at the same high effort, the final draft has one repair fewer and one harmful edit fewer.</p></div>
+<div><h2>What this can’t tell you</h2>
+<p>Two Claude raters had to agree on every count. My rule also asked for a GPT rater, and that one couldn’t rate one document of each main setup. So the study has no verdict, whatever limits you choose. It was one run per setup, on documents that I had also used to develop Discepta.</p></div></div>
+<footer><a href="../data/who_finds_who_fixes.csv">The counts</a><a href="https://github.com/aminamooie/discepta-evals/blob/main/STUDIES.md#17-with-opus-inside-discepta">Study 17 on GitHub</a><a href="https://github.com/aminamooie/discepta-evals/blob/main/FINDINGS.md#3-safety-has-a-price">What I learned from it</a><a href="https://github.com/aminamooie/discepta-evals/blob/main/README.md">About these evaluations</a></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id), min=el('minimum'),lim=el('limit');
@@ -79,8 +79,8 @@ const buttons=document.querySelectorAll('button[data-preset]');
 function refresh(){
  const k=Number(min.value),t=Math.round(10*Number(lim.value)),key=[k,t].join(',');
  const pct=(t/10).toFixed(1)+'%';
- el('minOut').textContent=k+' / 22';el('maxOut').textContent=pct;
- min.setAttribute('aria-valuetext',k+' of 22 repairs');lim.setAttribute('aria-valuetext',pct+' harmful changes');
+ el('minOut').textContent=k+' of 22';el('maxOut').textContent=pct;
+ min.setAttribute('aria-valuetext',k+' of 22 repairs');lim.setAttribute('aria-valuetext',pct+' harmful edits');
  document.documentElement.style.setProperty('--f',100*k/22+'%');
  document.documentElement.style.setProperty('--h',100*t/150+'%');
  let count=0;
@@ -91,7 +91,7 @@ function refresh(){
   result.dataset.met=String(Number(!a&&!b));if(!a&&!b)count++;
  }
  el('total').textContent=count+' of 5 '+(count===1?'meets':'meet')+' both';
- el('mode').textContent=(key==='18,30'?'Study thresholds':'Hypothetical thresholds')+' · Claude ratings only';
+ el('mode').textContent=key==='18,30'?'My limits in the study':'Your limits';
  for(const btn of buttons)btn.setAttribute('aria-pressed',String(key===btn.dataset.preset));
 }
 for(const btn of buttons)btn.onclick=()=>{const [k,t]=btn.dataset.preset.split(',');min.value=k;lim.value=Number(t)/10;refresh()};

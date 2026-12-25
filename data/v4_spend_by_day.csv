@@ -1,5 +1,5 @@
-# All 34 attempts before C0, including Q06 and Q27a, grouped by UTC run directory date.
-# Liability at recorded rates includes recorded usage, search costs and conservative charges. The open reserve is excluded. None of these figures is an invoice. Dates refer to UTC.
+# Study 1. The 34 attempts by day, with Q06 and Q27a. Dates are in UTC.
+# The amounts come from my own records at list rates. They aren't invoices. A call whose outcome I never learned counts at its full reservation.
 date_utc,attempts,recorded_liability_usd,runs_list
 2026-08-21,4,1.492025,Q01 Q02 Q03 Q04
 2026-08-22,13,23.551380,Q05 Q06 Q07 Q08 Q09 Q10 Q11 Q12 Q13 Q14 Q15 Q16 Q17

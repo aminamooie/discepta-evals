@@ -1,7 +1,7 @@
 [project]
 name = "discepta-evals"
 version = "0.1.0"
-description = "Evaluation record of Discepta, with an offline demonstration of its judging protocol on synthetic data"
+description = "What I learned from testing an AI product against a plain chat, and a tool for your own blind test"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT AND CC-BY-4.0"
@@ -24,7 +24,7 @@ line-length = 100
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "PT"]
 
 [tool.pyright]
-include = ["demo", "tools", "tests"]
+include = ["blindtest", "demo", "tools", "tests"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 

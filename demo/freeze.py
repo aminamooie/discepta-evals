@@ -113,8 +113,8 @@ def load_frozen(out_dir: Path, expected: str | None = None) -> Frozen:
     actual = hashlib.sha256(data).hexdigest()
     if actual != frozen_digest:
         raise ManifestChangedError(
-            f"{MANIFEST} hashes to {actual[:16]}..., not to the frozen {frozen_digest[:16]}..."
-            "; it changed after the freeze, so the run will not rate it"
+            f"{MANIFEST} has changed since it was locked, so nothing is rated. Its sha256 is "
+            f"{actual[:16]}..., and {frozen_digest[:16]}... was recorded."
         )
     return _parse(json.loads(data), actual)
 

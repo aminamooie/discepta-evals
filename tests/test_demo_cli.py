@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -41,14 +42,18 @@ def test_run_prints_the_report_and_writes_every_table(
     monkeypatch.setattr(cli, "build_manifest", reuse_check)
     assert cli.main(["run", "--out", str(tmp_path)]) == 0
     printed = capsys.readouterr().out
-    assert "reproduces no historical result" in printed
-    assert printed.index("INCOMPLETE • diagnostic only") < printed.index("Readings")
-    assert "Verdict      WITHHELD" in printed
-    assert "strict-on-completeness: better" in printed
+    assert "reproduces none of my studies" in printed
+    # Whoever reads on has already seen that the test is incomplete.
+    assert printed.index("INCOMPLETE: 1 run cut short") < printed.index("6. Each rater alone")
+    assert "Verdict              none. The test is incomplete" in printed
+    assert "23 of 32 needed, p = 0.0070) -> better" in printed
     for family in DEFAULT.family_names:
         assert f"{family}: " in printed
-    for heading in ("Cut short", "Readings", "Harm gate", "Verdict", "Run          INCOMPLETE"):
-        assert heading in printed, heading
+    # The guide explains the same nine steps under the same numbers.
+    guide = (REPO / "demo/README.md").read_text(encoding="utf-8")
+    steps = re.findall(r"^(\d)\. \S", printed, flags=re.MULTILINE)
+    assert steps == re.findall(r"^\*\*(\d)\. ", guide, flags=re.MULTILINE)
+    assert steps == list("123456789")
     for name in ("reading.csv", "family_readings.csv", "harm.csv", "cut_short.csv", "report.txt"):
         assert (tmp_path / name).exists(), name
 
@@ -64,5 +69,5 @@ def test_the_entry_point_rates_the_committed_manifest(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "reproduces no historical result" in result.stdout
+    assert "reproduces none of my studies" in result.stdout
     assert (tmp_path / "report.txt").read_bytes() == (COMMITTED / "report.txt").read_bytes()

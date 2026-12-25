@@ -33,10 +33,14 @@ jobs:
         run: pytest
       - name: Tables match their data
         run: python tools/regenerate.py --check
-      - name: Check the Line B interactive comparison
+      - name: The page with the two limits matches its data
         run: python -m tools.repair_view --check
-      - name: Reconstruct E1 from the two drafts per arm
+      - name: Count again who leads, from the numbers of every draft
         run: python -m tools.e1
+      - name: Run the example of the blind test
+        run: |
+          python -m blindtest example --out "$RUNNER_TEMP/blindtest-example"
+          python -m blindtest read "$RUNNER_TEMP/blindtest-example/test"
       - name: Demo
         run: python -m demo run
       - name: Demo output is reproducible

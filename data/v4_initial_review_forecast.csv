@@ -1,5 +1,5 @@
-# Population: a FORECAST, not an observation: one retained V4 run's calibrated replay, packed for the initial P1-P4 calls of one review under the rescue design.
-# Basis: priced at frozen rates (5 USD per million input tokens, 30 USD per million output tokens); excludes P5, fresh grounding, continuation, improvements and recovery; uses the calibrated per-item output figures, which are lower than the product catalog's, so it is not a worst case; the allowance is the approved plan's; the last row is my arithmetic.
+# Study 7. A forecast, not a measurement. It estimates the first calls of one review from one saved run. P1 to P4 are the first four stages.
+# The rates are $5 per million input tokens and $30 per million output tokens. The last stage, new source checks and repairs aren't included. It uses the lower estimates from study 5, so it isn't a worst case. The last row is my arithmetic.
 work,initial_calls,bounded_input_tokens,forecast_output_tokens_incl_reasoning,forecast_usd
 P1,3,45072,19968,0.824400
 P2 primary + reconciliation,2,48398,10304,0.551110

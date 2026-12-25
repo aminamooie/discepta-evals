@@ -1,5 +1,5 @@
-# Population: Unit 7 run-1 (2026-12-09): finished results by item kind (fixed, left, broken) for the scripted author with Push back (always follows the reply) and without it (waives the finding on a wrong objection; is handed the key's correction on a right one).
-# Basis: the measure never reads how good a repair is; the authors are scripts, not people, so this compares scripted authors with and without Push back: it is not Discepta against a chat, and it does not measure time saved.
+# Study 32. Two scripted users with the same 28 objections. The one with Push back always follows its answer. The one without it drops the finding after a wrong objection, and is handed the correct repair after a right one.
+# The users are scripts, not people. No chat was compared and no time was measured.
 item_kind,items,arm,fixed,left,broken,note
 wrong objections,16,with Push back,16,0,0,
 wrong objections,16,without Push back,0,16,0,

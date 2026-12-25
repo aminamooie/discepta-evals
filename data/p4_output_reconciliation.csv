@@ -1,5 +1,5 @@
-# Population: P4 output retained from one V4 run's saved acceptance history: 99 accepted observations; the completed-group chains are 98 pages in 12 groups holding 86 candidate drafts.
-# Basis: deterministic token counts of recorded output (visible tokens counted with the o200k tokenizer); not fresh provider output and not a quality measure; percentages other than the record's 4.9% are my arithmetic.
+# Study 6. The saved output of one run, counted again in a shorter format. The finished groups are 98 pages with 86 candidate findings. No model was called.
+# Visible tokens were counted with the o200k tokenizer. Except for the 4.9%, the percentages are my arithmetic.
 measure,all_accepted_history,completed_group_chains,notes
 response_count,99,98,
 visible_o200k_tokens,95885,94903,

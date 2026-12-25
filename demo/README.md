@@ -1,78 +1,92 @@
-# The demo: the judging method on synthetic data
+# A whole test on invented data
 
-The demo shows the judging method on synthetic data. It does not reproduce the historical results.
-Some of its rules follow rules that a study registered before its data, and each step below names
-the study. Others are the demo's own illustration: no record names a hash coin, and most records say
-only that rating was blind, not how ([METHODS.md](../METHODS.md)). It needs Python 3.11 or newer and
-nothing else: no packages, no network, no model calls, no cost. From the repository root:
+This demo follows the steps of my blind tests on invented data, from the locked rules to the verdict. No model is
+called, and nothing here is a result about Discepta. It shows how the steps fit together, and what an honest report
+looks like when something goes wrong on the way.
+
+You need Python 3.11 or later and nothing else. From the main folder:
 
 ```
 python3 -m demo run
 ```
 
-The run takes under a minute, most of it the equal-arms check. It writes its tables and a short
-report to `demo/output/`. It prints the same report, with two lines about the freeze before it and
-one line naming the output folder after it. A fresh run reproduces the committed files byte for
-byte. `python3 -m demo --help` lists the commands.
+It takes less than a minute, prints a report, and writes one or two files per step to `demo/output/`. Run it again and
+you get exactly the same files.
 
-**The default run is intentionally incomplete.** One of 40 items stops at the
-evaluation limit. One of the 78 remaining rating slots has no verdict. The available
-sample still shows the sign-test mechanics. One scripted family reads “better” and the
-combined diagnostic is inconclusive. The study verdict is **withheld**. Both summary
-CSVs put the scope on every row. For a programmatic conclusion use `Judged.conclusion`,
-which returns `None` when either a run or a required rating is missing.
+To test your own product, use [blindtest](../blindtest/README.md). It applies the same rules to your files.
 
-Two synthetic arms are compared, a baseline and a candidate. A reading says whether the candidate
-is better or worse than the baseline, or that the evidence is inconclusive. What the run shows, in
-order:
+## The setting
 
-1. **A freeze.** The protocol settings, the synthetic set of 40 items, the noise allowance and the
-   equal-arms check go into `demo/output/manifest.json`, and its sha256 into `manifest.sha256`,
-   before any rating. Rating starts only if the manifest still hashes to the frozen digest. To see a
-   refusal, run `python3 -m demo freeze --out scratch`, change any byte of
-   `scratch/manifest.json`, then run `python3 -m demo rate --out scratch`. The demo stores the
-   digest next to the manifest, so anyone who can change one can change both: a freeze proves
-   something only if its digest was published, somewhere the raters can't change it, before any
-   rating. `python3 -m demo rate --digest <sha256>` checks the manifest against a digest published
-   elsewhere.
-2. **Runs cut short.** A run that the evaluation's own limit stops has no reading and is never a
-   loss for its arm. It is listed with its reason (`cut_short.csv`), never dropped. The synthetic
-   set has one such run. A stop at the product's own bound would still have no reading, but I
-   would report it as the product failing to finish, not as no one's loss
-   ([METHODS.md](../METHODS.md)).
-3. **Hash-coin blinding,** the demo's illustration. For each item, a coin taken from the sha256 of
-   the published salt and the item id decides which arm is shown as "A". The salt is in the
-   manifest, so anyone can recompute every coin (`blinding.csv`). Raters see only a packet: the
-   document and two outputs labelled A and B. The key is applied once every rating slot holds a
-   rating or a recorded failure, not before.
-4. **Two rater families.** Two scripted, deterministic raters stand in for two model families. Each
-   says which output it prefers, or neither, and separately calls each edit it judges harmful. One
-   is stricter on harm and on findings that are not real problems; the other weighs completeness
-   more.
-5. **Each family's reading.** A family's own verdicts get an exact two-sided sign test on its
-   decisive items, those where it prefers one output, at a level fixed in the manifest
-   (`allowance.csv`). The family reads "better" or "worse" only beyond that allowance; otherwise its
-   reading is "inconclusive" (`family_readings.csv`).
-6. **Agreement across families.** As Stage D and Unit 7 registered, the combined reading is
-   "better" or "worse" only when every family's reading says so. When the families disagree on
-   direction, or one family's reading stays within the allowance, it is "inconclusive". The items
-   where the families disagree are listed for re-checking (`disputes.csv`); they do not decide the
-   reading.
-7. **The harm gate.** As E1 registered, harm is a gate, not a weight: if both families call the same
-   candidate edit harmful, a "better" reading is held, whatever the counts (`harm.csv`). The gate
-   acts on the families' calls. The scripted raters simulate each family's noisy perception of the
-   synthetic truth; blinding hides which arm is which, not the truth.
-8. **A noise allowance modelled before data.** Before any rating, the whole rule runs on 1,000
-   synthetic sets with equal arms, and its false alarms are counted (`false_alarms.csv` and the
-   figure below). E1, F7, Unit 7 and T2 each modelled their allowance on equal arms before data.
-9. **Incomplete-run accounting.** A rating that fails is listed with its reason (`missing.csv`),
-   counts for neither arm, and labels the run INCOMPLETE. The synthetic set includes an over-long
-   item, so the demo shows this.
-10. **Raters against a script.** Whether every quote appears word for word in the document is
-    decided by the text alone. A script answers it exactly, and each family's answers are compared
-    with the script's (`script_check.csv`).
+Two versions of a product each review the same 40 short documents. The old version is called "baseline" and the new one
+"candidate". Two raters compare the results. In my studies the raters were AI models. Here they are small scripts with
+different tastes: one is strict about harm, the other about completeness.
 
-The demo makes no change to its rule after its data. Under the registered rules, such an amendment
-is labelled as one, and the frozen reading stays the reference.
+## Step by step
 
-![Bar chart: the false-alarm rate on equal arms for the combined reading and for each family alone, with a tick at the nominal level. The same numbers are in tables/demo_false_alarms.md.](../tables/demo_false_alarms.svg)
+The printed report uses the same numbers.
+
+**1. Lock the rules.** All settings and all 40 documents go into one file, `manifest.json`, and its fingerprint
+(SHA-256) is recorded before any rating. If the file changes afterwards, the test refuses to run. To try that, write a
+copy:
+
+```
+python3 -m demo freeze --out scratch
+```
+
+Change a character in `scratch/manifest.json`, then run:
+
+```
+python3 -m demo rate --out scratch
+```
+
+A fingerprint only helps if nobody can quietly change it along with the file. So publish it somewhere before the test.
+With `python3 -m demo rate --digest <sha256>`, the demo compares the file with the fingerprint that you published.
+
+**2. Check the rule itself.** Before the test, the demo tries its rule on 1,000 invented tests in which the two versions
+are equally good. It wrongly finds a difference in 13 of them, or 1.3%. (`false_alarms.csv`)
+
+![Bar chart of false alarms between two equal versions: 1.3% for the combined rule, 2.8% and 2.3% for each rater alone,
+all under the allowed 5%.](../tables/demo_false_alarms.svg)
+
+**3. Set aside runs that were cut short.** One of the 80 runs hits the limit of the test. It isn't a loss for that
+version. It has no result, and the report says so. (`cut_short.csv`)
+
+**4. Hide who made what.** For each document, a coin decides which version is shown as "A". The coin comes from a
+published phrase and the name of the document, so anyone can check it later. (`blinding.csv`)
+
+**5. Collect the ratings.** Each rater says which result is better, or that they are even, and separately marks every
+edit that would do harm. One document is too long for one of the raters. That rating is listed as missing, and nobody
+guesses it. (`ratings.csv`, `missing.csv`)
+
+**6. Read each rater alone.** One prefers the new version 24 to 8. The rule asks for 23 of 32, so that's "better". The
+other prefers it 21 to 12. The rule asks for 23 of 33, so that could still be chance. (`allowance.csv`,
+`family_readings.csv`)
+
+**7. Read them together.** The new version is "better" only if both raters say so. Here they don't, so the result is
+inconclusive. The documents on which they disagree are listed for a closer look. (`outcomes.csv`, `disputes.csv`)
+
+**8. Look at harm on its own.** Both raters call the same edit of the new version harmful. With one of those it can't
+pass, whatever the counts say. (`harm.csv`)
+
+**9. Check the raters.** Whether a quote really appears in the document is a question that a script can answer exactly.
+So the demo compares the raters with a script. One is right on 78 of 78 results, the other on 73 of 76.
+(`script_check.csv`)
+
+## The verdict
+
+```
+Verdict              none. The test is incomplete, so the counts above describe only what was rated.
+```
+
+A run and a rating are missing, so the demo shows its counts and gives no verdict. I built it that way on purpose. When
+you test a product that you want to succeed, this is the moment when it's tempting to report the counts anyway.
+
+If you use the code in your own program, `Judged.conclusion` follows the same rule: it's `None` as long as a run or a
+rating is missing.
+
+## How close it is to my studies
+
+The rule that both raters must agree comes from studies 21 and 32, and harm as a gate from study 28. Trying the rule on
+equal versions first is what I did in studies 27, 28, 31 and 32. The coin is only an example. For some studies my
+records say that the rating was blind, but not how the versions were hidden. [METHODS.md](../METHODS.md) shows which
+study used which rule.

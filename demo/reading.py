@@ -11,7 +11,7 @@
    family's reading says so. When the families disagree on direction, or one
    of them stays within the allowance, the combined reading is "inconclusive".
 3. The harm gate. Harm is a gate, not a weight: if every family calls the same
-   candidate edit harmful, a "better" reading is held, whatever the counts.
+   candidate edit harmful, a "better" reading doesn't pass, whatever the counts.
 
 This module describes the available sample. Only Judged.conclusion applies
 the full-study completeness condition after accounting for omitted runs.
@@ -33,7 +33,7 @@ from demo.ledger import EVEN
 BETTER = "better"
 WORSE = "worse"
 INCONCLUSIVE = "inconclusive"
-HELD = "held"
+NOT_PASSED = "not passed"
 CLEAR = "clear"
 HOLDS = "holds"
 
@@ -93,16 +93,16 @@ def read_family(
     need = needed(decisive, alpha)
     if need is None:
         reading = INCONCLUSIVE
-        reason = f"no count out of {decisive} decisive items can clear the allowance"
+        reason = f"{decisive} with a winner is too few to tell from chance"
     elif wins[1] >= need:
         reading = BETTER
-        reason = f"{candidate} wins {wins[1]} of {decisive} decisive items; {need} needed"
+        reason = f"{candidate} wins {wins[1]} of {decisive}; {need} needed"
     elif wins[0] >= need:
         reading = WORSE
-        reason = f"{baseline} wins {wins[0]} of {decisive} decisive items; {need} needed"
+        reason = f"{baseline} wins {wins[0]} of {decisive}; {need} needed"
     else:
         reading = INCONCLUSIVE
-        reason = f"within the allowance: {max(wins)} of {decisive} decisive items; {need} needed"
+        reason = f"could be chance: {max(wins)} of {decisive}; {need} needed"
     return FamilyReading(
         family=family,
         wins=wins,
@@ -119,14 +119,14 @@ def agree(readings: Sequence[FamilyReading]) -> tuple[str, str]:
     """The combined reading, and why: better or worse only when every family says so."""
     said = {reading.reading for reading in readings}
     if said == {BETTER}:
-        return BETTER, "every family's reading says better"
+        return BETTER, "every rater's reading says better"
     if said == {WORSE}:
-        return WORSE, "every family's reading says worse"
+        return WORSE, "every rater's reading says worse"
     if {BETTER, WORSE} <= said:
-        return INCONCLUSIVE, "the families disagree on direction"
+        return INCONCLUSIVE, "the raters point in opposite directions"
     if said == {INCONCLUSIVE}:
-        return INCONCLUSIVE, "no family's reading clears the allowance"
-    return INCONCLUSIVE, "not every family's reading clears the allowance"
+        return INCONCLUSIVE, "for every rater, the difference could be chance"
+    return INCONCLUSIVE, "for at least one rater, the difference could be chance"
 
 
 @dataclass(frozen=True)
@@ -155,7 +155,7 @@ class Reading:
     combined: str  # better, worse or inconclusive
     combined_reason: str
     gate: HarmGate
-    verdict: str  # better, worse, inconclusive, or held when the gate holds a better reading
+    verdict: str  # better, worse, inconclusive, or not passed: better, but with harm
     reason: str
 
 
@@ -180,11 +180,11 @@ def read(
     verdict, reason = combined, combined_reason
     if combined == BETTER and gate.state == HOLDS:
         edits = "edit" if len(gate.calls) == 1 else "edits"
-        verdict = HELD
+        verdict = NOT_PASSED
         reason = (
-            f"better on the counts, held by the harm gate: {len(gate.calls)} {arms[1]} {edits}"
-            " called harmful by both families"
+            f"better on the counts, but both raters call {len(gate.calls)} {arms[1]} {edits}"
+            " harmful"
         )
     elif combined == BETTER:
-        reason = f"{combined_reason}, and the harm gate is clear"
+        reason = f"{combined_reason}, and none of its edits is harmful to both"
     return Reading(arms, readings, combined, combined_reason, gate, verdict, reason)

@@ -1,8 +1,9 @@
-"""Rate and read a frozen manifest, then write the tables and the report.
+"""Rate a locked manifest, then write the tables and the report.
 
-The steps run in a fixed order: the freeze gate, the runs cut short, blinding,
-ratings, closing the ledger, unblinding, each family's reading, agreement
-across families, the harm gate. Every table is a CSV file in the output
+The order never changes: check the lock, set aside runs that were cut short,
+hide whose output is whose, rate, close the ratings, bring the names back,
+read each rater alone, read them together, look at harm. The report numbers
+its steps as demo/README.md does. Every table is a CSV file in the output
 folder; ``tools/regenerate.py`` turns the registered ones into Markdown.
 """
 
@@ -19,9 +20,10 @@ from demo.freeze import Frozen, ManifestError, load_frozen
 from demo.judging import Judged, judge
 from demo.ledger import Missing, Rating
 from demo.raters import script_says_quotes_found
-from demo.reading import BETTER, HOLDS, FamilyReading, HarmGate, allowance_table
+from demo.reading import FamilyReading, allowance_table
 
 REPORT = "report.txt"
+Step = tuple[str, list[str]]  # what the step does, and the lines the report prints for it
 
 
 def run(out_dir: Path, expected_digest: str | None = None) -> str:
@@ -121,7 +123,7 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
         (
             "family_readings.csv",
             [
-                "scope",
+                "test",
                 "family",
                 "decisive_items",
                 f"{baseline}_wins",
@@ -165,7 +167,7 @@ def tables(frozen: Frozen, judged: Judged) -> list[Table]:
         ),
         (
             "reading.csv",
-            ["scope", "measure", "value"],
+            ["test", "measure", "value"],
             [[judged.scope, *row] for row in _reading_rows(frozen, judged)],
         ),
     ]
@@ -177,7 +179,7 @@ def _false_alarm_rows(frozen: Frozen) -> list[list[object]]:
     nominal = frozen.settings.alpha
     rows: list[list[object]] = []
     for label, count in (
-        ("combined reading, as frozen", check.rule),
+        ("both raters together", check.rule),
         (f"{first} alone", check.alone[0]),
         (f"{second} alone", check.alone[1]),
     ):
@@ -250,139 +252,141 @@ def script_check(judged: Judged) -> list[list[object]]:
 def _reading_rows(frozen: Frozen, judged: Judged) -> list[list[object]]:
     reading = judged.reading
     baseline, candidate = reading.arms
-    rows: list[list[object]] = [
-        ["baseline", baseline],
-        ["candidate", candidate],
-        ["items", len(frozen.items)],
+    return [
+        ["old version", baseline],
+        ["new version", candidate],
+        ["documents", len(frozen.items)],
         ["runs cut short", len(judged.cut_short)],
-        ["items rated", len(judged.ledger.item_ids)],
+        ["documents rated", len(judged.ledger.item_ids)],
+        ["missing ratings", len(judged.ledger.missing)],
+        *([f"{family.family} alone", family.reading] for family in reading.families),
+        ["both raters together", reading.combined],
+        ["why", reading.combined_reason],
+        ["documents they disagree on", _disputes(judged)],
+        [f"edits of {candidate} that both call harmful", len(reading.gate.calls)],
+        ["what was rated, with harm", reading.verdict],
+        ["why, with harm", reading.reason],
+        ["verdict", judged.conclusion or "none"],
+        ["status", _run_status(judged)],
     ]
-    for family in reading.families:
-        rows.append([f"{family.family} reading", family.reading])
-    rows.extend(
-        [
-            ["combined reading", reading.combined],
-            ["combined reason", reading.combined_reason],
-            ["harm gate", reading.gate.state],
-            [f"{candidate} edits called harmful by both families", len(reading.gate.calls)],
-            ["available-sample reading after harm gate", reading.verdict],
-            ["available-sample reason", reading.reason],
-            ["verdict", judged.conclusion or "WITHHELD"],
-            ["reason", reading.reason if judged.complete else _run_status(judged)],
-            ["disputes (diagnostic)", _disputes(judged)],
-            ["missing ratings", len(judged.ledger.missing)],
-            ["run", _run_status(judged)],
-        ]
-    )
-    return rows
 
 
 def render_report(frozen: Frozen, judged: Judged) -> str:
-    settings = frozen.settings
-    reading = judged.reading
-    ledger = judged.ledger
-    baseline = settings.arm_names[0]
-    items = len(frozen.items)
-    rated = len(ledger.item_ids)
-    slots = rated * len(ledger.families)
-    shown_first = sum(1 for arm in judged.key.shown_as_a.values() if arm == baseline)
-    check = frozen.check
+    """The printed report. demo/README.md explains each step under the same number."""
     lines = [
-        "Judging-protocol demo on synthetic data.",
-        "It shows the method only and reproduces no historical result.",
+        "A whole blind test on invented data.",
+        "It shows the method and reproduces none of my studies.",
         "",
-        judged.scope,
         _run_status(judged),
-        "",
-        f"Freeze       manifest sha256 {frozen.digest}",
-        f"             settings, {items} synthetic items, allowance and equal-arms check,",
-        "             all fixed before any rating; a changed manifest is refused",
     ]
-    if judged.cut_short:
-        runs = _count(len(judged.cut_short), "run")
-        lines.append(
-            f"Cut short    {runs} stopped by the evaluation's limit:"
-            " listed, no reading, never a loss"
-        )
-        lines += [f"             {s.item_id}, {s.arm}: {s.reason}" for s in judged.cut_short]
-    else:
-        lines.append("Cut short    none: every run finished within the evaluation's limit")
-    lines += [
-        f"Blinding     hash coin on the published salt: {baseline} shown as A on {shown_first}"
-        f" of {rated} items",
-        f"             the key was applied after all {slots} rating slots were closed",
-    ]
-    for index, family in enumerate(ledger.families):
-        count = ledger.rated_count(family)
-        label = "Ratings" if index == 0 else ""
-        lines.append(f"{label:<13}{family}: {count} rated, {rated - count} missing")
+    if not judged.complete:
+        lines.append("Everything below describes only what was rated.")
+    lines.append("")
+    for number, (title, said) in enumerate(_steps(frozen, judged), start=1):
+        lines += _beside(f"{number}. {title}", said)
+    lines += ["", *_beside("Verdict", [verdict_text(judged)])]
+    return "\n".join(lines) + "\n"
+
+
+def verdict_text(judged: Judged) -> str:
+    if judged.conclusion is None:
+        return "none. The test is incomplete, so the counts above describe only what was rated."
+    return f"{judged.conclusion.upper()}: {judged.reading.reason}"
+
+
+def _steps(frozen: Frozen, judged: Judged) -> list[Step]:
+    check, reading, ledger = frozen.check, judged.reading, judged.ledger
+    baseline, candidate = reading.arms
+    rated = len(ledger.item_ids)
+    baseline_as_a = sum(1 for arm in judged.key.shown_as_a.values() if arm == baseline)
     alone = ", ".join(
         f"{family} {_percent(count, check.runs)}"
         for family, count in zip(ledger.families, check.alone, strict=True)
     )
-    lines += [
-        "Allowance    exact two-sided sign test on each family's decisive items,"
-        f" alpha {settings.alpha}",
-        f"             equal arms: {_count(check.rule, 'false alarm')} in {check.runs} runs"
-        f" ({_percent(check.rule, check.runs)}), nominal {_percent_of(settings.alpha)};",
-        f"             each family alone: {alone}",
-    ]
-    if not judged.complete:
-        lines.append("Readings below describe only the available sample.")
-    for index, family in enumerate(reading.families):
-        label = "Readings" if index == 0 else ""
-        lines.append(f"{label:<13}{family.family}: {_family_text(family, reading.arms)}")
-    lines.append(f"             combined: {reading.combined}: {reading.combined_reason}")
-    lines += _gate_lines(reading.gate, judged, reading.combined)
-    lines += [
+    return [
         (
-            f"Verdict      {judged.conclusion.upper()}: {reading.reason}"
-            if judged.conclusion is not None
-            else "Verdict      WITHHELD • incomplete synthetic study"
+            "Rules locked",
+            [
+                f"manifest.json, sha256 {frozen.digest}",
+                f"It holds all settings and all {len(frozen.items)} documents. "
+                "If it changes, nothing is rated.",
+            ],
         ),
-        f"Disputes     {_count(_disputes(judged), 'item')} where the families disagree:"
-        " a diagnostic list, not part of the reading",
+        (
+            "Rule checked",
+            [
+                f"In {check.runs} tests between two equal versions, the rule found a difference in "
+                f"{check.rule} ({_percent(check.rule, check.runs)}).",
+                f"One rater alone: {alone}. Allowed: {_percent_of(frozen.settings.alpha)}.",
+            ],
+        ),
+        (
+            "Runs cut short",
+            [
+                f"{_count(len(judged.cut_short), 'run')}. A run that was cut short isn't a loss.",
+                *(f"{stop.item_id}, {stop.arm}: {stop.reason}" for stop in judged.cut_short),
+            ]
+            if judged.cut_short
+            else ["none"],
+        ),
+        (
+            "Names hidden",
+            [
+                f"A coin showed {baseline} as A for {baseline_as_a} of {rated} documents.",
+                "The names came back after the ratings were closed.",
+            ],
+        ),
+        (
+            "Ratings",
+            [
+                *(
+                    f"{family}: {ledger.rated_count(family)} rated, "
+                    f"{rated - ledger.rated_count(family)} missing"
+                    for family in ledger.families
+                ),
+                *(f"{gap.item_id}, {gap.family}: {gap.reason}" for gap in ledger.missing),
+            ],
+        ),
+        ("Each rater alone", [_family_text(family, reading.arms) for family in reading.families]),
+        (
+            "Both together",
+            [
+                f"{reading.combined}: {reading.combined_reason}",
+                f"They disagree on {_count(_disputes(judged), 'document')}.",
+            ],
+        ),
+        ("Harm", _harm_lines(judged, candidate)),
+        (
+            "Raters checked",
+            [
+                f"{family} is right about the quotes in {agree} of {compared} results"
+                for family, compared, agree, *_ in script_check(judged)
+            ],
+        ),
     ]
-    for index, row in enumerate(script_check(judged)):
-        family, compared, agree = row[0], row[1], row[2]
-        label = "Quote check" if index == 0 else ""
-        lines.append(f"{label:<13}{family} agrees with the script on {agree} of {compared} outputs")
-    lines.append(f"Run          {_run_status(judged)}")
-    lines += [f"             {m.item_id}, {m.family}: {m.reason}" for m in ledger.missing]
-    return "\n".join(lines) + "\n"
+
+
+def _beside(label: str, lines: Sequence[str]) -> list[str]:
+    """The lines with the label beside the first one."""
+    return [f"{label if row == 0 else '':<21}{line}" for row, line in enumerate(lines)]
 
 
 def _family_text(family: FamilyReading, arms: tuple[str, str]) -> str:
     baseline, candidate = arms
-    if family.needed is None:
-        need = f"no count of {family.decisive} can clear"
-    else:
-        need = f"{family.needed} of {family.decisive} needed"
-    return (
-        f"{family.reading} ({candidate} {family.wins[1]}, {baseline} {family.wins[0]};"
-        f" {need}; p = {_p(family.p_value)})"
-    )
+    counts = f"{family.family}: {candidate} {family.wins[1]}, {baseline} {family.wins[0]}"
+    need = f"{family.needed} of {family.decisive} needed" if family.needed else "too few to tell"
+    return f"{counts} ({need}, p = {_p(family.p_value)}) -> {family.reading}"
 
 
-def _gate_lines(gate: HarmGate, judged: Judged, combined: str) -> list[str]:
-    one_only = sum(1 for call in judged.harm if call.arm == gate.arm and not call.by_every_family)
-    if gate.state != HOLDS:
-        return [
-            f"Harm gate    clear: no {gate.arm} edit is called harmful by both families;"
-            f" {one_only} by one family only"
-        ]
-    edits = _count(len(gate.calls), f"{gate.arm} edit")
-    places = [f"{call.item_id} edit {call.place}" for call in gate.calls]
-    state = "holds the better reading" if combined == BETTER else "triggered"
-    lines = [
-        f"Harm gate    {state}: {edits} called harmful by both families; {one_only} by one only"
-    ]
-    lines += ["             " + "; ".join(places[at : at + 4]) for at in range(0, len(places), 4)]
-    if combined != BETTER:
-        lines.append(
-            "             the gate holds only a better reading;"
-            " this one is not, so it changes nothing"
-        )
+def _harm_lines(judged: Judged, candidate: str) -> list[str]:
+    """The new version's harmful edits. One that both raters see is enough to fail it."""
+    both = judged.reading.gate.calls
+    one = sum(1 for call in judged.harm if call.arm == candidate) - len(both)
+    lines = [f"Edits of {candidate} that both raters call harmful: {len(both)}. Only one: {one}."]
+    places = [f"{call.item_id} edit {call.place}" for call in both]
+    lines += ["; ".join(places[at : at + 4]) for at in range(0, len(places), 4)]
+    if both:
+        lines.append(f"With one of those, {candidate} can't pass, whatever the counts.")
     return lines
 
 

@@ -1,5 +1,5 @@
-# G0 development checks. The keyed verdicts and blind comparison are separate samples. Agreement with an agent is not an independent truth label.
-# Nine runs satisfied the four protocol requirements. Search material and private records are outside this package.
+# Study 24. Two separate samples: 12 statements with a known answer, and 14 other checks, judged by two raters who didn't see the agent's answer.
+# When the raters agree with the agent, that isn't proof that it's right.
 sample,measure,count,denominator
 keyed statements,correct,11,12
 keyed statements,incorrect,0,12

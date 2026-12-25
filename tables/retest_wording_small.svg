@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="290" viewBox="0 0 380 290" role="img" aria-labelledby="t d">
-<title id="t">Rechecking returned drafts</title>
-<desc id="d">Two repeated runs per wording on development documents.</desc>
+<title id="t">Does it notice what went wrong?</title>
+<desc id="d">Mistakes found and false alarms, two runs per wording.</desc>
 <rect width="380" height="290" rx="13" fill="#102840"/>
 <g font-family="system-ui,sans-serif" fill="#eff5fa">
-<text x="16" y="32" font-size="19" font-weight="650">Rechecking returned drafts</text>
-<text x="16" y="60" font-size="15" fill="#b7d6e6">Two runs per row · 9 faults · 6 decoys</text>
-<g font-size="16" fill="#c4dfec"><text x="16" y="97">Version</text>
+<text x="16" y="32" font-size="19" font-weight="650">Does it notice what went wrong?</text>
+<text x="16" y="60" font-size="15" fill="#b7d6e6">Two runs per row · 9 mistakes · 6 decoys</text>
+<g font-size="16" fill="#c4dfec"><text x="16" y="97">Wording</text>
 <text x="103" y="97">Found</text><text x="186" y="97">False alarms</text>
 <text x="294" y="97">Result</text></g>
 <path d="M14 110H366 M14 190H366" stroke="#4b6979"/>
 <g font-size="17" font-weight="600" fill="#adcadc">
-<text x="16" y="139">v10</text>
-<text x="294" y="139">Control</text>
+<text x="16" y="139">old</text>
+<text x="294" y="139">In use</text>
 <text x="103" y="139">1, 0</text>
 <text x="207" y="139">1, 1</text>
 </g>
 <g font-size="17" font-weight="600" fill="#ffb89b">
-<text x="16" y="175">v11</text>
-<text x="294" y="175">Reject</text>
+<text x="16" y="175">broad</text>
+<text x="294" y="175">Rejected</text>
 <text x="103" y="175">9, 9</text>
 <text x="207" y="175">2, 2</text>
 </g>
 <g font-size="17" font-weight="600" fill="#adcadc">
-<text x="16" y="221">v10</text>
-<text x="294" y="221">Control</text>
+<text x="16" y="221">old</text>
+<text x="294" y="221">In use</text>
 <text x="103" y="221">1, 1</text>
 <text x="207" y="221">0, 0</text>
 </g>
 <g font-size="17" font-weight="600" fill="#87f0d3">
-<text x="16" y="257">v12</text>
-<text x="294" y="257">Adopt</text>
+<text x="16" y="257">narrow</text>
+<text x="294" y="257">Adopted</text>
 <text x="103" y="257">8, 9</text>
 <text x="207" y="257">0, 0</text>
 </g>

@@ -1,5 +1,4 @@
-# Population: the E1 repair rerun (2026-12-07): one draft (development family B, Discepta-Opus run 2), before the fix (as run in run-1, holding change K) and remade from scratch on the fixed product; corrected key, 9 sites; one run on one development family.
-# Basis: pairs are Claude then GPT unless the measure says otherwise; it makes no E1 reading.
+# Study 30. One draft on a development set, before and after the fix. Pairs show the Claude raters first, then the GPT raters.
 measure,before_the_fix,after_the_fix
 passages; words added and deleted,14; +107 -32,13; +57 -47
 planted fixed (Claude · GPT),8/9 · 8/9,8/9 · 8/9

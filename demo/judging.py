@@ -57,7 +57,8 @@ class Judged:
 
     @property
     def scope(self) -> str:
-        return "COMPLETE • synthetic" if self.complete else "INCOMPLETE • diagnostic only"
+        """Stands in every row of the tables, so that no row is quoted as a result alone."""
+        return "complete" if self.complete else "INCOMPLETE"
 
 
 def cut_short_runs(items: Sequence[Item], settings: Settings) -> tuple[CutShort, ...]:

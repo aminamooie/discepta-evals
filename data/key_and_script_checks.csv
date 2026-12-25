@@ -1,5 +1,5 @@
-# Population: the key and script checks of the October to December 2026 studies; each row covers a different set, so the rows are not to be summed.
-# Basis: counts as recorded; n/r = not recorded in the lines used.
+# Checks of the answer keys, and of the raters against a script, in studies 17, 18, 21 and 32. Each row covers a different set, so the rows can't be added up.
+# A wrong answer in the key means that the key rejected a repair that was right.
 check,set,date,what_was_checked,result
 key audit before line B (post hoc for the earlier measurements; two blind Claude reviewers and two blind Claude re-raters; cost 0 USD),four development documents (line B's three and one more),2026-10-30,all 30 R sites (in line B's three documents 23 on the original key and 22 on the corrected key; in the fourth 7),0 key errors; 24 sites in the audit's class U (uniquely supported) from both reviewers; 2 contested; 3 widened; the original scores stand
 line B site check: both Claude raters against the script,line B's rating set and the earlier Opus check's (110 repair sites each; they share one arm),2026-11-03,sites the text alone decides (about half),107 of 107 agree (52 + 55; not all independent)

@@ -61,5 +61,5 @@
 <text x="20" y="643" font-size="13" fill="#1f2328">Discepta, final</text>
 <text x="258" y="643" font-size="13" fill="#1f2328" text-anchor="end">16 of 22</text>
 <text x="380" y="643" font-size="13" fill="#1f2328" text-anchor="end">0 of 47</text>
-<text x="20" y="672" font-size="13" fill="#59636e">One run each, judged by two AI raters.</text>
+<text x="20" y="672" font-size="13" fill="#59636e">One run each, judged by two Claude raters.</text>
 </g></svg>

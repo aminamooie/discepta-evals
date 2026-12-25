@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -19,6 +20,7 @@ def root(tmp_path: Path) -> Path:
     shutil.copytree(REPO / "data", tmp_path / "data")
     shutil.copytree(REPO / "demo" / "output", tmp_path / "demo" / "output")
     shutil.copytree(REPO / "tables", tmp_path / "tables")
+    shutil.copy(REPO / "STUDIES.md", tmp_path)
     return tmp_path
 
 
@@ -104,6 +106,24 @@ def test_a_figure_is_deterministic_and_has_one_bar_and_tick_per_row(root: Path) 
     assert "Tick: nominal 0.05." in first
 
 
+def test_the_index_lists_every_table_once_under_the_studies_that_link_to_it(root: Path) -> None:
+    listed = (root / "tables" / "README.md").read_text(encoding="utf-8")
+    rows = [line for line in listed.splitlines() if line.startswith("| ") and ".md) |" in line]
+    names = [re.findall(r"\]\((\w+)\.md\)", row)[0] for row in rows]
+    assert sorted(names) == sorted(
+        Path(entry.target).stem for entry in REGISTRY if isinstance(entry, Table)
+    )
+    where = dict(zip(names, rows, strict=True))
+    assert re.findall(r"\[(\w+)\]\(\.\./STUDIES", where["v4_paid_runs"]) == ["1", "2", "4", "8"]
+    assert "(retest_wording.svg)" in where["retest_wording"]
+    assert where["spend_by_line"].startswith("| Overview |")
+
+    studies = root / "STUDIES.md"
+    text = studies.read_text(encoding="utf-8")
+    studies.write_text(text.replace("(tables/grounding.md)", "(tables/elsewhere.md)"), "utf-8")
+    assert run_check(root) == 1  # a link that moves in STUDIES.md changes the index
+
+
 def test_targets_follow_their_sources() -> None:
     assert Table("data/x.csv", "X").target == "tables/x.md"
     assert Table("demo/output/x.csv", "X").target == "tables/demo_x.md"
@@ -127,10 +147,10 @@ def test_return_chart_keeps_rerun_controls_next_to_their_own_candidate(
     for part, (label, found, false) in zip(
         parts,
         [
-            ("Control", "10", "11"),
-            ("Reject", "99", "22"),
-            ("Control", "11", "00"),
-            ("Adopt", "89", "00"),
+            ("In use", "10", "11"),
+            ("Rejected", "99", "22"),
+            ("In use", "11", "00"),
+            ("Adopted", "89", "00"),
         ],
         strict=True,
     ):

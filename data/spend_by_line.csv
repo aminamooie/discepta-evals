@@ -1,5 +1,5 @@
-# Population: every entry in the two spend ledgers, Azure (2,988 entries, 2026-10-26 to 2026-12-09) and the Anthropic API (704 entries, 2026-11-18 to 2026-12-09), grouped by ledger line; the line names here are my neutral descriptions of the ledgers' own line names.
-# Basis: conservative, list and real-bill sums in USD, by script over every entry; a real bill exists only where the entry carries one (NA = not recorded); caps from each ledger's lines table; the Anthropic API list total is 0.0001 below the sum of its rounded line figures (rounding).
+# Every entry in my two cost records: Azure from October 26 to December 9, 2026, and the Anthropic API from November 18 to December 9. The names of the lines are my descriptions.
+# The cautious count never assumes a discount. The list price uses the provider's published prices. The real bill exists only where my records have it. NA means not recorded. Because of rounding, the Anthropic total at list price is $0.0001 below the sum of its lines.
 ledger,line,entries,conservative_usd,list_usd,real_bill_usd,entries_with_real_bill,cap_usd,first_date,last_date,study_or_note
 azure,earliest entries (no line name),361,181.1378,89.9881,NA,0,NA,2026-10-26,2026-10-29,not tied to a study (before line names)
 azure,screen repeat,42,2.8961,2.0393,NA,0,4.5,2026-10-30,2026-10-30,the screen repeat

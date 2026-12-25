@@ -21,11 +21,19 @@ GOAL_REPAIRS, GOAL_TENTHS = 18, 30  # at least 18 of 22 repaired, at most 3.0% h
 PLANTED = 22
 # Each setup's name in the wide figure, its short name for a phone, and whether it is Discepta.
 NAMES = {
-    "GPT · plain agent": ("GPT agent", "GPT agent", False),
-    "Opus · max effort": ("Claude Opus agent, maximum effort", "Claude, max effort", False),
-    "Discepta · draft": ("Discepta, before its safety check", "Discepta, before check", True),
-    "Opus · high effort": ("Claude Opus agent, high effort", "Claude, high effort", False),
-    "Discepta · delivered": ("Discepta, final draft", "Discepta, final", True),
+    "GPT agent": ("GPT agent", "GPT agent", False),
+    "Opus agent, maximum effort": (
+        "Claude Opus agent, maximum effort",
+        "Claude, max effort",
+        False,
+    ),
+    "Discepta, before its safety check": (
+        "Discepta, before its safety check",
+        "Discepta, before check",
+        True,
+    ),
+    "Opus agent, high effort": ("Claude Opus agent, high effort", "Claude, high effort", False),
+    "Discepta, final draft": ("Discepta, final draft", "Discepta, final", True),
 }
 TITLE = "Repairing more and harming less are separate goals"
 FONT = "system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -206,14 +214,14 @@ class GoalChart:
                 body.append(_line(20, y, NAMES[arm.label][1], 13, ink))
                 body.append(_line(258, y, f"{arm.fixed} of {PLANTED}", 13, ink, end))
                 body.append(_line(380, y, f"{arm.harmful} of {arm.applied}", 13, ink, end))
-            body.append(_line(20, y + 29, "One run each, judged by two AI raters.", 13, muted))
+            body.append(_line(20, y + 29, "One run each, judged by two Claude raters.", 13, muted))
         else:
             body.append(
                 _line(
                     24,
                     at.height - 18,
-                    "One run each, on development documents. An edit is harmful if both AI raters "
-                    f"say so. Source: {self.source}",
+                    "One run each, on development documents. An edit is harmful if both Claude "
+                    f"raters say so. Source: {self.source}",
                     13,
                     muted,
                 )

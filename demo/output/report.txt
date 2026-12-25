@@ -1,31 +1,28 @@
-Judging-protocol demo on synthetic data.
-It shows the method only and reproduces no historical result.
+A whole blind test on invented data.
+It shows the method and reproduces none of my studies.
 
-INCOMPLETE • diagnostic only
 INCOMPLETE: 1 run cut short, 1 of 78 ratings missing
+Everything below describes only what was rated.
 
-Freeze       manifest sha256 0d16d57379e797b71c79ed925eca0b882532ee91f7644bf8cc38bce37b020244
-             settings, 40 synthetic items, allowance and equal-arms check,
-             all fixed before any rating; a changed manifest is refused
-Cut short    1 run stopped by the evaluation's limit: listed, no reading, never a loss
-             item-12, candidate: needs 150 budget units; the limit is 100 a run
-Blinding     hash coin on the published salt: baseline shown as A on 25 of 39 items
-             the key was applied after all 78 rating slots were closed
-Ratings      strict-on-harm: 39 rated, 0 missing
-             strict-on-completeness: 38 rated, 1 missing
-Allowance    exact two-sided sign test on each family's decisive items, alpha 0.05
-             equal arms: 13 false alarms in 1000 runs (1.3%), nominal 5.0%;
-             each family alone: strict-on-harm 2.8%, strict-on-completeness 2.3%
-Readings below describe only the available sample.
-Readings     strict-on-harm: inconclusive (candidate 21, baseline 12; 23 of 33 needed; p = 0.1628)
-             strict-on-completeness: better (candidate 24, baseline 8; 23 of 32 needed; p = 0.0070)
-             combined: inconclusive: not every family's reading clears the allowance
-Harm gate    triggered: 1 candidate edit called harmful by both families; 7 by one only
-             item-24 edit 1
-             the gate holds only a better reading; this one is not, so it changes nothing
-Verdict      WITHHELD • incomplete synthetic study
-Disputes     14 items where the families disagree: a diagnostic list, not part of the reading
-Quote check  strict-on-harm agrees with the script on 78 of 78 outputs
-             strict-on-completeness agrees with the script on 73 of 76 outputs
-Run          INCOMPLETE: 1 run cut short, 1 of 78 ratings missing
-             item-37, strict-on-completeness: packet of 2277 characters is over the rater's limit of 1500
+1. Rules locked      manifest.json, sha256 0d16d57379e797b71c79ed925eca0b882532ee91f7644bf8cc38bce37b020244
+                     It holds all settings and all 40 documents. If it changes, nothing is rated.
+2. Rule checked      In 1000 tests between two equal versions, the rule found a difference in 13 (1.3%).
+                     One rater alone: strict-on-harm 2.8%, strict-on-completeness 2.3%. Allowed: 5.0%.
+3. Runs cut short    1 run. A run that was cut short isn't a loss.
+                     item-12, candidate: needs 150 budget units; the limit is 100 a run
+4. Names hidden      A coin showed baseline as A for 25 of 39 documents.
+                     The names came back after the ratings were closed.
+5. Ratings           strict-on-harm: 39 rated, 0 missing
+                     strict-on-completeness: 38 rated, 1 missing
+                     item-37, strict-on-completeness: packet of 2277 characters is over the rater's limit of 1500
+6. Each rater alone  strict-on-harm: candidate 21, baseline 12 (23 of 33 needed, p = 0.1628) -> inconclusive
+                     strict-on-completeness: candidate 24, baseline 8 (23 of 32 needed, p = 0.0070) -> better
+7. Both together     inconclusive: for at least one rater, the difference could be chance
+                     They disagree on 14 documents.
+8. Harm              Edits of candidate that both raters call harmful: 1. Only one: 7.
+                     item-24 edit 1
+                     With one of those, candidate can't pass, whatever the counts.
+9. Raters checked    strict-on-harm is right about the quotes in 78 of 78 results
+                     strict-on-completeness is right about the quotes in 73 of 76 results
+
+Verdict              none. The test is incomplete, so the counts above describe only what was rated.

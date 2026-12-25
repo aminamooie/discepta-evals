@@ -1,5 +1,5 @@
-# Population: every cell E1 read as ahead, in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, drafted after earlier results while the last case was running); like-for-like cells decide; across-runtime cells are reported but never decide.
-# Basis: values are the two drafts of the arm named first in the comparison against the two drafts of the arm named second; on equal arms the protocol modelled 13 to 37 ahead readings over the 110 like-for-like cells (a model, not an observation).
+# Studies 28 and 29. Every lead in the comparison: both drafts of one side are better than both drafts of the other. There are two readings: the first, and one with two lost chat runs repeated.
+# Only pairs with the same model decide. The other pairs are here for completeness. The drafts column shows the two drafts of the side named first, against the two of the other side. How many leads would chance alone give, on either side? Before the test, my model expected 13 to 37 in the 110 deciding comparisons. With the recorded drafts dealt out again, it's 5 on average (3.3 with Opus, 1.7 with GPT, where 15 comparisons lack a draft).
 reading,set,comparison,arm_ahead,measure,case,reader,values
 frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,claude,8 8 against 9 9
 frozen,like-for-like (deciding),Discepta-Opus against the Opus chat,the Opus chat,planted problems fixed,dev family B,gpt,8 8 against 9 9

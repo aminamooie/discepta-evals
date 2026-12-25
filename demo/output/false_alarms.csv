@@ -1,4 +1,4 @@
 rule,runs,false_alarms,rate,nominal
-"combined reading, as frozen",1000,13,0.0130,0.05
+both raters together,1000,13,0.0130,0.05
 strict-on-harm alone,1000,28,0.0280,0.05
 strict-on-completeness alone,1000,23,0.0230,0.05

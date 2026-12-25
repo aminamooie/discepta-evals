@@ -1,5 +1,5 @@
-# Population: T2's first contract only (the second, crossover contract was not run); one author (me); Discepta (GPT-6.1 Sol, effort high) against a chat (Opus 5.5, effort high); 22 valid packets.
-# Basis: counts of contradictions plus problems, lower is better; two values per arm per rater family, as recorded; registered rule: worse when min(D) > max(C), no worse when mean(D) <= max(C), otherwise inconclusive; T2's verdict: no reading.
+# Study 27. One contract with me as the user, first with Discepta (GPT-6.1 Sol), then with a chat (Opus 5.5). The numbers are contradictions plus problems in the final draft. Lower is better.
+# Each rater family gave two ratings per side. The second contract never ran, so the study has no verdict. The last column says what the rule gives for this half.
 rater_family,discepta_value_1,discepta_value_2,chat_value_1,chat_value_2,registered_reading
 claude,9,8,8,7,inconclusive
 gpt,8,7,6,7,inconclusive

@@ -46,5 +46,5 @@
 <circle cx="358" cy="524" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 <text x="342" y="502" font-size="14" fill="#1f2328" text-anchor="end" font-weight="650">Discepta, final draft</text>
 <text x="342" y="519" font-size="14" fill="#59636e" text-anchor="end">16 repaired, 0 of 47 edits harmful</text>
-<text x="24" y="594" font-size="13" fill="#59636e">One run each, on development documents. An edit is harmful if both AI raters say so. Source: data/who_finds_who_fixes.csv</text>
+<text x="24" y="594" font-size="13" fill="#59636e">One run each, on development documents. An edit is harmful if both Claude raters say so. Source: data/who_finds_who_fixes.csv</text>
 </g></svg>

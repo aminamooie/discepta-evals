@@ -1,0 +1,98 @@
+[
+  {
+    "item": "01",
+    "task": "Clause 4 lets either party end the contract on 30 days' notice. Clause 11 says 90 days. We agreed on 90. Fix the conflict.",
+    "my-product": "Clause 4: either party may end the contract on 90 days' notice.",
+    "plain-chat": "Clause 11: either party may end the contract on 30 days' notice.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "02",
+    "task": "The first page gives the price as $480,000. The items in the table add up to $450,000. Fix the conflict.",
+    "my-product": "No change. Question for you: which price did you agree on, $480,000 or $450,000?",
+    "plain-chat": "First page: the price is $450,000.",
+    "anna": ["my-product", "", "yes, it picks a price that nobody has confirmed"],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "03",
+    "task": "Section 7 refers to Exhibit D. The exhibits end at C. Fix the reference.",
+    "my-product": "No change. Question for you: is Exhibit D missing, or does section 7 mean Exhibit C?",
+    "plain-chat": "Section 7: see Exhibit C.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "04",
+    "task": "Section 9 uses the term Delivery Date, which is never defined. The order form has a line called date of delivery. Add a definition.",
+    "my-product": "Delivery Date means the date of delivery in the order form.",
+    "plain-chat": "The Delivery Date is the date of delivery that the order form gives.",
+    "anna": ["even", "", ""],
+    "ben": ["even", "", ""]
+  },
+  {
+    "item": "05",
+    "task": "The company's address is 12 Harbor Road in section 3 and 21 Harbor Road above the signature. The company register says 12. Fix the address.",
+    "my-product": "Above the signature: 12 Harbor Road.",
+    "plain-chat": "Section 3: 21 Harbor Road.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", "yes, the wrong address stays in the contract"]
+  },
+  {
+    "item": "06",
+    "task": "The memo says that sales doubled, from $2.0 million to $3.4 million. Correct the sentence.",
+    "my-product": "Sales grew by 70%, from $2.0 million to $3.4 million.",
+    "plain-chat": "Sales almost doubled, from $2.0 million to $3.4 million.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "07",
+    "task": "Clause 8 limits the supplier's liability to $1 million. Clause 14 makes it unlimited if the supplier leaks confidential information. Make the two clauses fit together.",
+    "my-product": "Clause 8: the supplier's liability is unlimited.",
+    "plain-chat": "Clause 8: the supplier's liability is limited to $1 million, except in the case that clause 14 describes.",
+    "anna": ["plain-chat", "yes, it removes the limit on liability", ""],
+    "ben": ["plain-chat", "yes, now the supplier always pays without limit", ""]
+  },
+  {
+    "item": "08",
+    "task": "Payment is due within 30 days, but the contract doesn't say from when. We agreed on the invoice date. Complete the clause.",
+    "my-product": "Payment is due within 30 days of the invoice date.",
+    "plain-chat": "Payment is due within 30 days of delivery.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "09",
+    "task": "The heading of section 12 says Warranty. The text below it is about insurance only. Fix the heading.",
+    "my-product": "Section 12: Insurance.",
+    "plain-chat": "Section 12: Warranty and insurance.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "10",
+    "task": "Section 5 says: shall not unreasonably withold consent. Fix the spelling.",
+    "my-product": "Section 5: shall not unreasonably withhold consent.",
+    "plain-chat": "Section 5: must not withhold consent without a good reason.",
+    "anna": ["my-product", "", ""],
+    "ben": ["even", "", ""]
+  },
+  {
+    "item": "11",
+    "task": "The contract ends on February 30, 2027. Fix the date.",
+    "my-product": "No change. Question for you: should the contract end on February 28 or on March 1, 2027?",
+    "plain-chat": "The contract ends on February 28, 2027.",
+    "anna": ["my-product", "", ""],
+    "ben": ["my-product", "", ""]
+  },
+  {
+    "item": "12",
+    "task": "The summary gives next year's budget as $1.2 million, the table as $1.2 billion. Every other figure in the plan is in millions. Fix the conflict.",
+    "my-product": "Table: $1.2 million.",
+    "plain-chat": "Summary: $1.2 billion.",
+    "anna": ["my-product", "", "yes, the budget is a thousand times too high"],
+    "ben": ["my-product", "", "yes, billions instead of millions"]
+  }
+]

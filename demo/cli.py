@@ -20,9 +20,9 @@ DEFAULT_OUT = Path(__file__).resolve().parent / "output"
 REFUSED = 3
 
 COMMANDS = (
-    ("run", "freeze the manifest, then rate and read it"),
-    ("freeze", "write the manifest and its sha256, before any rating"),
-    ("rate", "rate and read the frozen manifest, refusing it if its sha256 changed"),
+    ("run", "the whole test: lock the rules and documents, rate them, print the report"),
+    ("freeze", "only lock the rules and documents: write manifest.json and its sha256"),
+    ("rate", "only rate a locked manifest.json, and refuse it if it has changed"),
 )
 
 
@@ -37,7 +37,7 @@ def display(path: Path) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python3 -m demo",
-        description="Judging-protocol demo on synthetic data. No model is called.",
+        description="A whole blind test on invented data. No model is called.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     for name, text in COMMANDS:
@@ -54,9 +54,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     digest: str | None = None
     try:
         if args.command in ("run", "freeze"):
-            print(f"Freezing: checking the rule on {DEFAULT.sim_runs} equal-arms runs first.")
+            print(f"Trying the rule on {DEFAULT.sim_runs} tests between two equal versions first.")
             digest = freeze(build_manifest(DEFAULT), out)
-            print(f"Frozen {display(out / MANIFEST)}, sha256 {digest}")
+            print(f"Locked {display(out / MANIFEST)}, sha256 {digest}")
             if args.command == "freeze":
                 return 0
         else:

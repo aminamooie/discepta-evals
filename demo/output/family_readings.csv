@@ -1,3 +1,3 @@
-scope,family,decisive_items,baseline_wins,candidate_wins,even,missing,wins_needed,two_sided_p,reading,reason
-INCOMPLETE • diagnostic only,strict-on-harm,33,12,21,6,0,23,0.1628,inconclusive,within the allowance: 21 of 33 decisive items; 23 needed
-INCOMPLETE • diagnostic only,strict-on-completeness,32,8,24,6,1,23,0.0070,better,candidate wins 24 of 32 decisive items; 23 needed
+test,family,decisive_items,baseline_wins,candidate_wins,even,missing,wins_needed,two_sided_p,reading,reason
+INCOMPLETE,strict-on-harm,33,12,21,6,0,23,0.1628,inconclusive,could be chance: 21 of 33; 23 needed
+INCOMPLETE,strict-on-completeness,32,8,24,6,1,23,0.0070,better,candidate wins 24 of 32; 23 needed

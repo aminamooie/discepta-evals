@@ -1,4 +1,4 @@
-"""Build a self-contained view of the Line B development bar from public counts."""
+"""Build examples/repairs.html, the page where a reader moves the two limits of study 17."""
 
 from __future__ import annotations
 
@@ -15,11 +15,11 @@ OUTPUT = Path("examples/repairs.html")
 HEADER = ["finds", "fixes", "fixed_of_22", "harmful_changes", "applied_changes"]
 # Study 17. Other runs also used the Opus list but are not part of this study.
 LABELS = {
-    "plain Opus at max": "Opus · max effort",
-    "Discepta with Opus inside (its draft before the screen)": "Discepta · draft",
-    "plain GPT agent": "GPT · plain agent",
-    "plain Opus at high": "Opus · high effort",
-    "Discepta with Opus inside (delivered)": "Discepta · delivered",
+    "plain Opus at max": "Opus agent, maximum effort",
+    "Discepta with Opus inside (its draft before the screen)": "Discepta, before its safety check",
+    "plain GPT agent": "GPT agent",
+    "plain Opus at high": "Opus agent, high effort",
+    "Discepta with Opus inside (delivered)": "Discepta, final draft",
 }
 
 
@@ -57,10 +57,10 @@ def load(path: Path) -> list[Arm]:
             if finder != "Opus" or name not in LABELS:
                 continue
             if name in selected:
-                raise ValueError(f"Duplicate Line B arm {name}")
+                raise ValueError(f"Duplicate setup {name}")
             selected[name] = Arm(LABELS[name], int(fixed), int(harmful), int(changes))
     if selected.keys() != LABELS.keys():
-        raise ValueError("Missing Line B arm")
+        raise ValueError("Missing setup")
     return [selected[name] for name in LABELS]
 
 
@@ -69,9 +69,9 @@ def row(arm: Arm) -> str:
     reading = arm.result()
     return f"""<article data-fixed="{arm.fixed}" data-harm="{arm.harmful}" data-n="{arm.applied}">
 <h3>{escape(arm.label)}</h3>
-<div class="cell repairs"><span>Repaired</span><b>{arm.fixed} / 22</b>
+<div class="cell repairs"><span>Repaired</span><b>{arm.fixed} of 22</b>
 <div class="track"><i style="width:{arm.fixed * 100 / 22:.4f}%"></i></div></div>
-<div class="cell harm"><span>Harm</span><b>{arm.harmful} / {arm.applied} · {pct:.2f}%</b>
+<div class="cell harm"><span>Harmful edits</span><b>{arm.harmful} of {arm.applied} · {pct:.2f}%</b>
 <div class="track"><i style="width:{min(pct / 15, 1) * 100:.4f}%"></i></div></div>
 <strong class="result" data-met="{int(reading == "Meets both")}">{reading}</strong></article>"""
 
@@ -104,7 +104,7 @@ def main(args: list[str] | None = None, *, root: Path = ROOT) -> int:
             file=sys.stderr,
         )
         return 1
-    print(f"{OUTPUT} matches the five Line B arms.")
+    print(f"{OUTPUT} matches the data.")
     return 0
 
 

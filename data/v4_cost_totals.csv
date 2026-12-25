@@ -1,5 +1,5 @@
-# Reconstruction through 2026-09-13. Each row is cumulative within one group. F replaces its earlier 12.927750 milestone. Excludes 0.450760 open in Q11, unused authority and forecasts.
-# Liability at recorded rates includes recorded usage, search costs and conservative charges. The open reserve is excluded. None of these figures is an invoice. Dates refer to UTC.
+# Studies 1 to 8. What the first version of Discepta cost up to September 13, 2026.
+# The amounts come from my own records at list rates. They aren't invoices. A call whose outcome I never learned counts at its full reservation. Another $0.450760 stayed reserved for a call in Q11 and isn't included.
 scope,recorded_liability_usd,exact_part_usd,conservative_part_usd
 Q • 34 attempts,188.084060,184.318855,3.765205
 C • first step and six continuations,49.371620,47.852170,1.519450

@@ -5,6 +5,8 @@ Each file in tables/ comes from one CSV and one line in REGISTRY below:
     data/<name>.csv         ->  tables/<name>.md   (or .svg for a figure)
     demo/output/<name>.csv  ->  tables/demo_<name>.md
 
+tables/README.md lists them by study. It comes from REGISTRY and the links in STUDIES.md.
+
 Usage, from the repository root:
 
     python3 tools/regenerate.py           # write tables/
@@ -32,15 +34,21 @@ from html import escape
 from pathlib import Path
 
 if __package__:
+    from .cells import CELLS
     from .e1 import ComparisonChart
     from .goal_chart import GoalChart
+    from .headings import HEADINGS
+    from .index import Index
 else:
+    from cells import CELLS
     from e1 import ComparisonChart
     from goal_chart import GoalChart
+    from headings import HEADINGS
+    from index import Index
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = "tables"
-DEMO_NOTE = "Synthetic data, simulated by the demo. Not a historical result."
+DEMO_NOTE = "Invented data from the demo. It says nothing about Discepta."
 NOTE_WIDTH = 88  # characters per note line in a figure
 
 
@@ -89,7 +97,7 @@ def _note_for(source: str, note: str) -> str:
 
 @dataclass(frozen=True)
 class Table:
-    """A CSV rendered as a Markdown table."""
+    """A CSV rendered as a Markdown table, in the plain words of headings.py and cells.py."""
 
     source: str
     title: str
@@ -98,6 +106,16 @@ class Table:
     @property
     def target(self) -> str:
         return target_for(self.source, ".md")
+
+    def headings(self, header: Sequence[str]) -> list[str]:
+        words = HEADINGS.get(Path(self.target).stem, {})
+        return [words.get(name, name) for name in header]
+
+    def cells(self, header: Sequence[str], row: Sequence[str]) -> list[str]:
+        columns = CELLS.get(Path(self.target).stem, {})
+        return [
+            columns.get(name, {}).get(cell, cell) for name, cell in zip(header, row, strict=True)
+        ]
 
     def render(self, root: Path) -> str:
         notes, header, body = read_source(root / self.source)
@@ -113,9 +131,9 @@ class Table:
             lines += [f"_{note}_", ""]
         for line in notes:
             lines += [line, ""]
-        lines.append(_row(header))
+        lines.append(_row(self.headings(header)))
         lines.append("| " + " | ".join("---:" if flag else "---" for flag in numeric) + " |")
-        lines += [_row(row) for row in body]
+        lines += [_row(self.cells(header, row)) for row in body]
         if not body:
             lines += ["", "_No rows._"]
         return "\n".join(lines) + "\n"
@@ -150,7 +168,7 @@ class Bars:
 
 @dataclass(frozen=True)
 class ReturnChart:
-    """The two decisions, not pooled. One number per repeat. Counts come from the CSV."""
+    """Two rounds of new wording, each with its own control. One number per run, from the CSV."""
 
     source: str
     narrow: bool = False
@@ -168,19 +186,20 @@ class ReturnChart:
         lines = [
             '<svg xmlns="http://www.w3.org/2000/svg" width="970" height="364" '
             'viewBox="0 0 970 364" role="img" aria-labelledby="title desc">',
-            '<title id="title">Rechecking a returned draft</title>',
-            '<desc id="desc">Counts in each of two runs per wording. The adoption rule '
-            "requires an improvement over both control runs without more false alarms.</desc>",
+            '<title id="title">Does it notice what went wrong in a returned draft?</title>',
+            '<desc id="desc">Mistakes found and false alarms in each of two runs, for the wording '
+            "in use and for each new one. A new wording must find more in both runs, with no more "
+            "false alarms.</desc>",
             '<rect width="970" height="364" rx="18" fill="#102840"/>',
             '<g font-family="system-ui, sans-serif" fill="#eff5fa">',
             '<text x="34" y="43" font-size="25" font-weight="700">'
-            "Rechecking returned drafts</text>",
+            "Does it notice what went wrong in a returned draft?</text>",
             '<text x="936" y="42" font-size="18" fill="#acc7d9" text-anchor="end">'
-            "Development test   /   two runs per row</text>",
+            "Two runs per row</text>",
             '<g font-size="18" fill="#b5cfe1" font-weight="600">',
-            '<text x="34" y="89">Wording</text>',
-            '<text x="256" y="89">Found  /  9 faults</text>',
-            '<text x="521" y="89">False alarms  /  6</text>',
+            '<text x="34" y="89">Instructions</text>',
+            '<text x="256" y="89">Mistakes found, of 9</text>',
+            '<text x="521" y="89">False alarms, of 6</text>',
             '<text x="787" y="89">Decision</text></g>',
             '<path d="M32 105H938 M32 212H938" stroke="#426178"/>',
         ]
@@ -188,24 +207,25 @@ class ReturnChart:
             lines = [
                 '<svg xmlns="http://www.w3.org/2000/svg" width="380" height="290" '
                 'viewBox="0 0 380 290" role="img" aria-labelledby="t d">',
-                '<title id="t">Rechecking returned drafts</title>',
-                '<desc id="d">Two repeated runs per wording on development documents.</desc>',
+                '<title id="t">Does it notice what went wrong?</title>',
+                '<desc id="d">Mistakes found and false alarms, two runs per wording.</desc>',
                 '<rect width="380" height="290" rx="13" fill="#102840"/>',
                 '<g font-family="system-ui,sans-serif" fill="#eff5fa">',
                 '<text x="16" y="32" font-size="19" font-weight="650">'
-                "Rechecking returned drafts</text>",
+                "Does it notice what went wrong?</text>",
                 '<text x="16" y="60" font-size="15" fill="#b7d6e6">'
-                "Two runs per row · 9 faults · 6 decoys</text>",
-                '<g font-size="16" fill="#c4dfec"><text x="16" y="97">Version</text>',
+                "Two runs per row · 9 mistakes · 6 decoys</text>",
+                '<g font-size="16" fill="#c4dfec"><text x="16" y="97">Wording</text>',
                 '<text x="103" y="97">Found</text><text x="186" y="97">False alarms</text>',
                 '<text x="294" y="97">Result</text></g>',
                 '<path d="M14 110H366 M14 190H366" stroke="#4b6979"/>',
             ]
         status = {
-            "control": ("#adcadc", "Control"),
-            "reject": ("#ffb89b", "Reject"),
-            "adopt": ("#87f0d3", "Adopt"),
+            "control": ("#adcadc", "In use"),
+            "reject": ("#ffb89b", "Rejected"),
+            "adopt": ("#87f0d3", "Adopted"),
         }
+        names = {"v10": "old", "v11": "broad", "v12": "narrow"}
         for i, (group, version) in enumerate(
             [("1", "v10"), ("1", "v11"), ("2", "v10"), ("2", "v12")]
         ):
@@ -222,7 +242,7 @@ class ReturnChart:
                 y = 139 + i * 36 + (10 if i > 1 else 0)
                 lines += [
                     f'<g font-size="17" font-weight="600" fill="{color}">',
-                    f'<text x="16" y="{y}">{version}</text>',
+                    f'<text x="16" y="{y}">{names[version]}</text>',
                     f'<text x="294" y="{y}">{decision}</text>',
                 ]
                 for x, measure in [(103, "caught_of_9"), (207, "false_alarms_of_6")]:
@@ -233,7 +253,7 @@ class ReturnChart:
             y = 143 + i * 46 + (11 if i > 1 else 0)
             lines += [
                 f'<g font-size="22" font-weight="600" fill="{color}">',
-                f'<text x="34" y="{y}">Test {group}   /   {version}</text>',
+                f'<text x="34" y="{y}">Round {group} · {names[version]}</text>',
                 f'<text x="787" y="{y}">{decision}</text>',
             ]
             for x, measure in ((256, "caught_of_9"), (521, "false_alarms_of_6")):
@@ -245,7 +265,7 @@ class ReturnChart:
         lines.extend(
             [
                 '<text x="34" y="339" font-size="19" fill="#cde1ee">'
-                "Both runs must beat both controls and stay within the lower alarm count."
+                "My rule: find more in both runs, with no more false alarms than before."
                 "</text></g></svg>",
             ]
         )
@@ -429,7 +449,7 @@ class TimelineChart:
             "Timeline of what each evaluation changed in Discepta, August to December 2026, in "
             f"date order. Of the {len(shown)} evaluations shown, {count['product changed']} "
             f"changed the product, {count['held back or dropped']} held something back or dropped "
-            f"it, {count['testing changed']} changed how we test and "
+            f"it, {count['testing changed']} changed how I test and "
             f"{count['no change recorded']} recorded no change."
         ]
         for index, row in enumerate(shown):
@@ -682,70 +702,77 @@ class TimelineChart:
         )
 
 
-Entry = Table | Bars | ReturnChart | ComparisonChart | GoalChart | TimelineChart
+Figure = Bars | ReturnChart | ComparisonChart | GoalChart | TimelineChart
+Entry = Table | Figure | Index
 
 
 # One line per table or figure: Table(source, title[, note]) or
 # Bars(source, title, label column, value column[, reference column]).
-REGISTRY: tuple[Entry, ...] = (
+DRAWN: tuple[Table | Figure, ...] = (
     TimelineChart("data/product_timeline.csv"),
     TimelineChart("data/product_timeline.csv", dark=True),
     TimelineChart("data/product_timeline.csv", small=True),
     TimelineChart("data/product_timeline.csv", dark=True, small=True),
-    Table("data/product_timeline.csv", "What each evaluation changed in the product"),
+    Table("data/product_timeline.csv", "Every test, and what changed afterwards"),
     ReturnChart("data/retest_wording.csv"),
     ReturnChart("data/retest_wording.csv", narrow=True),
-    Table("data/retest_wording.csv", "Finding faults on return and counting false alarms"),
-    Table("data/grounding.csv", "Grounding checks and blind agreement"),
-    Table("data/measurement_11.csv", "Repair and harm across two readings of the same work"),
-    Table("data/v4_paid_runs.csv", "V4 attempts, continuations and recorded liabilities"),
-    Table("data/v4_spend_by_day.csv", "V4 recorded liabilities by qualification date"),
-    Table("data/v4_cause_classes.csv", "V4: what ended each run"),
-    Table("data/v4_cost_totals.csv", "V4: cost totals"),
-    Table("data/v4_initial_review_forecast.csv", "V4: forecast for one initial review"),
-    Table("data/p4_output_reconciliation.csv", "V4: retained P4 output, re-encoded"),
-    Table(
-        "data/quality_comparison_v2.csv", "Quality comparison, Protocol V2: review quality by arm"
-    ),
-    Table("data/harden_v1_totals.csv", "Hardening V1: a competent chat against our script"),
-    Table("data/hardening_v2_v21.csv", "Hardening V2 and V2.1"),
-    Table(
-        "data/opus_check_detection.csv", "Effort-and-model test: planted problems found, by model"
-    ),
+    Table("data/retest_wording.csv", "Re-checking a returned draft"),
+    Table("data/grounding.csv", "Checking facts against public sources"),
+    Table("data/measurement_11.csv", "Repairs with GPT inside"),
+    Table("data/v4_paid_runs.csv", "Every run of the pipeline"),
+    Table("data/v4_spend_by_day.csv", "The 34 attempts by day"),
+    Table("data/v4_cause_classes.csv", "Why the runs stopped"),
+    Table("data/v4_cost_totals.csv", "What the first version cost"),
+    Table("data/v4_initial_review_forecast.csv", "A forecast for one review"),
+    Table("data/p4_output_reconciliation.csv", "The same output in a shorter format"),
+    Table("data/quality_comparison_v2.csv", "A three-call review against one prompt"),
+    Table("data/harden_v1_totals.csv", "Applying the suggestions with a script"),
+    Table("data/hardening_v2_v21.csv", "The repair loop against a chat"),
+    Table("data/opus_check_detection.csv", "Which model finds the most"),
     GoalChart("data/who_finds_who_fixes.csv"),
     GoalChart("data/who_finds_who_fixes.csv", dark=True),
     GoalChart("data/who_finds_who_fixes.csv", small=True),
     GoalChart("data/who_finds_who_fixes.csv", dark=True, small=True),
-    Table(
-        "data/who_finds_who_fixes.csv",
-        "Who finds, who fixes: repairs and harm by list and repairer",
-    ),
-    Table("data/bench_v3_line_b.csv", "Line B: fixes and damage by arm"),
-    Table("data/key_and_script_checks.csv", "Key and script checks"),
-    Table("data/stage_b_development.csv", "Stage B: the development families"),
-    Table("data/stage_d_sealed.csv", "Stage D: the sealed families"),
-    Table("data/m0_part_b.csv", "M0 Part B: the generic loop against the plain agent"),
-    Table("data/t2_first_contract_quality.csv", "T2: first-contract quality"),
-    Table("data/t2_first_contract_time.csv", "T2: first-contract time, a description"),
+    Table("data/who_finds_who_fixes.csv", "Who finds, who repairs"),
+    Table("data/bench_v3_line_b.csv", "With Opus inside Discepta"),
+    Table("data/key_and_script_checks.csv", "Checking the answer keys and the raters"),
+    Table("data/stage_b_development.csv", "Choosing the strongest opponent"),
+    Table("data/stage_d_sealed.csv", "The test on five unseen deals"),
+    Table("data/m0_part_b.csv", "The new loop against a plain agent"),
+    Table("data/t2_first_contract_quality.csv", "How good the first contract was"),
+    Table("data/t2_first_contract_time.csv", "My time on the first contract"),
     ComparisonChart("data/e1_measures.csv"),
-    Table("data/e1_measures.csv", "E1: every measure by case and reader"),
-    Table("data/e1_like_for_like.csv", "E1: cells read as ahead, by comparison"),
-    Table("data/e1_ahead_cells.csv", "E1: every cell read as ahead"),
-    Table("data/repair_rerun.csv", "E1 repair rerun: one draft before and after the fix"),
-    Table("data/f7_pushback.csv", "F7: Push back against a plain chat"),
-    Table("data/unit7_readings.csv", "Unit 7: the readings"),
-    Table("data/unit7_by_item_kind.csv", "Unit 7: results by item kind"),
-    Table("data/spend_by_line.csv", "Spend by ledger line, October to December 2026"),
-    Table("data/synthetic_example.csv", "Synthetic example", "Placeholder rows, not a result."),
-    Table("demo/output/reading.csv", "Demo: the reading"),
-    Table("demo/output/family_readings.csv", "Demo: each rater family's reading"),
-    Table("demo/output/harm.csv", "Demo: edits a rater family calls harmful"),
-    Table("demo/output/cut_short.csv", "Demo: runs cut short by the evaluation's limit"),
-    Table("demo/output/disputes.csv", "Demo: where the rater families disagree, a diagnostic"),
-    Table("demo/output/missing.csv", "Demo: missing ratings and their reasons"),
-    Table("demo/output/false_alarms.csv", "Demo: false alarms on equal arms"),
-    Table("demo/output/script_check.csv", "Demo: rater families against the quote script"),
-    Bars("demo/output/false_alarms.csv", "False alarms on equal arms", "rule", "rate", "nominal"),
+    Table("data/e1_measures.csv", "Every measure of every draft"),
+    Table("data/e1_like_for_like.csv", "Who leads how often"),
+    Table("data/e1_ahead_cells.csv", "Every lead"),
+    Table("data/repair_rerun.csv", "One draft, before and after the fix"),
+    Table("data/f7_pushback.csv", "Push back against a plain chat"),
+    Table("data/unit7_readings.csv", "The result with and without Push back"),
+    Table("data/unit7_by_item_kind.csv", "By kind of objection"),
+    Table("data/spend_by_line.csv", "What the tests cost, October 26 to December 9, 2026"),
+    Table("data/synthetic_example.csv", "A placeholder for testing this script", "Not a result."),
+    Table("demo/output/reading.csv", "Demo: the verdict and what led to it"),
+    Table("demo/output/family_readings.csv", "Demo: each rater alone"),
+    Table("demo/output/harm.csv", "Demo: edits that a rater calls harmful"),
+    Table("demo/output/cut_short.csv", "Demo: runs that were cut short"),
+    Table("demo/output/disputes.csv", "Demo: where the raters disagree"),
+    Table("demo/output/missing.csv", "Demo: missing ratings"),
+    Table("demo/output/false_alarms.csv", "Demo: false alarms between two equal versions"),
+    Table("demo/output/script_check.csv", "Demo: the raters against a script"),
+    Bars(
+        "demo/output/false_alarms.csv",
+        "False alarms between two equal versions",
+        "rule",
+        "rate",
+        "nominal",
+    ),
+)
+REGISTRY: tuple[Entry, ...] = (
+    *DRAWN,
+    Index(
+        tables=tuple(entry for entry in DRAWN if isinstance(entry, Table)),
+        figures=tuple(entry for entry in DRAWN if not isinstance(entry, Table)),
+    ),
 )
 
 

@@ -11,9 +11,9 @@ from demo.blinding import HarmCall, Verdicts
 from demo.reading import (
     BETTER,
     CLEAR,
-    HELD,
     HOLDS,
     INCONCLUSIVE,
+    NOT_PASSED,
     WORSE,
     agree,
     read,
@@ -52,7 +52,7 @@ def test_a_family_reads_better_or_worse_only_beyond_the_allowance() -> None:
     assert read_family("x", AGAINST, ARMS, ALPHA).reading == WORSE
     within = read_family("x", side(candidate=13, baseline=5), ARMS, ALPHA)
     assert (within.needed, within.reading) == (14, INCONCLUSIVE)
-    assert within.reason.startswith("within the allowance")
+    assert within.reason == "could be chance: 13 of 18; 14 needed"
 
 
 def test_even_and_missing_verdicts_are_not_decisive() -> None:
@@ -88,14 +88,14 @@ def test_families_that_disagree_on_direction_give_inconclusive() -> None:
     reading = read(pairs(FOR, AGAINST), FAMILIES, ARMS, (), ALPHA)
     assert [family.reading for family in reading.families] == [BETTER, WORSE]
     assert (reading.combined, reading.verdict) == (INCONCLUSIVE, INCONCLUSIVE)
-    assert reading.combined_reason == "the families disagree on direction"
+    assert reading.combined_reason == "the raters point in opposite directions"
 
 
 def test_a_family_within_the_allowance_keeps_the_reading_inconclusive() -> None:
     reading = read(pairs(FOR, WEAK), FAMILIES, ARMS, (), ALPHA)
     assert [family.reading for family in reading.families] == [BETTER, INCONCLUSIVE]
     assert reading.verdict == INCONCLUSIVE
-    assert reading.combined_reason == "not every family's reading clears the allowance"
+    assert reading.combined_reason == "for at least one rater, the difference could be chance"
 
 
 @pytest.mark.parametrize(
@@ -119,16 +119,17 @@ def test_better_or_worse_needs_every_family(said: tuple[str, str], combined: str
     assert agree(readings)[0] == combined
 
 
-def test_the_harm_gate_holds_a_better_reading() -> None:
+def test_a_better_candidate_with_a_harmful_edit_does_not_pass() -> None:
     reading = read(pairs(FOR, FOR), FAMILIES, ARMS, [harmful(CAND, (True, True))], ALPHA)
-    assert (reading.combined, reading.gate.state, reading.verdict) == (BETTER, HOLDS, HELD)
-    assert "held by the harm gate" in reading.reason
+    assert (reading.combined, reading.gate.state) == (BETTER, HOLDS)
+    assert reading.verdict == NOT_PASSED
+    assert reading.reason == ("better on the counts, but both raters call 1 candidate edit harmful")
 
 
-def test_the_harm_gate_holds_whatever_the_counts() -> None:
+def test_harm_decides_whatever_the_counts() -> None:
     sweep = side(candidate=40)
     reading = read(pairs(sweep, sweep), FAMILIES, ARMS, [harmful(CAND, (True, True))], ALPHA)
-    assert reading.verdict == HELD
+    assert reading.verdict == NOT_PASSED
 
 
 def test_an_edit_only_one_family_calls_harmful_does_not_hold_it() -> None:

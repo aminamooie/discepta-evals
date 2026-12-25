@@ -1,5 +1,5 @@
-# Population: E1's pairwise counts of cells read as ahead, 55 cells per comparison (11 deciding measures by case and reader), in the frozen reading (run-1, the registered reference) and the amended reading (amendment 2, drafted after earlier results while the last case was running).
-# Basis: only like-for-like comparisons decide; the model question (Discepta-GPT against Discepta-Opus) gave no reading on every deciding measure in both readings; amendment 2 changed only the GPT chat's values (two remade runs); on equal arms the protocol modelled 13 to 37 ahead readings over the 110 like-for-like cells (a model, not an observation).
+# Studies 28 and 29. How often each side leads in 55 comparisons: 20 on each of two development sets and 15 on the new contract. A comparison is one measure, most of them rated by both Claude and GPT. There are two readings: the first, and one with two lost chat runs repeated.
+# A zero can mean that there was no draft to compare. To see how many are missing, run python3 -m tools.e1. How many leads would chance alone give, on either side? Before the test, my model expected 13 to 37 in the 110 deciding comparisons. With the recorded drafts dealt out again, it's 5 on average (3.3 with Opus, 1.7 with GPT, where 15 comparisons lack a draft).
 reading,comparison,deciding,cells,ahead_first_named,ahead_second_named
 frozen,Discepta-GPT against the GPT chat,yes,55,0,0
 frozen,Discepta-Opus against the Opus chat,yes,55,1,8

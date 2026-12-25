@@ -1,7 +1,7 @@
-# Population: bench-v3 development lines (measurement 11, the Opus check of 2026-11-02, and Line B of 2026-11-03): three development documents of an Opus-built set, 22 planted problems repairable from the text; one run per arm.
-# Two Claude raters count a site as fixed or a change as harmful only when both agree. The primary comparison on the Opus list (19 vs 9 fixes) has site-by-site GPT agreement. For the older GPT-list arms, GPT gave the A4-form Discepta arm 11 fixes vs Claude’s 10 and left the plain agent’s contract unrated.
-# Measurement 11 originally scored 10 vs 13 of 23, with 1/30 vs 18/66 harmful changes (Discepta vs plain GPT). The corrected key has 22 sites. The later harm comparison pairs existing A4-form Discepta ratings with fresh plain-agent ratings. It was not a fresh rerating of both.
-# Generation model, repair model, effort, budget and transport vary. With GPT inside, the $4 cap interrupted the second pass on two documents. The later loop used Opus with a $10 cap. Line B’s two-family reading was undetermined.
+# Studies 15a, 16b and 17. The same three development documents with 22 planted problems, one run per setup. The first column says whose list of problems was used, and the second who repaired.
+# Both Claude raters must agree. In study 16b the GPT rater counted the same 19 and 9 repairs, but more harm: 16 of 66 edits for Opus at maximum effort, and none for Discepta. For Discepta with GPT's own list it counts 11 repairs and not 10, and it couldn't rate one of the plain GPT agent's documents.
+# In the first reading of study 15a, before one wrong key was removed and the agent's edits were rated again, it was 10 and 13 of 23 repaired, and 1 of 30 and 18 of 66 edits harmful.
+# The setups differ in more than one way: model, effort, budget and how they ran. With GPT inside, a $4 limit stopped Discepta's second pass on two documents. With Opus inside, the limit was $10. The verdict of study 17 is undetermined.
 finds,fixes,fixed_of_22,harmful_changes,applied_changes
 GPT,plain GPT agent,13,23,66
 GPT,Discepta with GPT inside,10,2,30
