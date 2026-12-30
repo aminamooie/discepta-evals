@@ -49,9 +49,9 @@ document, so this test has no verdict.
    on three document sets, most of them rated by both Claude and GPT) and Discepta in 1. That looks clearer than it is.
    All nine leads come from the two sets that I had used for development. Three of the measures also have the same numbers
    for every draft. Count them once, and it's 4 to 1, a gap that chance alone gives more than 1 time in 4. On the one
-   contract held out from development, neither side established a clear advantage. More unseen documents are needed to
-   determine whether that holds. If you build on a model, test your product against that model alone.
-   ([More](FINDINGS.md#1-a-plain-chat-is-a-hard-opponent))
+   contract held out from development, neither side showed a clear advantage across 15 comparisons. More unseen
+   documents are needed to determine whether that holds. If you build on a model, test your product against that model
+   alone. ([More](FINDINGS.md#1-a-plain-chat-is-a-hard-opponent))
 2. **A better review is not yet a better document.** My review in three calls (a first pass, a second look and a merge)
    came first on 6 of 6 documents. When a script applied suggestions like these, 27 of its 59 edits did harm.
    ([More](FINDINGS.md#2-a-better-review-is-not-yet-a-better-document))

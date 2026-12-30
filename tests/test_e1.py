@@ -135,7 +135,11 @@ def test_the_pages_quote_the_chance_that_the_script_computes(
         assert "on the new contract nobody led" in text.casefold()
     held_out = "on the one contract held out from development, neither side"
     assert f"{held_out} had a clear advantage" in findings.casefold()
-    assert f"{held_out} established a clear advantage" in readme.casefold()
+    cells = next(r for r in e1.check() if r.first == "Discepta-Opus" and r.deciding).outcomes
+    fresh = [outcome for case, outcome in cells if case == "E1 fresh contract"]
+    assert not {"first", "second", "missing"} & set(fresh)
+    claim = f"{held_out} showed a clear advantage across {len(fresh)} comparisons"
+    assert claim in readme.casefold()
     assert opus.leads + gpt.leads == 5
     by_model = f"{float(opus.leads):.1f} with Opus, {float(gpt.leads):.1f} with GPT"
     for table in ("e1_ahead_cells", "e1_like_for_like"):
