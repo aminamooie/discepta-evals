@@ -9,8 +9,8 @@ point to [STUDIES.md](STUDIES.md), where every test has its own entry. [GLOSSARY
 
 **In one minute:**
 
-1. [A plain chat is a hard opponent.](#1-a-plain-chat-is-a-hard-opponent) With the same model on both sides, I couldn't
-   show that Discepta beats it.
+1. [A plain chat is a hard opponent.](#1-a-plain-chat-is-a-hard-opponent) With the same model on both sides, the
+   chat is the one to beat. That decided what my product had to become.
 2. [A better review is not yet a better document.](#2-a-better-review-is-not-yet-a-better-document) My review came first
    on 6 of 6 documents. A script that applied such suggestions did harm with 27 of 59 edits.
 3. [Safety has a price.](#3-safety-has-a-price) The check that removed two harmful edits also lost two good repairs.
@@ -35,8 +35,8 @@ At the end: [what I can't claim](#what-i-cant-claim).
 
 ## 1. A plain chat is a hard opponent
 
-**If you build on a model, test your product against that model alone. I did, and I couldn't show that Discepta beats a
-plain chat.**
+**If you build on a model, test your product against that model alone. I did. The plain chat held its own, and I built the
+product around what a chat loses.**
 
 In most comparisons between a product and a chat, the model differs too. Then you can't tell which of the two made the
 difference. So I gave both sides the same model (study 28): Discepta and a plain chat with Opus, and again with GPT.
@@ -76,7 +76,8 @@ In some of them, one side or the other is ahead by at least as much as in the re
 
 People often call 5% a clear result. Nobody would say that of 28%, and it's the same test. I also made both counts only
 afterwards. And these percentages don't say how likely it is that the chat is better. They say how often such a gap
-comes up when neither side is. So I couldn't show an advantage for either side on new documents.
+comes up when neither side is. On the one contract held out from development, neither side had a clear advantage, and it
+takes more unseen documents to know whether that holds.
 (`python3 -m tools.e1` repeats both counts.)
 
 **Be careful with the zeros, too.** The first GPT result looks like a tie. It's an empty test: in every one of the 55

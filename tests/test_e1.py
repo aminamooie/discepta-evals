@@ -131,8 +131,11 @@ def test_the_pages_quote_the_chance_that_the_script_computes(
     assert opus_once.as_large / opus_once.ways > 1 / 4
     assert "gives more than 1 time in 4" in readme
     assert f"a gap of four comes up in {ways(gpt).replace(' (', ' ways (')}" in studies
-    for text in (findings, studies, readme):
+    for text in (findings, studies):
         assert "on the new contract nobody led" in text.casefold()
+    held_out = "on the one contract held out from development, neither side"
+    assert f"{held_out} had a clear advantage" in findings.casefold()
+    assert f"{held_out} established a clear advantage" in readme.casefold()
     assert opus.leads + gpt.leads == 5
     by_model = f"{float(opus.leads):.1f} with Opus, {float(gpt.leads):.1f} with GPT"
     for table in ("e1_ahead_cells", "e1_like_for_like"):

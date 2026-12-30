@@ -11,11 +11,12 @@ agent. My answer so far:
 
 - **For the review, yes, in one test.** Three steps instead of one prompt gave the better review on all six documents.
   That was an earlier version of Discepta.
-- **For the finished document, the plain model often did just as well, or better.** So I rebuilt the product around one
-  strong agent, and Discepta adds what a chat loses between rounds.
+- **For the finished document, a plain model often matched or beat Discepta.** Those findings reshaped the product. I
+  replaced the engine of many steps with one strong agent and built a workspace that preserves evidence, decisions and
+  unresolved questions across drafts.
 
-Those results changed the product. I built it three times, and today's version is the simplest. This repository has the
-lessons, the numbers behind them, and a small tool to run the same kind of blind test on your own product.
+I have built the product three times, and today's version is the simplest. This repository has the lessons, the numbers
+behind them, and a small tool to run the same kind of blind test on your own product.
 
 [What I learned](#what-i-learned) · [Test your own product](#test-your-own-product) · [All findings](FINDINGS.md) ·
 [Every study](STUDIES.md) · [Glossary](GLOSSARY.md)
@@ -46,10 +47,11 @@ document, so this test has no verdict.
 
 1. **A plain chat is a hard opponent.** With Claude Opus on both sides, the chat led in 8 of 55 comparisons (11 measures
    on three document sets, most of them rated by both Claude and GPT) and Discepta in 1. That looks clearer than it is.
-   All nine leads come from the two sets that I had used for development. On the new contract nobody led. Three of the
-   measures also have the same numbers for every draft. Count them once, and it's 4 to 1, a gap that chance alone gives
-   more than 1 time in 4. So on new documents it's a draw so far. If you build on a model, test your product against
-   that model alone. ([More](FINDINGS.md#1-a-plain-chat-is-a-hard-opponent))
+   All nine leads come from the two sets that I had used for development. Three of the measures also have the same numbers
+   for every draft. Count them once, and it's 4 to 1, a gap that chance alone gives more than 1 time in 4. On the one
+   contract held out from development, neither side established a clear advantage. More unseen documents are needed to
+   determine whether that holds. If you build on a model, test your product against that model alone.
+   ([More](FINDINGS.md#1-a-plain-chat-is-a-hard-opponent))
 2. **A better review is not yet a better document.** My review in three calls (a first pass, a second look and a merge)
    came first on 6 of 6 documents. When a script applied suggestions like these, 27 of its 59 edits did harm.
    ([More](FINDINGS.md#2-a-better-review-is-not-yet-a-better-document))
